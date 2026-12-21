@@ -18,7 +18,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 7: Persistence](#step-7-persistence)
 
 **User interface**
-- [ ] [Step 8: Question card](#step-8-question-card)
+- [x] [Step 8: Question card](#step-8-question-card)
 - [ ] [Step 9: Home screen and session flow](#step-9-home-screen-and-session-flow)
 - [ ] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
 
@@ -59,7 +59,11 @@ Without mistakes, a word is reviewed after 1, 2, 4 and 7 days and is learned 14 
 
 ### Answer feedback
 
-Article colours overlap with the usual feedback colours: *die* is red and *das* is green. Correct and incorrect answers are therefore also marked with an icon and a border, never by colour alone.
+Article colours overlap with the usual feedback colours: *die* is red and *das* is green. Correct and incorrect answers are therefore marked with an icon and a border instead of a colour.
+
+### Visual design
+
+The interface uses a single dark theme. The fonts (Inter and Space Grotesk) are bundled with the application, because fonts from an external server would not be available offline.
 
 ### Distractors
 

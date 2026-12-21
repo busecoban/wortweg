@@ -1,0 +1,240 @@
+:root {
+  color-scheme: dark;
+
+  --background: #101317;
+  --surface: #171b21;
+  --surface-raised: #1a1f26;
+  --border: #2a313a;
+  --text: #eef1f4;
+  --text-secondary: #d3d8de;
+  --text-muted: #9aa3ad;
+
+  --article-der: #6cb2ff;
+  --article-die: #ff7a72;
+  --article-das: #5fdc98;
+
+  --font-body: 'Inter Variable', system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
+}
+
+h1,
+h2,
+p {
+  margin: 0;
+}
+
+button {
+  font: inherit;
+  cursor: pointer;
+}
+
+button:focus-visible {
+  outline: 3px solid var(--article-der);
+  outline-offset: 3px;
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  max-width: 480px;
+  min-height: 100dvh;
+  margin: 0 auto;
+  padding: 20px 24px 28px;
+}
+
+.icon {
+  flex: none;
+  width: 20px;
+  height: 20px;
+}
+
+/* Articles */
+
+.article-der {
+  color: var(--article-der);
+}
+
+.article-die {
+  color: var(--article-die);
+}
+
+.article-das {
+  color: var(--article-das);
+}
+
+.plural {
+  color: var(--text-muted);
+  font-size: 0.62em;
+  font-weight: 500;
+}
+
+/* Question card */
+
+.question {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.prompt {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 24px 0 4px;
+  text-align: center;
+}
+
+.instruction,
+.hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.hint {
+  font-size: 17px;
+}
+
+.prompt-word,
+.prompt-sentence {
+  font-family: var(--font-display);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
+.prompt-word {
+  font-size: 44px;
+  line-height: 1.1;
+}
+
+.prompt-word-long {
+  font-size: 32px;
+}
+
+.prompt-sentence {
+  font-size: 26px;
+  line-height: 1.4;
+}
+
+.gap {
+  display: inline-block;
+  width: 3em;
+  border-bottom: 3px solid var(--text-muted);
+}
+
+.options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.option {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  min-height: 58px;
+  padding: 12px 18px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: left;
+}
+
+.option:disabled {
+  cursor: default;
+}
+
+/* Results use icons and borders, because red and green are article colours. */
+.option-correct {
+  border-color: var(--text);
+  box-shadow: inset 0 0 0 1px var(--text);
+}
+
+.option-wrong {
+  border-color: var(--text-muted);
+  border-style: dashed;
+  text-decoration: line-through;
+}
+
+.option-wrong:not(:has(.article)) {
+  color: var(--text-muted);
+}
+
+.feedback {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.result {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.full-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 18px 20px;
+  border-radius: 18px;
+  background: var(--surface-raised);
+}
+
+.full-card-word {
+  font-family: var(--font-display);
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.full-card-meaning {
+  color: var(--text-secondary);
+  font-size: 17px;
+}
+
+.full-card-translation {
+  color: var(--text-muted);
+  font-size: 15px;
+}
+
+.repeat-note {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.primary-button {
+  min-height: 58px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--text);
+  color: var(--background);
+  font-size: 17px;
+  font-weight: 600;
+}

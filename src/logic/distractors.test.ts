@@ -2,17 +2,7 @@ import { describe, expect, test } from 'vitest'
 import vocabularyJson from '../data/words.json'
 import type { Vocabulary, Word } from '../types'
 import { pickDistractors, shuffle } from './distractors'
-import { makeWord } from './testData'
-
-/** Always returns the same sequence for the same seed. */
-function makeRandom(seed = 1) {
-  // Spreads small seeds, which would otherwise all start with a number close to 0.
-  let state = (seed * 1000003) % 2147483647
-  return () => {
-    state = (state * 16807) % 2147483647
-    return state / 2147483647
-  }
-}
+import { makeRandom, makeWord } from './testData'
 
 /** Ids of all words that can appear next to the answer. */
 function findPossibleIds(answer: Word, words: Word[]): string[] {
