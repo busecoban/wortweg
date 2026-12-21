@@ -95,7 +95,8 @@ function isStoredData(value: unknown): value is StoredData {
     NEW_PER_DAY_OPTIONS.includes(value.settings.newPerDay as number) &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
-    isCount(value.daily.newIntroducedToday)
+    isCount(value.daily.newIntroducedToday) &&
+    (value.daily.extraNewToday === undefined || isCount(value.daily.extraNewToday))
   )
 }
 

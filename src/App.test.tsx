@@ -53,11 +53,13 @@ describe('home screen', () => {
 
   test('shows the progress of the last open set', () => {
     const advanced = makeProgress({ box: 3 })
-    store({ progress: { a1: advanced, a2: advanced, a3: advanced } })
+    store({ progress: { a1: advanced, a2: advanced, a3: advanced, a4: makeProgress() } })
     renderApp()
 
-    expect(screen.getByText('3 / 5')).toBeInTheDocument()
-    expect(screen.getByText('4 kelime 3. kutuya gelince sıradaki set açılır')).toBeInTheDocument()
+    expect(screen.getByText('4 / 5 görüldü')).toBeInTheDocument()
+    expect(
+      screen.getByText('3. kutuda 3 kelime var. 4 olunca sıradaki set açılır.'),
+    ).toBeInTheDocument()
   })
 
   test('shows the work of the new day when the app stays open at midnight', () => {
@@ -71,11 +73,13 @@ describe('home screen', () => {
     expect(getCount('yeni kelime')).toBe('5')
   })
 
-  test('has no start button when nothing is left for today', () => {
-    store({ daily: { date: today, newIntroducedToday: 10 } })
+  test('has no start button when all words of the open sets were asked', () => {
+    const seen = makeProgress({ dueDate: '2026-05-11' })
+    store({ progress: { a1: seen, a2: seen, a3: seen, a4: seen, a5: seen } })
     renderApp()
 
     expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /yeni kelime daha/ })).not.toBeInTheDocument()
     expect(screen.getByText(/Bugün için kart kalmadı/)).toBeInTheDocument()
   })
 
@@ -279,6 +283,22 @@ describe('session', () => {
 
     expect(screen.getByRole('img', { name: '4 karttan 0 tanesi cevaplandı' })).toBeInTheDocument()
     expect(answer(true)).toBe('a2')
+  })
+
+  test('offers more new words when the daily goal is reached', () => {
+    const tomorrow = makeProgress({ dueDate: '2026-05-11' })
+    store({ progress: { a1: tomorrow, a2: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
+    renderApp()
+    expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
+
+    click('3 yeni kelime daha')
+    expect(answer(true)).toBe('a3')
+    cleanup()
+
+    // The extra words are kept when the app is closed.
+    renderApp()
+    expect(getCount('yeni kelime')).toBe('2')
+    expect(loadData(today).daily).toMatchObject({ newIntroducedToday: 11, extraNewToday: 10 })
   })
 
   test('asks the question type of the box and counts wrong answers by that type', () => {

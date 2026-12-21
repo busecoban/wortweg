@@ -24,6 +24,13 @@ export function getDaily(daily: DailyState, today: LocalDate): DailyState {
   return daily.date === today ? daily : { date: today, newIntroducedToday: 0 }
 }
 
+/** Allows as many new words as the daily goal once more today, whatever was asked so far. */
+export function allowMoreNewWords(daily: DailyState, today: LocalDate): DailyState {
+  const current = getDaily(daily, today)
+  // The limit is `newPerDay + extraNewToday - newIntroducedToday`, so this opens one more daily goal.
+  return { ...current, extraNewToday: current.newIntroducedToday }
+}
+
 /** The sets in the order in which they open. */
 export function getRoute({ sets }: Vocabulary): WordSet[] {
   return [...sets].sort((a, b) => a.order - b.order)
@@ -31,6 +38,8 @@ export function getRoute({ sets }: Vocabulary): WordSet[] {
 
 export interface SetProgress {
   total: number
+  /** Words that were asked at least once. */
+  seen: number
   /** Words that have reached the box that counts towards opening the next set. */
   advanced: number
   /** Advanced words needed to open the next set. */
@@ -45,6 +54,7 @@ export function getSetProgress(
   const setWords = words.filter((word) => word.setId === setId)
   return {
     total: setWords.length,
+    seen: setWords.filter((word) => progress[word.id] !== undefined).length,
     advanced: setWords.filter((word) => progress[word.id]?.box >= UNLOCK_BOX).length,
     needed: Math.ceil((setWords.length * UNLOCK_PERCENT) / 100),
   }
@@ -79,7 +89,8 @@ export function getSetState(
 }
 
 /**
- * Selects the due reviews, oldest first, and the new words up to the daily limit.
+ * Selects the due reviews, oldest first, and the new words up to the daily limit,
+ * which is the daily goal and the extra words the user asked for.
  *
  * Answers change the result: reviews can unlock a set with more new words. Call this
  * again after every answer instead of working through a fixed list.
@@ -100,12 +111,12 @@ export function pickSession({
     })
     .sort((a, b) => progress[a.id].dueDate.localeCompare(progress[b.id].dueDate))
 
-  const { newIntroducedToday } = getDaily(daily, today)
+  const { newIntroducedToday, extraNewToday = 0 } = getDaily(daily, today)
   const newWords = getRoute(vocabulary)
     .filter((set) => isSetUnlocked(set.id, vocabulary, progress))
     .flatMap((set) => words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
-    .slice(0, Math.max(0, newPerDay - newIntroducedToday))
+    .slice(0, Math.max(0, newPerDay + extraNewToday - newIntroducedToday))
 
   return { reviews, newWords }
 }

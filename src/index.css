@@ -311,6 +311,10 @@ main:has(+ .navigation) {
   background: var(--text);
 }
 
+.segment-seen {
+  background: var(--text-muted);
+}
+
 .segment-wrong {
   border: 1px dashed var(--text-muted);
   background: none;

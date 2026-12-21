@@ -65,6 +65,14 @@ Article colours overlap with the usual feedback colours: *die* is red and *das* 
 
 The next set opens when 80% of a set has reached box 3. A set is shown as finished only when all its words have reached box 3, so more than one set can be open at the same time.
 
+### Set progress
+
+A word needs at least two days to reach box 3. A bar that counts only these words stays empty after the first session and looks as if nothing was saved. Set progress therefore also shows the words seen so far, in a dimmer colour.
+
+### More new words
+
+When the work of the day is done, the home screen offers another batch of new words, as large as the daily goal. The words still come only from open sets, and the daily goal applies again on the next day.
+
 ### Exporting from an installed application
 
 Downloads are unreliable in applications installed to the iOS home screen. An installed application therefore exports progress with the share sheet if the browser can share the file, and with a normal download otherwise.

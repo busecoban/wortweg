@@ -56,4 +56,6 @@ export interface Settings {
 export interface DailyState {
   date: LocalDate
   newIntroducedToday: number
+  /** New words allowed today on top of the daily goal. Missing until the user asks for more. */
+  extraNewToday?: number
 }

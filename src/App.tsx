@@ -6,6 +6,7 @@ import { SessionScreen } from './components/SessionScreen'
 import { SettingsScreen } from './components/SettingsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer } from './logic/answer'
+import { allowMoreNewWords } from './logic/session'
 import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
 import type { Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
@@ -33,6 +34,11 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   function startSession() {
     setIsSessionOpen(true)
     void requestPersistentStorage()
+  }
+
+  function startExtraSession() {
+    changeData({ ...data, daily: allowMoreNewWords(data.daily, today) })
+    startSession()
   }
 
   function closeSession() {
@@ -83,6 +89,7 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
               today={today}
               focusHeading={isBackFromSession}
               onStart={startSession}
+              onStartExtra={startExtraSession}
             />
           )}
           {screen === 'route' && (

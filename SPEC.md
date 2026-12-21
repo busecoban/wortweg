@@ -29,7 +29,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 2. Due reviews come first, then new words from the open set(s).
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
-5. On the Route screen the user sees the sets as a path: finished, open (with progress, e.g. 14/20 at box 3+), locked.
+5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
 6. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 
 ## Spaced repetition rules
@@ -46,7 +46,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - Correct in box 5 → the word is **learned** and is not asked again in the MVP.
 - Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow. Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
-- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order.
+- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order. When these are done, the user can ask for N more new words from open sets, as often as they like.
 - Wrong options (distractors): two other words from the same set with the same part of speech; fall back to the whole list if the set has too few.
 
 All of these rules live in pure functions (`schedule`, `pickSession`, `pickDistractors`, `isSetUnlocked`) so they can be unit tested without the UI.
@@ -65,7 +65,7 @@ Content rules:
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`).
 - **Settings:** `newPerDay` (default 10).
-- **Daily state:** `date`, `newIntroducedToday`.
+- **Daily state:** `date`, `newIntroducedToday`, `extraNewToday` (optional, new words allowed on top of the daily goal).
 - A `version` field allows migrations later.
 
 ### Data validation (runs in CI)
