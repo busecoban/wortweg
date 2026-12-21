@@ -21,8 +21,12 @@ interface QuestionCardProps {
 /** Asks one question and then shows the full card. Give each question its own `key`. */
 export function QuestionCard({ question, onAnswer, onNext }: QuestionCardProps) {
   const [selected, setSelected] = useState<QuestionOption | null>(null)
+  const card = useRef<HTMLElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
   const { word, type, options, hint } = question
+
+  // The focused button of the previous question is gone, so the focus moves to this question.
+  useEffect(() => card.current?.focus(), [])
 
   useEffect(() => {
     if (selected) nextButton.current?.focus({ preventScroll: true })
@@ -34,7 +38,7 @@ export function QuestionCard({ question, onAnswer, onNext }: QuestionCardProps) 
   }
 
   return (
-    <section className="question">
+    <section ref={card} className="question" aria-label="Soru" tabIndex={-1}>
       <div className="prompt">
         <p className="instruction">{INSTRUCTIONS[type]}</p>
         <Prompt question={question} />

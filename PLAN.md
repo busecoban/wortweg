@@ -19,7 +19,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **User interface**
 - [x] [Step 8: Question card](#step-8-question-card)
-- [ ] [Step 9: Home screen and session flow](#step-9-home-screen-and-session-flow)
+- [x] [Step 9: Home screen and session flow](#step-9-home-screen-and-session-flow)
 - [ ] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
 
 **Release**
