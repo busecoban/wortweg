@@ -14,7 +14,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Core logic**
 - [x] [Step 5: Scheduler](#step-5-scheduler)
-- [ ] [Step 6: Session selection](#step-6-session-selection)
+- [x] [Step 6: Session selection](#step-6-session-selection)
 - [ ] [Step 7: Persistence](#step-7-persistence)
 
 **User interface**
@@ -63,7 +63,7 @@ Article colours overlap with the usual feedback colours: *die* is red and *das* 
 
 ### Distractors
 
-A distractor never shares its German form or Turkish meaning with the correct answer or the other distractor. This guarantees that each meaning question has exactly one correct option.
+A distractor never shares its German form or any of its Turkish meanings with the correct answer or the other distractor. This guarantees that each meaning question has exactly one correct option.
 
 ### Vocabulary data
 

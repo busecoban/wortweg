@@ -1,22 +1,10 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, PartOfSpeech, QuestionType, WordProgress } from '../types'
 import { questionType, schedule } from './scheduler'
+import { makeProgress } from './testData'
 
 const TODAY = '2026-05-10'
 const TOMORROW = '2026-05-11'
-
-function makeProgress(changes: Partial<WordProgress> = {}): WordProgress {
-  return {
-    box: 1,
-    dueDate: TODAY,
-    lapsed: false,
-    learned: false,
-    wrongCount: 0,
-    wrongByType: { meaning: 0, article: 0, sentence: 0 },
-    lastSeen: '2026-05-01',
-    ...changes,
-  }
-}
 
 function answer(progress: WordProgress | null, correct: boolean, pos: PartOfSpeech = 'noun') {
   return schedule(progress, { pos, correct, today: TODAY })
