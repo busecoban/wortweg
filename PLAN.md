@@ -1,0 +1,289 @@
+# Implementation Plan
+
+This document describes how Wortweg is built: the order of work, the design decisions behind it, and the criteria each step must meet. Product requirements, scheduling rules and the data model are defined in [SPEC.md](SPEC.md).
+
+## Progress
+
+**Foundation**
+- [ ] [Step 1: CI/CD pipeline](#step-1-cicd-pipeline)
+- [ ] [Step 2: Data model and validation](#step-2-data-model-and-validation)
+
+**Content**
+- [ ] [Step 3: Word list extraction](#step-3-word-list-extraction)
+- [ ] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
+
+**Core logic**
+- [ ] [Step 5: Scheduler](#step-5-scheduler)
+- [ ] [Step 6: Session selection](#step-6-session-selection)
+- [ ] [Step 7: Persistence](#step-7-persistence)
+
+**User interface**
+- [ ] [Step 8: Question card](#step-8-question-card)
+- [ ] [Step 9: Home screen and session flow](#step-9-home-screen-and-session-flow)
+- [ ] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
+
+**Release**
+- [ ] [Step 11: Offline support](#step-11-offline-support)
+- [ ] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
+- [ ] [Step 13: Documentation and release](#step-13-documentation-and-release)
+
+Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
+
+## Development workflow
+
+Each step is developed on its own branch and goes through four stages:
+
+1. **Plan:** review the step and the related sections of the specification.
+2. **Code:** implement the change together with its tests.
+3. **Test:** lint, type checking and the full test suite must pass.
+4. **Review:** check the change against the specification and this plan.
+
+Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
+
+## Design decisions
+
+### Review intervals
+
+After a correct answer, the next review date uses the interval of the box in which the word was asked, not the box it moves to. A word answered correctly in box 1 moves to box 2 and is due again in 1 day.
+
+Without mistakes, a word is reviewed after 1, 2, 4 and 7 days and is learned 14 days after its first answer. New words are selected after the due reviews are completed, so a set unlocked by those reviews is available the same day. Together, these rules keep set unlocking in pace with the default of 10 new words per day. Applying the interval of the new box would space reviews further apart (27 days in total) but delay each unlock and reduce the pace to 6–7 new words per day. The 14-day interval of box 5 applies only after a lapse.
+
+### Answer feedback
+
+Article colours overlap with the usual feedback colours: *die* is red and *das* is green. Correct and incorrect answers are therefore also marked with an icon and a border, never by colour alone.
+
+### Distractors
+
+A distractor never shares its German form or Turkish meaning with the correct answer or the other distractor. This guarantees that each meaning question has exactly one correct option.
+
+### Vocabulary data
+
+- Word IDs are stable after release, because learning progress is stored by ID. Homographs are distinguished by a suffix, such as `see-der` and `see-die`.
+- Plural-only nouns, such as *Eltern*, use the article `die` and repeat the word in `plural`. A `null` plural is reserved for singular-only nouns.
+
+### Content delivery
+
+The first three sets are written before the application logic, so that development and testing use real vocabulary. The remaining sets are delivered in batches. This refines the content pipeline in the specification, which generates all content before development starts.
+
+## Implementation steps
+
+### Step 1: CI/CD pipeline
+
+Establish automated quality checks and deployment before any feature work.
+
+**Scope**
+- Application scaffold with Vite, React, TypeScript, ESLint and Vitest
+- Continuous integration with GitHub Actions on every push and pull request: install, lint, type check, test, build
+- Public GitHub repository with a protected `main` branch
+- Continuous deployment to Cloudflare Pages after CI passes: production from `main`, preview deployments for pull requests
+- Cloudflare credentials stored as GitHub Actions secrets; no deployment for pull requests from forks
+
+**Tests**
+- Smoke test that renders the application
+
+**Acceptance criteria**
+- A pull request with a failing check cannot be merged.
+- Each pull request from the repository receives a working preview URL.
+- Merging to `main` updates the production site, and a failed CI run deploys nothing.
+
+### Step 2: Data model and validation
+
+Define the shared types and the rules that protect the vocabulary data.
+
+**Scope**
+- Types for words, sets, learning progress, settings and daily state
+- `validateWords`, which reports every violation of the data validation rules in the specification
+
+**Tests**
+- A valid fixture passes
+- One invalid fixture per rule produces the expected error
+
+**Acceptance criteria**
+- Every data validation rule in the specification is implemented and tested.
+
+### Step 3: Word list extraction
+
+Extract headwords, articles, plurals and parts of speech from the Goethe A2 word list with a script that runs locally only.
+
+**Scope**
+- `scripts/extract-wordlist.ts`, with parsing separated from file access
+- Output written to the ignored `source/` directory
+- A report of all lines that could not be parsed
+
+**Tests**
+- Nouns with a plural, singular-only and plural-only nouns, verbs, adjectives and invalid lines, using invented examples
+
+**Acceptance criteria**
+- The word count and a random sample match the source document.
+- Neither the source document nor its extracted text is committed.
+
+### Step 4: Set catalogue and initial content
+
+Define the learning route and write the first three sets.
+
+**Scope**
+- About 50 themed sets, ordered from the most everyday topics, with every extracted word assigned to one set, recorded in `scripts/set-catalogue.json`
+- `src/data/words.json` with about 60 words, including Turkish meanings, original example sentences and translations; it contains only sets whose content is complete
+
+**Tests**
+- `words.json` passes `validateWords` in CI
+
+**Acceptance criteria**
+- Meanings and sentences have been reviewed manually.
+- Each sentence gap has only one sensible answer among its options.
+
+### Step 5: Scheduler
+
+Implement the Leitner rules as pure functions.
+
+**Scope**
+- Date helpers for local calendar days in `YYYY-MM-DD` format
+- `questionType`, which selects the question type from the box and part of speech
+- `schedule`, which returns the updated progress after an answer; the current date is passed as an argument
+
+**Tests**
+- Promotion and due date for every box
+- Incorrect answers, including repeated ones: unchanged box and question type, due the next day, updated counters
+- Recovery after a lapse, including in box 5
+- Transition from box 5 to learned
+- Question types for nouns and other words in every box
+- Month and year boundaries, leap days and daylight saving changes
+
+**Acceptance criteria**
+- All scheduling cases in the specification's definition of done are covered.
+
+### Step 6: Session selection
+
+Determine which words are asked and which options are shown.
+
+**Scope**
+- `isSetUnlocked`: a set opens when at least 80% of the words in the previous set have reached box 3
+- `pickSession`: due reviews, oldest first, followed by new words up to the daily limit; new words are selected once the reviews are completed
+- `pickDistractors`: two words with the same part of speech from the same set, with a fallback to the full list
+
+**Tests**
+- Progress below, at and above the unlock threshold
+- Review order, exclusion of learned words, and an empty session
+- Daily limit, including a change during the day
+- New words from a set unlocked by the same day's reviews
+- Distractor fallback and uniqueness
+
+**Acceptance criteria**
+- Results are reproducible in tests: the date and the source of randomness are passed as arguments.
+
+### Step 7: Persistence
+
+Store progress, settings and daily state on the device.
+
+**Scope**
+- `src/storage.ts` as the only module that accesses `localStorage`, using the key `wortweg:v1` and a `version` field for future migrations
+- Daily counter reset when the local date changes
+- Request for persistent browser storage where supported
+
+**Tests**
+- Save and load, first launch, corrupted data, date change, and browsers without persistent storage support
+
+**Acceptance criteria**
+- Missing or corrupted data never prevents the application from starting.
+
+### Step 8: Question card
+
+Build the component used for all three question types.
+
+**Scope**
+- Meaning, article and sentence questions with three options in random order
+- Turkish meaning shown with article questions for homographs, such as *der See* and *die See*
+- Answer feedback followed by the full card
+- A shared component for article colours, with plurals in a neutral colour
+- Mobile-first layout with a Turkish interface
+
+**Tests**
+- Prompt and options for each question type
+- Feedback for correct and incorrect answers, and the content of the full card
+- The article stays hidden until an article question is answered
+- Only the first selected option is counted
+
+**Acceptance criteria**
+- Article colours are applied wherever an article is shown.
+
+### Step 9: Home screen and session flow
+
+Connect the scheduler, storage and question card into a complete session.
+
+**Scope**
+- Home screen with the number of due reviews and currently available new words
+- New words from a set unlocked during the reviews are added to the same session
+- Session with progress saved after every answer
+- Summary with the number of correct answers and the words from the session that are due the next day
+- Navigation between the three screens without a router library
+
+**Tests**
+- Complete session flow, from start to summary and saved progress
+- Resuming an interrupted session
+- Continuing with new words after the reviews unlock a set
+
+**Acceptance criteria**
+- Closing the application during a session does not lose any answers.
+
+### Step 10: Route and settings screens
+
+Show progress along the route and make the daily goal configurable.
+
+**Scope**
+- Route screen with finished, open and locked sets, and the progress of open sets
+- Settings screen with 5, 10, 15 or 20 new words per day
+
+**Tests**
+- Display of each set state and its progress
+- A changed setting is saved and reflected on the home screen
+
+**Acceptance criteria**
+- The route screen and session selection use the same unlock logic.
+
+### Step 11: Offline support
+
+Make the application installable and fully usable without a connection.
+
+**Scope**
+- Web app manifest and icons
+- Service worker that precaches the application and vocabulary
+- Updates that do not interrupt an active session
+
+**Tests**
+- CI check that the build contains the manifest and the service worker
+
+**Acceptance criteria**
+- After the first visit, the application reloads and completes a session without a network connection.
+
+### Step 12: Complete vocabulary
+
+Add the remaining sets in batches of about ten, with one pull request per batch.
+
+**Scope**
+- Meanings, example sentences and translations for all remaining words
+
+**Tests**
+- `words.json` passes `validateWords` for every batch
+
+**Acceptance criteria**
+- Every word in the extracted list is included in a set.
+- A sample of the content has been reviewed manually.
+
+### Step 13: Documentation and release
+
+Prepare the project for daily use and public presentation.
+
+**Scope**
+- README with a project overview, setup instructions, a description of the pipeline and a screenshot
+- Final check against the definition of done in the specification
+
+**Tests**
+- The full test suite passes on `main`
+- Manual test on a phone: installation and a complete session in airplane mode
+
+**Acceptance criteria**
+- All release criteria in the definition of done are met, and the two-week daily use period can begin.
+
+## Out of scope
+
+Features listed under "Out of scope" in the [specification](SPEC.md#out-of-scope) are not part of this plan and will be considered for a later version.
