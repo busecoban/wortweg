@@ -19,6 +19,11 @@ export interface Session {
   newWords: Word[]
 }
 
+/** The counter of today; it starts again when the local date changes. */
+export function getDaily(daily: DailyState, today: LocalDate): DailyState {
+  return daily.date === today ? daily : { date: today, newIntroducedToday: 0 }
+}
+
 /** The first set is always open; the others open when most of the previous set has reached box 3. */
 export function isSetUnlocked(
   setId: string,
@@ -56,13 +61,13 @@ export function pickSession({
     })
     .sort((a, b) => progress[a.id].dueDate.localeCompare(progress[b.id].dueDate))
 
-  const introducedToday = daily.date === today ? daily.newIntroducedToday : 0
+  const { newIntroducedToday } = getDaily(daily, today)
   const newWords = [...sets]
     .sort((a, b) => a.order - b.order)
     .filter((set) => isSetUnlocked(set.id, vocabulary, progress))
     .flatMap((set) => words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
-    .slice(0, Math.max(0, newPerDay - introducedToday))
+    .slice(0, Math.max(0, newPerDay - newIntroducedToday))
 
   return { reviews, newWords }
 }

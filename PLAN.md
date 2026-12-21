@@ -15,7 +15,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Core logic**
 - [x] [Step 5: Scheduler](#step-5-scheduler)
 - [x] [Step 6: Session selection](#step-6-session-selection)
-- [ ] [Step 7: Persistence](#step-7-persistence)
+- [x] [Step 7: Persistence](#step-7-persistence)
 
 **User interface**
 - [ ] [Step 8: Question card](#step-8-question-card)
@@ -192,7 +192,7 @@ Store progress, settings and daily state on the device.
 - Exported data can be imported again without loss; invalid or incompatible files are rejected
 
 **Acceptance criteria**
-- Missing or corrupted data never prevents the application from starting.
+- Missing or corrupted data never prevents the application from starting, and unreadable data is kept under a separate key.
 - A rejected import leaves the existing progress unchanged.
 
 ### Step 8: Question card
@@ -225,6 +225,7 @@ Connect the scheduler, storage and question card into a complete session.
 - Session with progress saved after every answer
 - Summary with the number of correct answers and the words from the session that are due the next day
 - Navigation between the three screens without a router library
+- Message when progress cannot be saved, such as when storage is full or blocked
 
 **Tests**
 - Complete session flow, from start to summary and saved progress
