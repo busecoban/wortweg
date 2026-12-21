@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, Word } from '../types'
 import { schedule } from './scheduler'
-import { isSetUnlocked, pickSession, type ProgressById, type SessionInput } from './session'
+import { getSetState, isSetUnlocked, pickSession, type ProgressById, type SessionInput } from './session'
 import { makeProgress, makeVocabulary } from './testData'
 
 const TODAY = '2026-05-10'
@@ -146,4 +146,15 @@ test('the session is empty when nothing is due and the limit is reached', () => 
   const daily = { date: TODAY, newIntroducedToday: 3 }
 
   expect(pick({ progress: advance('a', 3), daily })).toEqual({ reviews: [], newWords: [] })
+})
+
+test.each([
+  [0, ['open', 'locked', 'locked']],
+  [4, ['open', 'open', 'locked']],
+  [5, ['finished', 'open', 'locked']],
+])('getSetState with %i of 5 words in box 3 of the first set', (count, expected) => {
+  const vocabulary = makeVocabulary({ a: 5, b: 5, c: 5 })
+  const progress = advance('a', count)
+
+  expect(vocabulary.sets.map((set) => getSetState(set.id, vocabulary, progress))).toEqual(expected)
 })

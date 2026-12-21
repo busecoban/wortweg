@@ -37,11 +37,11 @@ export function HomeScreen({
 
   return (
     <main>
-      <header className="home-header">
+      <header className="screen-header">
         <h1 ref={heading} tabIndex={-1}>
           Wortweg
         </h1>
-        <span className="home-date">{formatDate(today)}</span>
+        <span>{formatDate(today)}</span>
       </header>
 
       <div className="home-work">

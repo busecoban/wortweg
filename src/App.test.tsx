@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
-import { loadData, saveData, type StoredData } from './storage'
+import { loadData, saveData, serializeData, type StoredData } from './storage'
 
 const today = '2026-05-10'
 const vocabulary = makeVocabulary({ a: 5, b: 3 })
@@ -108,6 +108,123 @@ test('navigates between the three screens', () => {
   expect(screen.getByRole('heading', { name: 'Wortweg' })).toBeInTheDocument()
 })
 
+describe('settings', () => {
+  test('a changed daily goal is saved and used on the home screen', () => {
+    renderApp()
+    expect(getCount('yeni kelime')).toBe('5')
+    click('Ayarlar')
+    expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
+
+    fireEvent.click(screen.getByRole('radio', { name: '5' }))
+
+    expect(screen.getByRole('radio', { name: '5' })).toBeChecked()
+    expect(loadData(today).settings.newPerDay).toBe(5)
+
+    store({ ...loadData(today), daily: { date: today, newIntroducedToday: 3 } })
+    fireEvent(window, new StorageEvent('storage'))
+    click('Bugün')
+    expect(getCount('yeni kelime')).toBe('2')
+  })
+
+  describe('import', () => {
+    const backup: StoredData = {
+      ...loadData(today),
+      progress: { a1: makeProgress(), a2: makeProgress() },
+      settings: { newPerDay: 20 },
+    }
+
+    beforeEach(() => {
+      store({ progress: { a3: makeProgress() } })
+      renderApp()
+      click('Ayarlar')
+    })
+
+    const selectFile = (content: string) =>
+      fireEvent.change(screen.getByLabelText('İçe aktar'), {
+        target: { files: [new File([content], 'wortweg.json')] },
+      })
+
+    test('replaces the progress after a confirmation', async () => {
+      selectFile(serializeData(backup))
+
+      expect(await screen.findByRole('alert')).toHaveTextContent(
+        'Dosyada 2 kelimenin ilerlemesi var. Bu cihazdaki 1 kelimenin ilerlemesi',
+      )
+      expect(screen.getByRole('alert')).toHaveFocus()
+      expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
+
+      click('Değiştir')
+
+      expect(loadData(today)).toEqual(backup)
+      expect(screen.getByText('İlerleme içe aktarıldı.')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'İlerleme bu cihazda' })).toHaveFocus()
+      expect(screen.getByRole('radio', { name: '20' })).toBeChecked()
+    })
+
+    test('does not report success when the data cannot be saved', async () => {
+      selectFile(serializeData(backup))
+      await screen.findByRole('alert')
+      vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+        throw new DOMException('Full', 'QuotaExceededError')
+      })
+
+      click('Değiştir')
+
+      expect(screen.getByRole('alert')).toHaveTextContent('İlerlemen kaydedilemedi')
+      expect(screen.queryByText('İlerleme içe aktarıldı.')).not.toBeInTheDocument()
+    })
+
+    test('changes nothing when it is cancelled', async () => {
+      selectFile(serializeData(backup))
+      await screen.findByRole('alert')
+
+      click('Vazgeç')
+
+      expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
+      expect(screen.queryByRole('alert')).not.toBeInTheDocument()
+      expect(screen.getByLabelText('İçe aktar')).toBeInTheDocument()
+      expect(screen.getByRole('heading', { name: 'İlerleme bu cihazda' })).toHaveFocus()
+    })
+
+    test('shows an error for an invalid file', async () => {
+      selectFile('{"version": 99}')
+
+      expect(await screen.findByText(/Bu dosya okunamadı/)).toBeInTheDocument()
+      expect(screen.queryByRole('button', { name: 'Değiştir' })).not.toBeInTheDocument()
+      expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
+    })
+  })
+
+  test('shows an error when the export fails', async () => {
+    URL.createObjectURL = () => {
+      throw new Error('Failed')
+    }
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    renderApp()
+    click('Ayarlar')
+
+    click('Dışa aktar')
+
+    expect(await screen.findByText('Dosya dışa aktarılamadı.')).toBeInTheDocument()
+  })
+
+  test('exports the stored data', async () => {
+    const createObjectURL = vi.fn<(file: File) => string>(() => 'blob:test')
+    URL.createObjectURL = createObjectURL
+    vi.stubGlobal('matchMedia', () => ({ matches: false }))
+    vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => {})
+    store({ progress: { a3: makeProgress() } })
+    renderApp()
+    click('Ayarlar')
+
+    click('Dışa aktar')
+
+    const [file] = createObjectURL.mock.calls[0]
+    expect(file.name).toBe('wortweg-2026-05-10.json')
+    expect(JSON.parse(await file.text())).toEqual(loadData(today))
+  })
+})
+
 describe('session', () => {
   test('runs from the start to the summary and saves the progress', () => {
     store({
@@ -197,6 +314,21 @@ describe('session', () => {
     answer(true)
 
     expect(Object.keys(loadData(today).progress).sort()).toEqual(['a1', 'a4'])
+  })
+
+  test('keeps the summary when other progress is imported in another tab', () => {
+    store({ daily: { date: today, newIntroducedToday: 9 } })
+    renderApp()
+    click('Başla')
+    answer(false)
+    click('Devam')
+    expect(screen.getByText('Yarın tekrar gelecek 1 kelime')).toBeInTheDocument()
+
+    store({ progress: {} })
+    fireEvent(window, new StorageEvent('storage'))
+
+    expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+    expect(screen.queryByText(/Yarın tekrar gelecek/)).not.toBeInTheDocument()
   })
 
   test('returns to the home screen when it is closed', () => {

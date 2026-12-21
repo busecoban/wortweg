@@ -64,6 +64,20 @@ export function isSetUnlocked(
   return previous.advanced >= previous.needed
 }
 
+export type SetState = 'finished' | 'open' | 'locked'
+
+/** A set is finished when all its words have reached box 3, not only those needed for the next set. */
+export function getSetState(
+  setId: string,
+  vocabulary: Vocabulary,
+  progress: ProgressById,
+): SetState {
+  if (!isSetUnlocked(setId, vocabulary, progress)) return 'locked'
+
+  const { advanced, total } = getSetProgress(setId, vocabulary, progress)
+  return advanced === total ? 'finished' : 'open'
+}
+
 /**
  * Selects the due reviews, oldest first, and the new words up to the daily limit.
  *

@@ -1,10 +1,12 @@
 import { useEffect, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { Navigation, type Screen } from './components/Navigation'
+import { RouteScreen } from './components/RouteScreen'
 import { SessionScreen } from './components/SessionScreen'
+import { SettingsScreen } from './components/SettingsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer } from './logic/answer'
-import { loadData, requestPersistentStorage, saveData } from './storage'
+import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
 import type { Vocabulary, Word } from './types'
 import { useToday } from './useToday'
 
@@ -38,10 +40,16 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     setIsBackFromSession(false)
   }
 
-  function saveAnswer(word: Word, correct: boolean) {
-    const newData = applyAnswer(data, { word, correct, today })
+  /** Returns whether the new data was saved. */
+  function changeData(newData: StoredData): boolean {
+    const wasSaved = saveData(newData)
     setData(newData)
-    setIsSaved(saveData(newData))
+    setIsSaved(wasSaved)
+    return wasSaved
+  }
+
+  function saveAnswer(word: Word, correct: boolean) {
+    changeData(applyAnswer(data, { word, correct, today }))
   }
 
   return (
@@ -49,7 +57,7 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
       {!isSaved && (
         <p className="save-error" role="alert">
           İlerlemen kaydedilemedi. Cihazda yer kalmamış ya da tarayıcı kaydetmeyi engelliyor
-          olabilir. Uygulamayı kapatırsan son cevapların kaybolur.
+          olabilir. Uygulamayı kapatırsan son değişikliklerin kaybolur.
         </p>
       )}
 
@@ -73,14 +81,10 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
             />
           )}
           {screen === 'route' && (
-            <main>
-              <h1 className="screen-title">Rota</h1>
-            </main>
+            <RouteScreen vocabulary={vocabulary} progress={data.progress} />
           )}
           {screen === 'settings' && (
-            <main>
-              <h1 className="screen-title">Ayarlar</h1>
-            </main>
+            <SettingsScreen data={data} today={today} onChange={changeData} />
           )}
           <Navigation screen={screen} onChange={changeScreen} />
         </>

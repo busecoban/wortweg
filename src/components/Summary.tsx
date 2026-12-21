@@ -23,8 +23,9 @@ export function Summary({ results, progress, onClose }: SummaryProps) {
 
   const correctCount = results.filter((result) => result.correct).length
   const wordsForTomorrow = [...new Set(results.map((result) => result.word))].filter((word) => {
-    const { dueDate, lastSeen } = progress[word.id]
-    return dueDate === addDays(lastSeen, 1)
+    // There is no entry if other progress was imported in another tab.
+    const entry = progress[word.id]
+    return entry !== undefined && entry.dueDate === addDays(entry.lastSeen, 1)
   })
 
   return (

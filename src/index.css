@@ -206,7 +206,8 @@ main {
   gap: 12px;
 }
 
-.result {
+.result,
+.visually-hidden {
   position: absolute;
   width: 1px;
   height: 1px;
@@ -316,21 +317,20 @@ main {
 
 /* Home screen */
 
-.home-header {
+.screen-header {
   display: flex;
   align-items: center;
   justify-content: space-between;
   min-height: 44px;
 }
 
-.home-header h1,
-.screen-title {
+.screen-header h1 {
   font-family: var(--font-display);
   font-size: 20px;
   font-weight: 700;
 }
 
-.home-date {
+.screen-header span {
   color: var(--text-muted);
   font-size: 14px;
 }
@@ -509,4 +509,174 @@ main {
 
 .navigation button[aria-current='page'] {
   color: var(--text);
+}
+
+/* Route screen */
+
+.route {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route-set {
+  position: relative;
+  min-height: 68px;
+  padding: 0 0 18px 42px;
+}
+
+/* The line to the next set */
+.route-set:not(:last-child)::before {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 12px;
+  width: 3px;
+  background: var(--border);
+  content: '';
+}
+
+.route-set-finished:not(:last-child)::before {
+  background: var(--text);
+}
+
+.route-marker {
+  position: absolute;
+  left: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 26px;
+  height: 26px;
+  border: 3px solid var(--text);
+  border-radius: 50%;
+  background: var(--background);
+}
+
+.route-marker .icon {
+  width: 14px;
+  height: 14px;
+}
+
+.route-set-finished .route-marker {
+  background: var(--text);
+  color: var(--background);
+}
+
+.route-set-locked {
+  color: var(--text-muted);
+}
+
+.route-set-locked .route-marker {
+  border-color: var(--border);
+}
+
+.route-set-header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 14px;
+}
+
+.route-set-header h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.route-set-header span {
+  flex: none;
+}
+
+.route-set-translation {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.route-set .segments {
+  height: 4px;
+  margin-top: 8px;
+}
+
+/* Settings screen */
+
+.settings-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0;
+  border: 0;
+}
+
+.settings-title {
+  padding: 0;
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* Puts the legend inside the panel instead of on its border. */
+legend.settings-title {
+  float: left;
+}
+
+/* An empty message takes no space, not even the gap above it. */
+.settings-panel [role='status']:empty {
+  margin-top: -12px;
+}
+
+.settings-note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.choices,
+.button-row {
+  display: grid;
+  gap: 8px;
+}
+
+.choices {
+  grid-template-columns: repeat(4, 1fr);
+}
+
+.button-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.choice,
+.secondary-button {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  border: 2px solid var(--border);
+  border-radius: 12px;
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.choice {
+  font-size: 17px;
+}
+
+.choice:has(:checked) {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--background);
+}
+
+.choice:has(:focus-visible),
+.secondary-button:has(:focus-visible) {
+  outline: 3px solid var(--article-der);
+  outline-offset: 3px;
+}
+
+.button-row .primary-button {
+  min-height: 48px;
+  border-radius: 12px;
+  font-size: 15px;
 }

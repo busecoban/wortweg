@@ -20,7 +20,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **User interface**
 - [x] [Step 8: Question card](#step-8-question-card)
 - [x] [Step 9: Home screen and session flow](#step-9-home-screen-and-session-flow)
-- [ ] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
+- [x] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
 
 **Release**
 - [ ] [Step 11: Offline support](#step-11-offline-support)
@@ -60,6 +60,14 @@ Without mistakes, a word is reviewed after 1, 2, 4 and 7 days and is learned 14 
 ### Answer feedback
 
 Article colours overlap with the usual feedback colours: *die* is red and *das* is green. Correct and incorrect answers are therefore marked with an icon and a border instead of a colour.
+
+### Finished sets
+
+The next set opens when 80% of a set has reached box 3. A set is shown as finished only when all its words have reached box 3, so more than one set can be open at the same time.
+
+### Exporting from an installed application
+
+Downloads are unreliable in applications installed to the iOS home screen. An installed application therefore exports progress with the share sheet if the browser can share the file, and with a normal download otherwise.
 
 ### Visual design
 
