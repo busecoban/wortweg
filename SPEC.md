@@ -109,7 +109,7 @@ Development uses Claude Code with two subagents, defined in `.claude/agents/`: `
 
 ## Definition of done
 - `main` is protected: a pull request cannot be merged unless CI (lint, typecheck, test, build) is green.
-- Merging to `main` deploys to `wortweg.pages.dev` automatically; pull requests get a preview URL.
+- Merging to `main` deploys to `wortweg-app.pages.dev` automatically; pull requests get a preview URL.
 - All Goethe A2 words are in `words.json` in themed sets, and the data validation test passes.
 - Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, set unlock at 80%, daily new word limit.
 - On a phone, the app installs to the home screen and a full session works in airplane mode.
