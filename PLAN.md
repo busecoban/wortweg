@@ -75,7 +75,7 @@ Establish automated quality checks and deployment before any feature work.
 - Application scaffold with Vite, React, TypeScript, ESLint and Vitest
 - Continuous integration with GitHub Actions on every push and pull request: install, lint, type check, test, build
 - Public GitHub repository with a protected `main` branch
-- Continuous deployment to Cloudflare Pages after CI passes: production from `main`, preview deployments for pull requests
+- Continuous deployment to Cloudflare Workers after CI passes: production from `main`, preview deployments for pull requests
 - Cloudflare credentials stored as GitHub Actions secrets; no deployment for pull requests from forks
 
 **Tests**

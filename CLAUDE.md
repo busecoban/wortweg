@@ -15,7 +15,7 @@ PLAN.md lists the implementation steps; the first unchecked step is the current 
 - Word data: `src/data/words.json`, generated once and committed
 - Vitest for the scheduler and the data validation test; React Testing Library for one session flow test; ESLint + `tsc --noEmit`
 - CI: GitHub Actions on every push and pull request (install, lint, typecheck, test, build)
-- CD: on merge to `main`, deploy `dist/` to Cloudflare Pages with `wrangler pages deploy`; the API token lives in GitHub Actions secrets
+- CD: on merge to `main`, deploy `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the API token lives in GitHub Actions secrets
 
 ### Key constraints
 - Scheduling rules live in pure functions (`schedule`, `pickSession`, `pickDistractors`, `isSetUnlocked`) with unit tests. Dates are local calendar days (`YYYY-MM-DD`), never 24-hour periods.
@@ -34,7 +34,7 @@ PLAN.md lists the implementation steps; the first unchecked step is the current 
 - `npm test`: run all tests once
 - `npm run build`: production build to `dist/`
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, test and build on every push and pull request. There is no deploy command yet; it comes with the deployment part of PLAN.md step 1.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, test and build on every push and pull request. When they pass, the `deploy` job publishes to the Cloudflare Worker `wortweg` (`wrangler.jsonc`): production from `main`, a preview for each pull request. There is no local deploy command.
 
 ## Rules
 - Read SPEC.md first.

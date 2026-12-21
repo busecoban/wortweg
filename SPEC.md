@@ -79,16 +79,16 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 
 ## Tech stack and rationale
 
-### Option A: Vite + React + TypeScript, Cloudflare Pages (chosen)
+### Option A: Vite + React + TypeScript, Cloudflare Workers (chosen)
 - **Framework:** React + TypeScript on Vite. No router library: three screens (Home/Session, Route, Settings) switched by state.
 - **PWA:** `vite-plugin-pwa` (Workbox service worker, precaches the app and `words.json`).
 - **Storage:** `localStorage` behind a small `storage.ts` module (progress for ~1,000 words is well under 1 MB).
 - **Tests:** Vitest for the scheduler and data validation; React Testing Library for one session flow test.
 - **Quality:** ESLint + `tsc --noEmit`.
 - **CI (set up first, step 1 of PLAN.md):** GitHub Actions on every push and pull request: install, lint, typecheck, test, build.
-- **CD:** on merge to `main`, a GitHub Actions job deploys `dist/` to Cloudflare Pages with `wrangler pages deploy`; the Cloudflare API token lives in GitHub Actions secrets. Pull requests get a preview URL.
+- **CD:** on merge to `main`, a GitHub Actions job deploys `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the Cloudflare API token lives in GitHub Actions secrets. Pull requests get a preview URL with `wrangler preview`.
 - **Repo:** one public GitHub repo `busecoban/wortweg` with an MIT licence for the code.
-- **Pros:** React has a mature ecosystem and strong testing support; Cloudflare Pages provides preview deployments for pull requests; static hosting is free and offline-friendly.
+- **Pros:** React has a mature ecosystem and strong testing support; Cloudflare Workers provides preview deployments for pull requests; static hosting is free and offline-friendly.
 - **Cons:** React is heavier than needed for three screens; `localStorage` is lost if the browser data is cleared.
 
 ### Option B: Vite + React + TypeScript, GitHub Pages
@@ -96,7 +96,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 - **Pros:** everything in one place, no Cloudflare token needed.
 - **Cons:** no per-PR preview URLs.
 
-**Decision:** Option A. A pipeline with production deployments and PR previews allows every change to be checked in a real environment before it is merged.
+**Decision:** Option A. A pipeline with production deployments and PR previews allows every change to be checked in a real environment before it is merged. Cloudflare Workers is used instead of Cloudflare Pages because `pages.dev` addresses are not reachable from all networks, including those the app is used on.
 
 ## Engineering goals
 - **CI/CD:** a GitHub Actions pipeline with lint, typecheck, test and build on every push, and automatic deploy with a secret on merge.
@@ -109,7 +109,7 @@ Development uses Claude Code with two subagents, defined in `.claude/agents/`: `
 
 ## Definition of done
 - `main` is protected: a pull request cannot be merged unless CI (lint, typecheck, test, build) is green.
-- Merging to `main` deploys to `wortweg.pages.dev` automatically; pull requests get a preview URL.
+- Merging to `main` deploys to `wortweg.busecoban.workers.dev` automatically; pull requests get a preview URL.
 - All Goethe A2 words are in `words.json` in themed sets, and the data validation test passes.
 - Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, set unlock at 80%, daily new word limit.
 - On a phone, the app installs to the home screen and a full session works in airplane mode.
