@@ -306,15 +306,17 @@ Add the remaining sets in batches of about ten, with one commit per batch.
 - Every word in the working list is included in a set.
 - A sample of the content has been reviewed manually.
 
-### Step 13: Documentation and release
+### Step 13: Introduction, documentation and release
 
 Prepare the project for daily use and public presentation.
 
 **Scope**
+- Introduction on the first launch and a "Nasıl çalışır?" page in the settings
 - README with a project overview, setup instructions, a description of the pipeline and a screenshot
 - Final check against the definition of done in the specification
 
 **Tests**
+- The introduction is shown once and can be skipped; the help page opens from the settings and returns
 - The full test suite passes on `main`
 - Manual test on a phone: installation and a complete session in airplane mode
 

@@ -155,3 +155,17 @@ describe('requestPersistentStorage', () => {
     expect(await requestPersistentStorage()).toBe(false)
   })
 })
+
+describe('the seen introduction', () => {
+  test('is kept', () => {
+    const data = makeData({ settings: { newPerDay: 10, onboardingSeen: true } })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+
+  test('must be a boolean', () => {
+    const data = { ...makeData(), settings: { newPerDay: 10, onboardingSeen: 'yes' } }
+
+    expect(parseData(JSON.stringify(data), TODAY)).toBeNull()
+  })
+})

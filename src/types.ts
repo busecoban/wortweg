@@ -51,6 +51,8 @@ export interface WordProgress {
 
 export interface Settings {
   newPerDay: number
+  /** Missing until the introduction of the first launch was finished or skipped. */
+  onboardingSeen?: boolean
 }
 
 export interface DailyState {

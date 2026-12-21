@@ -1,6 +1,8 @@
+import { useEffect, useRef, useState } from 'react'
 import { NEW_PER_DAY_OPTIONS, type StoredData } from '../storage'
 import type { Article, LocalDate } from '../types'
 import { Backup } from './Backup'
+import { HowItWorks } from './HowItWorks'
 import { ArticleLabel } from './WordLabel'
 
 const ARTICLE_COLOURS: [Article, string][] = [
@@ -17,11 +19,34 @@ interface SettingsScreenProps {
 }
 
 export function SettingsScreen({ data, today, onChange }: SettingsScreenProps) {
+  const [isHelpOpen, setIsHelpOpen] = useState(false)
+  const helpButton = useRef<HTMLButtonElement>(null)
+  const wasHelpOpen = useRef(false)
+
+  // The button that opened the help page gets the focus back.
+  useEffect(() => {
+    if (!isHelpOpen && wasHelpOpen.current) helpButton.current?.focus()
+    wasHelpOpen.current = isHelpOpen
+  }, [isHelpOpen])
+
+  if (isHelpOpen) {
+    return <HowItWorks onClose={() => setIsHelpOpen(false)} />
+  }
+
   return (
     <main>
       <header className="screen-header">
         <h1>Ayarlar</h1>
       </header>
+
+      <button
+        ref={helpButton}
+        type="button"
+        className="secondary-button"
+        onClick={() => setIsHelpOpen(true)}
+      >
+        Nasıl çalışır?
+      </button>
 
       <fieldset className="panel settings-panel">
         <legend className="settings-title">Günde yeni kelime</legend>

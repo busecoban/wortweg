@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { Navigation, type Screen } from './components/Navigation'
+import { Onboarding } from './components/Onboarding'
 import { RouteScreen } from './components/RouteScreen'
 import { SessionScreen } from './components/SessionScreen'
 import { SettingsScreen } from './components/SettingsScreen'
@@ -30,6 +31,15 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     window.addEventListener('storage', reload)
     return () => window.removeEventListener('storage', reload)
   }, [today])
+
+  // Someone who already has progress knows the app, for example after an update or an import.
+  const isFirstLaunch = !data.settings.onboardingSeen && Object.keys(data.progress).length === 0
+
+  function finishOnboarding() {
+    changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })
+    // The same as after a session: the focused button is gone.
+    setIsBackFromSession(true)
+  }
 
   function startSession() {
     setIsSessionOpen(true)
@@ -72,7 +82,9 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
         </p>
       )}
 
-      {isSessionOpen ? (
+      {isFirstLaunch ? (
+        <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
+      ) : isSessionOpen ? (
         <SessionScreen
           vocabulary={vocabulary}
           data={data}

@@ -13,6 +13,8 @@ const vocabulary = makeVocabulary({ a: 5, b: 3 })
 beforeEach(() => {
   localStorage.clear()
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 4, 10, 12) })
+  // The introduction of the first launch has its own tests.
+  store({ settings: { newPerDay: 10, onboardingSeen: true } })
 })
 
 afterEach(() => {
@@ -447,4 +449,84 @@ test('warns when the progress cannot be saved, until saving works again', () => 
   answer(true)
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(Object.keys(loadData(today).progress)).toEqual(['a1', 'a2'])
+})
+
+describe('onboarding', () => {
+  const title = (name: string) => screen.getByRole('heading', { name })
+
+  beforeEach(() => localStorage.clear())
+
+  test('leads through three pages to the home screen and is not shown again', () => {
+    renderApp()
+    expect(title('Her gün 10 yeni kelime gelir')).toHaveFocus()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+
+    click('İleri')
+    expect(title('Doğru bildikçe aralıklar uzar')).toHaveFocus()
+    click('İleri')
+    expect(title('Yeni setler açılır')).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Atla' })).not.toBeInTheDocument()
+    click('Başlayalım')
+
+    expect(title('Wortweg')).toHaveFocus()
+    expect(loadData(today).settings.onboardingSeen).toBe(true)
+
+    cleanup()
+    renderApp()
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('can be skipped and is not shown again', () => {
+    renderApp()
+
+    click('Atla')
+
+    expect(title('Wortweg')).toBeInTheDocument()
+    cleanup()
+    renderApp()
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('is shown again if the app was closed before it was finished', () => {
+    renderApp()
+    click('İleri')
+    cleanup()
+
+    renderApp()
+
+    expect(title('Her gün 10 yeni kelime gelir')).toBeInTheDocument()
+  })
+
+  test('is not shown to someone who already has progress', () => {
+    store({ progress: { a1: makeProgress() } })
+
+    renderApp()
+
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('closes and warns when it cannot be saved', () => {
+    renderApp()
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Full', 'QuotaExceededError')
+    })
+
+    click('Atla')
+
+    expect(title('Wortweg')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('İlerlemen kaydedilemedi')
+  })
+})
+
+test('opens the help page from the settings and returns', () => {
+  renderApp()
+  click('Ayarlar')
+
+  click('Nasıl çalışır?')
+  expect(screen.getByRole('heading', { name: 'Nasıl çalışır?' })).toHaveFocus()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+
+  click('Ayarlara dön')
+  expect(screen.getByRole('button', { name: 'Nasıl çalışır?' })).toHaveFocus()
+  expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
 })

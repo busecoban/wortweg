@@ -1,7 +1,7 @@
 import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
 
 const UNLOCK_BOX: Box = 3
-const UNLOCK_PERCENT = 80
+export const UNLOCK_PERCENT = 80
 
 /** Progress by word id. Words that were never asked have no entry. */
 export type ProgressById = Record<string, WordProgress>

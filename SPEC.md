@@ -13,6 +13,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come only from open sets; the next set opens when 80% of the current set's words reach box 3. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
 - [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device.
+- [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the growing intervals and how sets open; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the same rules. The help page names the stages of a word (new, being learned, known well, learned). Neither shows box numbers.
 
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
