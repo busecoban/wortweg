@@ -23,7 +23,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
 
 **Release**
-- [ ] [Step 11: Offline support](#step-11-offline-support)
+- [x] [Step 11: Offline support](#step-11-offline-support)
 - [ ] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
 - [ ] [Step 13: Documentation and release](#step-13-documentation-and-release)
 
@@ -68,6 +68,10 @@ The next set opens when 80% of a set has reached box 3. A set is shown as finish
 ### Exporting from an installed application
 
 Downloads are unreliable in applications installed to the iOS home screen. An installed application therefore exports progress with the share sheet if the browser can share the file, and with a normal download otherwise.
+
+### Updates
+
+A new version is downloaded in the background and applied, with a reload, only while the home screen is shown. The application looks for a new version whenever it is opened or returns to the foreground, because an installed application can stay open for days.
 
 ### Visual design
 

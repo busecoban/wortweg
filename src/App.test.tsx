@@ -2,7 +2,10 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
+import { useAppUpdate } from './useAppUpdate'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
+
+vi.mock('./useAppUpdate', () => ({ useAppUpdate: vi.fn() }))
 
 const today = '2026-05-10'
 const vocabulary = makeVocabulary({ a: 5, b: 3 })
@@ -372,6 +375,41 @@ describe('session', () => {
     expect(asked).toEqual(['a4', 'a5', 'b1', 'b2', 'b3'])
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
   })
+})
+
+test('allows updates only on the home screen', () => {
+  const canUpdate = () => vi.mocked(useAppUpdate).mock.lastCall?.[0]
+  store({ daily: { date: today, newIntroducedToday: 9 } })
+  renderApp()
+  expect(canUpdate()).toBe(true)
+
+  click('Rota')
+  expect(canUpdate()).toBe(false)
+  click('Ayarlar')
+  expect(canUpdate()).toBe(false)
+  click('Bugün')
+  expect(canUpdate()).toBe(true)
+
+  click('Başla')
+  expect(canUpdate()).toBe(false)
+  answer(true)
+  click('Devam')
+  expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+  expect(canUpdate()).toBe(false)
+  click('Tamam')
+  expect(canUpdate()).toBe(true)
+})
+
+test('allows no updates while answers are not saved', () => {
+  renderApp()
+  click('Başla')
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('Full', 'QuotaExceededError')
+  })
+  answer(true)
+  click('Oturumu kapat')
+
+  expect(vi.mocked(useAppUpdate)).toHaveBeenLastCalledWith(false)
 })
 
 test('warns when the progress cannot be saved, until saving works again', () => {

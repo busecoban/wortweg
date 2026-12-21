@@ -1,8 +1,36 @@
 import react from '@vitejs/plugin-react'
+import { VitePWA } from 'vite-plugin-pwa'
 import { defineConfig } from 'vitest/config'
 
+const BACKGROUND = '#101317'
+
 export default defineConfig({
-  plugins: [react()],
+  plugins: [
+    react(),
+    VitePWA({
+      // A new version waits until the app activates it; see `useAppUpdate`.
+      registerType: 'prompt',
+      manifest: {
+        id: '/',
+        name: 'Wortweg',
+        short_name: 'Wortweg',
+        description: 'Almanca A2 kelimelerini aralıklı tekrarla öğren',
+        lang: 'tr',
+        display: 'standalone',
+        background_color: BACKGROUND,
+        theme_color: BACKGROUND,
+        icons: [
+          { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+          { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' },
+        ],
+      },
+      workbox: {
+        // Turkish and German need only the Latin fonts.
+        globPatterns: ['**/*.{html,js,css,svg}', '**/*-latin-{wght,ext-wght}-*.woff2'],
+      },
+    }),
+  ],
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',

@@ -8,6 +8,7 @@ import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer } from './logic/answer'
 import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
 import type { Vocabulary, Word } from './types'
+import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
 export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
@@ -17,6 +18,10 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   const [screen, setScreen] = useState<Screen>('home')
   const [isSessionOpen, setIsSessionOpen] = useState(false)
   const [isBackFromSession, setIsBackFromSession] = useState(false)
+
+  // An update reloads the page. That must not interrupt a session or an import, or delete
+  // answers that could not be saved.
+  useAppUpdate(screen === 'home' && !isSessionOpen && isSaved)
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {

@@ -68,6 +68,11 @@ main {
   padding: 20px 24px calc(28px + env(safe-area-inset-bottom));
 }
 
+/* The navigation has its own space for the home indicator of the phone. */
+main:has(+ .navigation) {
+  padding-bottom: 28px;
+}
+
 .save-error {
   margin: 16px 24px 0;
   padding: 14px 18px;
