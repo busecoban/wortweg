@@ -5,8 +5,8 @@ This document describes how Wortweg is built: the order of work, the design deci
 ## Progress
 
 **Foundation**
-- [ ] [Step 1: CI/CD pipeline](#step-1-cicd-pipeline)
-- [ ] [Step 2: Data model and validation](#step-2-data-model-and-validation)
+- [x] [Step 1: CI/CD pipeline](#step-1-cicd-pipeline)
+- [x] [Step 2: Data model and validation](#step-2-data-model-and-validation)
 
 **Content**
 - [ ] [Step 3: Word list extraction](#step-3-word-list-extraction)
@@ -31,14 +31,23 @@ Steps are completed in order. The exception is step 12, which can run alongside 
 
 ## Development workflow
 
-Each step is developed on its own branch and goes through four stages:
+Each step is a separate commit and goes through four stages:
 
 1. **Plan:** review the step and the related sections of the specification.
 2. **Code:** implement the change together with its tests.
 3. **Test:** lint, type checking and the full test suite must pass.
 4. **Review:** check the change against the specification and this plan.
 
-Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
+Related steps share a branch and are merged together in one pull request:
+
+| Branch | Steps |
+| --- | --- |
+| `data` | 2–4 |
+| `logic` | 5–7 |
+| `ui` | 8–10 |
+| `release` | 11–13 |
+
+CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
 
 ## Design decisions
 
@@ -257,7 +266,7 @@ Make the application installable and fully usable without a connection.
 
 ### Step 12: Complete vocabulary
 
-Add the remaining sets in batches of about ten, with one pull request per batch.
+Add the remaining sets in batches of about ten, with one commit per batch.
 
 **Scope**
 - Meanings, example sentences and translations for all remaining words
