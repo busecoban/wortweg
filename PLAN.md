@@ -13,7 +13,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
 
 **Core logic**
-- [ ] [Step 5: Scheduler](#step-5-scheduler)
+- [x] [Step 5: Scheduler](#step-5-scheduler)
 - [ ] [Step 6: Session selection](#step-6-session-selection)
 - [ ] [Step 7: Persistence](#step-7-persistence)
 
