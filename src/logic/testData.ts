@@ -40,3 +40,13 @@ export function makeProgress(changes: Partial<WordProgress> = {}): WordProgress 
     ...changes,
   }
 }
+
+/** Always returns the same sequence for the same seed. */
+export function makeRandom(seed = 1) {
+  // Spreads small seeds, which would otherwise all start with a number close to 0.
+  let state = (seed * 1000003) % 2147483647
+  return () => {
+    state = (state * 16807) % 2147483647
+    return state / 2147483647
+  }
+}

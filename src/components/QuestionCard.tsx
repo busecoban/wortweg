@@ -1,0 +1,121 @@
+import { useEffect, useRef, useState } from 'react'
+import type { Question, QuestionOption } from '../logic/question'
+import type { QuestionType } from '../types'
+import { CheckIcon, CrossIcon, RepeatIcon } from './icons'
+import { ArticleLabel, WordLabel } from './WordLabel'
+
+const INSTRUCTIONS: Record<QuestionType, string> = {
+  meaning: 'Anlamını seç',
+  article: 'Artikeli seç',
+  sentence: 'Eksik kelimeyi seç',
+}
+/** Longer words need a smaller font to fit on a phone. */
+const LONG_WORD_LENGTH = 11
+
+interface QuestionCardProps {
+  question: Question
+  onAnswer: (correct: boolean) => void
+  onNext: () => void
+}
+
+/** Asks one question and then shows the full card. Give each question its own `key`. */
+export function QuestionCard({ question, onAnswer, onNext }: QuestionCardProps) {
+  const [selected, setSelected] = useState<QuestionOption | null>(null)
+  const card = useRef<HTMLElement>(null)
+  const nextButton = useRef<HTMLButtonElement>(null)
+  const { word, type, options, hint } = question
+
+  // The focused button of the previous question is gone, so the focus moves to this question.
+  useEffect(() => card.current?.focus(), [])
+
+  useEffect(() => {
+    if (selected) nextButton.current?.focus({ preventScroll: true })
+  }, [selected])
+
+  function select(option: QuestionOption) {
+    setSelected(option)
+    onAnswer(option.correct)
+  }
+
+  return (
+    <section ref={card} className="question" aria-label="Soru" tabIndex={-1}>
+      <div className="prompt">
+        <p className="instruction">{INSTRUCTIONS[type]}</p>
+        <Prompt question={question} />
+        {hint && <p className="hint">{hint}</p>}
+      </div>
+
+      <div className="options">
+        {options.map((option) => (
+          <button
+            key={option.label}
+            type="button"
+            className={`option ${getOptionState(option, selected)}`}
+            disabled={selected !== null}
+            onClick={() => select(option)}
+          >
+            <span lang={type === 'meaning' ? undefined : 'de'}>
+              {option.article ? <ArticleLabel article={option.article} /> : option.label}
+            </span>{' '}
+            {selected && option.correct && <CheckIcon label="Doğru cevap" />}
+            {selected === option && !option.correct && <CrossIcon label="Senin cevabın" />}
+          </button>
+        ))}
+      </div>
+
+      <div className="feedback" role="status">
+        {selected && (
+          <>
+            <p className="result">{selected.correct ? 'Doğru' : 'Yanlış'}</p>
+            <div className="full-card">
+              <p className="full-card-word">
+                <WordLabel word={word} showPlural />
+              </p>
+              <p className="full-card-meaning">{word.tr}</p>
+              <p lang="de">{word.sentence.replace('___', word.de)}</p>
+              <p className="full-card-translation">{word.sentenceTr}</p>
+            </div>
+            {!selected.correct && (
+              <p className="repeat-note">
+                <RepeatIcon />
+                Yarın aynı soru tipiyle tekrar gelecek
+              </p>
+            )}
+          </>
+        )}
+      </div>
+
+      {selected && (
+        <button ref={nextButton} type="button" className="primary-button" onClick={onNext}>
+          Devam
+        </button>
+      )}
+    </section>
+  )
+}
+
+function Prompt({ question: { word, type } }: { question: Question }) {
+  if (type === 'sentence') {
+    const [before, after] = word.sentence.split('___')
+    return (
+      <h2 className="prompt-sentence" lang="de">
+        {before}
+        <span className="gap" role="img" aria-label="boşluk" />
+        {after}
+      </h2>
+    )
+  }
+
+  const size = word.de.length >= LONG_WORD_LENGTH ? 'prompt-word prompt-word-long' : 'prompt-word'
+  return (
+    <h2 className={size}>
+      {type === 'article' ? <span lang="de">{word.de}</span> : <WordLabel word={word} />}
+    </h2>
+  )
+}
+
+function getOptionState(option: QuestionOption, selected: QuestionOption | null): string {
+  if (!selected) return ''
+  if (option.correct) return 'option-correct'
+  return option === selected ? 'option-wrong' : ''
+}

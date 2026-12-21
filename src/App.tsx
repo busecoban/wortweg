@@ -1,8 +1,94 @@
-export function App() {
+import { useEffect, useState } from 'react'
+import { HomeScreen } from './components/HomeScreen'
+import { Navigation, type Screen } from './components/Navigation'
+import { RouteScreen } from './components/RouteScreen'
+import { SessionScreen } from './components/SessionScreen'
+import { SettingsScreen } from './components/SettingsScreen'
+import { vocabulary as allWords } from './data/vocabulary'
+import { applyAnswer } from './logic/answer'
+import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
+import type { Vocabulary, Word } from './types'
+import { useToday } from './useToday'
+
+export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
+  const today = useToday()
+  const [data, setData] = useState(() => loadData(today))
+  const [isSaved, setIsSaved] = useState(true)
+  const [screen, setScreen] = useState<Screen>('home')
+  const [isSessionOpen, setIsSessionOpen] = useState(false)
+  const [isBackFromSession, setIsBackFromSession] = useState(false)
+
+  // Another tab saved an answer. Without its data, the next save here would delete that answer.
+  useEffect(() => {
+    const reload = () => setData(loadData(today))
+    window.addEventListener('storage', reload)
+    return () => window.removeEventListener('storage', reload)
+  }, [today])
+
+  function startSession() {
+    setIsSessionOpen(true)
+    void requestPersistentStorage()
+  }
+
+  function closeSession() {
+    setIsSessionOpen(false)
+    setIsBackFromSession(true)
+  }
+
+  function changeScreen(newScreen: Screen) {
+    setScreen(newScreen)
+    setIsBackFromSession(false)
+  }
+
+  /** Returns whether the new data was saved. */
+  function changeData(newData: StoredData): boolean {
+    const wasSaved = saveData(newData)
+    setData(newData)
+    setIsSaved(wasSaved)
+    return wasSaved
+  }
+
+  function saveAnswer(word: Word, correct: boolean) {
+    changeData(applyAnswer(data, { word, correct, today }))
+  }
+
   return (
-    <main>
-      <h1>Wortweg</h1>
-      <p>Almanca A2 kelimeleri</p>
-    </main>
+    <div className="app">
+      {!isSaved && (
+        <p className="save-error" role="alert">
+          İlerlemen kaydedilemedi. Cihazda yer kalmamış ya da tarayıcı kaydetmeyi engelliyor
+          olabilir. Uygulamayı kapatırsan son değişikliklerin kaybolur.
+        </p>
+      )}
+
+      {isSessionOpen ? (
+        <SessionScreen
+          vocabulary={vocabulary}
+          data={data}
+          today={today}
+          onAnswer={saveAnswer}
+          onClose={closeSession}
+        />
+      ) : (
+        <>
+          {screen === 'home' && (
+            <HomeScreen
+              vocabulary={vocabulary}
+              data={data}
+              today={today}
+              focusHeading={isBackFromSession}
+              onStart={startSession}
+            />
+          )}
+          {screen === 'route' && (
+            <RouteScreen vocabulary={vocabulary} progress={data.progress} />
+          )}
+          {screen === 'settings' && (
+            <SettingsScreen data={data} today={today} onChange={changeData} />
+          )}
+          <Navigation screen={screen} onChange={changeScreen} />
+        </>
+      )}
+    </div>
   )
 }
