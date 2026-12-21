@@ -17,7 +17,7 @@ test('shows finished, open and locked sets with the progress of open sets', () =
   expect(within(open).getByText('2 / 5 görüldü')).toBeInTheDocument()
   expect(
     within(open).getByRole('img', {
-      name: '5 kelimeden 2 tanesi görüldü, 1 tanesi 3. kutuda veya üstünde',
+      name: '5 kelimeden 2 tanesi görüldü, 1 tanesi iyi biliniyor',
     }),
   ).toBeInTheDocument()
   expect(within(locked).getByRole('img', { name: 'Kilitli' })).toBeInTheDocument()

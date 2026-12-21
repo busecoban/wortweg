@@ -25,14 +25,18 @@ export function Segments({ segments, label, large = false }: SegmentsProps) {
   )
 }
 
-/** Bright segments are words in box 3 or above, dim segments are the other words asked so far. */
+/**
+ * Bright segments are words in box 3 or above, shown to the user as words they know well. The UI
+ * never names the boxes, which mean nothing to the user. Dim segments are the other words asked
+ * so far.
+ */
 export function SetSegments({ seen, advanced, total }: SetProgress) {
   return (
     <Segments
       segments={Array.from({ length: total }, (_, index) =>
         index < advanced ? 'done' : index < seen ? 'seen' : 'open',
       )}
-      label={`${total} kelimeden ${seen} tanesi görüldü, ${advanced} tanesi 3. kutuda veya üstünde`}
+      label={`${total} kelimeden ${seen} tanesi görüldü, ${advanced} tanesi iyi biliniyor`}
     />
   )
 }

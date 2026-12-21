@@ -118,7 +118,7 @@ function OpenSet({ vocabulary, data }: Pick<HomeScreenProps, 'vocabulary' | 'dat
       <SetSegments {...setProgress} />
       {!isLast && (
         <p className="set-panel-note">
-          3. kutuda {advanced} kelime var. {needed} olunca sıradaki set açılır.
+          İyi bildiğin kelime: {advanced}. {needed} olunca sıradaki set açılır.
         </p>
       )}
     </section>

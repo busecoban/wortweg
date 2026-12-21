@@ -58,7 +58,7 @@ describe('home screen', () => {
 
     expect(screen.getByText('4 / 5 görüldü')).toBeInTheDocument()
     expect(
-      screen.getByText('3. kutuda 3 kelime var. 4 olunca sıradaki set açılır.'),
+      screen.getByText('İyi bildiğin kelime: 3. 4 olunca sıradaki set açılır.'),
     ).toBeInTheDocument()
   })
 

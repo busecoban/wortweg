@@ -67,7 +67,7 @@ The next set opens when 80% of a set has reached box 3. A set is shown as finish
 
 ### Set progress
 
-A word needs at least two days to reach box 3. A bar that counts only these words stays empty after the first session and looks as if nothing was saved. Set progress therefore also shows the words seen so far, in a dimmer colour.
+A word needs at least two days to reach box 3. A bar that counts only these words stays empty after the first session and looks as if nothing was saved. Set progress therefore also shows the words seen so far, in a dimmer colour. The interface never names the boxes: words in box 3 or above are called words the user knows well (*iyi bildiğin kelime*).
 
 ### More new words
 
