@@ -92,6 +92,30 @@ describe('sentence gap', () => {
   })
 })
 
+describe('sentence start', () => {
+  const withVerb = (sentence: string): Vocabulary => {
+    const { sets, words } = makeVocabulary()
+    return {
+      sets,
+      words: words.map((word) => (word.id === 'verb-1' ? { ...word, sentence } : word)),
+    }
+  }
+
+  test.each([
+    ['the first sentence', '___ wir heute?'],
+    ['a second sentence', 'Es ist spät. ___ wir jetzt?'],
+    ['an answer after a dash', 'Was machst du? – ___ gern.'],
+  ])('reports a lower-case word at the start of %s', (_, sentence) => {
+    expect(validateWords(withVerb(sentence))).toEqual([
+      'Word "verb-1" is written in lower case and must not start a sentence',
+    ])
+  })
+
+  test('accepts a noun at the start of a sentence', () => {
+    expect(validateWords(withFirstWord({ sentence: '___ ist schön.' }))).toEqual([])
+  })
+})
+
 describe('sets', () => {
   test('reports a word in an unknown set', () => {
     const vocabulary = makeVocabulary()

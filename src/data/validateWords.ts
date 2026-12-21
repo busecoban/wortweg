@@ -3,6 +3,8 @@ import type { Vocabulary, Word } from '../types'
 const ARTICLES = ['der', 'die', 'das']
 const MIN_WORDS_PER_SET = 15
 const MAX_WORDS_PER_SET = 25
+/** Also finds a gap at the start of a second sentence or of an answer after a dash. */
+const STARTS_WITH_GAP = /(^|[.!?–]\s+)___/
 /** The answer and two distractors. */
 const MIN_WORDS_PER_PART_OF_SPEECH = 3
 
@@ -38,6 +40,10 @@ function validateWord(word: Word, setIds: string[]): string[] {
   const gaps = word.sentence.match(/_+/g) ?? []
   if (gaps.length !== 1 || gaps[0] !== '___') {
     errors.push(`Word "${word.id}" needs a sentence with exactly one ___ gap`)
+  }
+
+  if (word.pos !== 'noun' && STARTS_WITH_GAP.test(word.sentence)) {
+    errors.push(`Word "${word.id}" is written in lower case and must not start a sentence`)
   }
 
   if (!setIds.includes(word.setId)) {
