@@ -1,7 +1,7 @@
 # Wortweg
 
 ## Goal
-A mobile-first, offline PWA for learning the Goethe A2 vocabulary (word, article, plural and meaning) through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
+A mobile-first, offline PWA for learning German A2 vocabulary (word, article, plural and meaning) through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
 - [ ] **Three question types:** every card is a 3-option multiple choice question, and the app checks the answer:
@@ -12,15 +12,14 @@ A mobile-first, offline PWA for learning the Goethe A2 vocabulary (word, article
 - [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word on the **same question type** and brings it back **tomorrow**; once answered correctly it returns to the box it was in. Every wrong answer is counted per word and per question type.
 - [ ] **Route of themed sets:** about 50 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come only from open sets; the next set opens when 80% of the current set's words reach box 3. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
-- [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it.
+- [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device.
 
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
 - "Hard words" set built from the wrong-answer counters (v2: the counters are collected from day 1 so the data is there)
-- Goethe B1 list (v2, once A2 works in daily use)
+- B1 vocabulary (v2, once A2 works in daily use)
 - Typing answers, audio / pronunciation, speech recognition
 - Streaks, points, badges, statistics charts
-- Export / import of progress (v2 if device changes become a real need)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed
@@ -31,7 +30,7 @@ A mobile-first, offline PWA for learning the Goethe A2 vocabulary (word, article
 3. For each card the user picks one of three options. The chosen button turns green or red, then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
 5. On the Route screen the user sees the sets as a path: finished, open (with progress, e.g. 14/20 at box 3+), locked.
-6. In Settings the user can change the daily new word count (5 / 10 / 15 / 20).
+6. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 
 ## Spaced repetition rules
 
@@ -59,9 +58,9 @@ All of these rules live in pure functions (`schedule`, `pickSession`, `pickDistr
 - **Set:** `id`, `title` (German topic, e.g. `Essen und Trinken`), `titleTr`, `order` (number).
 
 Content rules:
-- Example sentences are **written by us**, not copied from the Goethe PDF, A2 level, 4-10 words.
+- Example sentences are **written by us**, never copied, A2 level, 4-10 words.
 - The gap takes the word in its **dictionary form**, so options never give the answer away: nouns without the article (`Wir wohnen in einem großen ___.` → `Haus`), verbs in the infinitive (`Ich muss heute die Kinder ___.` → `abholen`).
-- The Goethe PDF itself is never committed (its licence forbids storing it on a network). Only the word list (headword, article, plural) is taken from it.
+- Reference material is never committed. Only the words themselves (headword, article, plural) go into the repo; the grouping into sets is our own.
 
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`).
@@ -73,7 +72,7 @@ Content rules:
 A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___`, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
 
 ## Content pipeline (one-off, before the build starts)
-1. `scripts/extract-wordlist.ts` (local only): reads the text of the Goethe A2 PDF (`pdftotext` output, PDF kept outside the repo) and writes a raw list: headword, article, plural, part of speech.
+1. The A2 words are collected locally, outside the repo: headword, article, plural, part of speech.
 2. For each word, the Turkish meaning, a topic, an original example sentence with a gap and its Turkish translation are generated with AI assistance and written to `src/data/words.json`.
 3. The validation test must pass. A sample of 2-3 sets is reviewed manually, and wrong meanings are corrected as they are found.
 
@@ -89,7 +88,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 - **CD:** on merge to `main`, a GitHub Actions job deploys `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the Cloudflare API token lives in GitHub Actions secrets. Pull requests get a preview URL with `wrangler preview`.
 - **Repo:** one public GitHub repo `busecoban/wortweg` with an MIT licence for the code.
 - **Pros:** React has a mature ecosystem and strong testing support; Cloudflare Workers provides preview deployments for pull requests; static hosting is free and offline-friendly.
-- **Cons:** React is heavier than needed for three screens; `localStorage` is lost if the browser data is cleared.
+- **Cons:** React is heavier than needed for three screens; `localStorage` is lost if the browser data is cleared, so progress can be exported as a backup.
 
 ### Option B: Vite + React + TypeScript, GitHub Pages
 - Same app, deployed with the official `actions/deploy-pages` workflow.
@@ -110,7 +109,7 @@ Development uses Claude Code with two subagents, defined in `.claude/agents/`: `
 ## Definition of done
 - `main` is protected: a pull request cannot be merged unless CI (lint, typecheck, test, build) is green.
 - Merging to `main` deploys to `wortweg.busecoban.workers.dev` automatically; pull requests get a preview URL.
-- All Goethe A2 words are in `words.json` in themed sets, and the data validation test passes.
+- All collected A2 words are in `words.json` in themed sets, and the data validation test passes.
 - Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, set unlock at 80%, daily new word limit.
 - On a phone, the app installs to the home screen and a full session works in airplane mode.
 - Article colours appear everywhere an article is shown.

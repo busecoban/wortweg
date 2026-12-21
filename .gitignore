@@ -7,7 +7,7 @@ coverage/
 .env.*
 !.env.example
 .wrangler/
-# Goethe source files are copyrighted: never commit them
+# Local reference material and tools: never commit them
 *.pdf
 source/
 # Personal project context for Claude: local only
