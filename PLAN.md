@@ -5,12 +5,12 @@ This document describes how Wortweg is built: the order of work, the design deci
 ## Progress
 
 **Foundation**
-- [ ] [Step 1: CI/CD pipeline](#step-1-cicd-pipeline)
-- [ ] [Step 2: Data model and validation](#step-2-data-model-and-validation)
+- [x] [Step 1: CI/CD pipeline](#step-1-cicd-pipeline)
+- [x] [Step 2: Data model and validation](#step-2-data-model-and-validation)
 
 **Content**
-- [ ] [Step 3: Word list extraction](#step-3-word-list-extraction)
-- [ ] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
+- [x] [Step 3: Word collection](#step-3-word-collection)
+- [x] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
 
 **Core logic**
 - [ ] [Step 5: Scheduler](#step-5-scheduler)
@@ -31,14 +31,23 @@ Steps are completed in order. The exception is step 12, which can run alongside 
 
 ## Development workflow
 
-Each step is developed on its own branch and goes through four stages:
+Each step is a separate commit and goes through four stages:
 
 1. **Plan:** review the step and the related sections of the specification.
 2. **Code:** implement the change together with its tests.
 3. **Test:** lint, type checking and the full test suite must pass.
 4. **Review:** check the change against the specification and this plan.
 
-Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
+Related steps share a branch and are merged together in one pull request:
+
+| Branch | Steps |
+| --- | --- |
+| `data` | 2–4 |
+| `logic` | 5–7 |
+| `ui` | 8–10 |
+| `release` | 11–13 |
+
+CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
 
 ## Design decisions
 
@@ -101,32 +110,29 @@ Define the shared types and the rules that protect the vocabulary data.
 **Acceptance criteria**
 - Every data validation rule in the specification is implemented and tested.
 
-### Step 3: Word list extraction
+### Step 3: Word collection
 
-Extract headwords, articles, plurals and parts of speech from the Goethe A2 word list with a script that runs locally only.
+Collect the A2 words with their articles, plurals and parts of speech. The working list and the tools for it stay on the local machine.
 
 **Scope**
-- `scripts/extract-wordlist.ts`, with parsing separated from file access
-- Output written to the ignored `source/` directory
-- A report of all lines that could not be parsed
-
-**Tests**
-- Nouns with a plural, singular-only and plural-only nouns, verbs, adjectives and invalid lines, using invented examples
+- A local working list in the ignored `source/` directory
+- A report of the entries that still need a manual decision
 
 **Acceptance criteria**
-- The word count and a random sample match the source document.
-- Neither the source document nor its extracted text is committed.
+- The working list is complete, and a random sample has been checked.
+- Nothing from `source/` is committed.
 
 ### Step 4: Set catalogue and initial content
 
 Define the learning route and write the first three sets.
 
 **Scope**
-- About 50 themed sets, ordered from the most everyday topics, with every extracted word assigned to one set, recorded in `scripts/set-catalogue.json`
+- About 60 themed sets of 15–25 words, ordered from the most everyday topics, with every collected word assigned to one set, recorded in `scripts/set-catalogue.json`
 - `src/data/words.json` with about 60 words, including Turkish meanings, original example sentences and translations; it contains only sets whose content is complete
 
 **Tests**
 - `words.json` passes `validateWords` in CI
+- Every set in `words.json` is complete and matches the catalogue, and catalogue IDs are unique
 
 **Acceptance criteria**
 - Meanings and sentences have been reviewed manually.
@@ -179,12 +185,15 @@ Store progress, settings and daily state on the device.
 - `src/storage.ts` as the only module that accesses `localStorage`, using the key `wortweg:v1` and a `version` field for future migrations
 - Daily counter reset when the local date changes
 - Request for persistent browser storage where supported
+- Export of all stored data to JSON, and import that validates the data before it replaces anything
 
 **Tests**
 - Save and load, first launch, corrupted data, date change, and browsers without persistent storage support
+- Exported data can be imported again without loss; invalid or incompatible files are rejected
 
 **Acceptance criteria**
 - Missing or corrupted data never prevents the application from starting.
+- A rejected import leaves the existing progress unchanged.
 
 ### Step 8: Question card
 
@@ -232,13 +241,16 @@ Show progress along the route and make the daily goal configurable.
 **Scope**
 - Route screen with finished, open and locked sets, and the progress of open sets
 - Settings screen with 5, 10, 15 or 20 new words per day
+- Export and import of progress as a JSON file in the settings, with a confirmation before existing progress is replaced
 
 **Tests**
 - Display of each set state and its progress
 - A changed setting is saved and reflected on the home screen
+- Import with confirmation, cancelled import and an error message for an invalid file
 
 **Acceptance criteria**
 - The route screen and session selection use the same unlock logic.
+- Progress exported on one device can be imported on another, including from the installed application on iOS.
 
 ### Step 11: Offline support
 
@@ -257,7 +269,7 @@ Make the application installable and fully usable without a connection.
 
 ### Step 12: Complete vocabulary
 
-Add the remaining sets in batches of about ten, with one pull request per batch.
+Add the remaining sets in batches of about ten, with one commit per batch.
 
 **Scope**
 - Meanings, example sentences and translations for all remaining words
@@ -266,7 +278,7 @@ Add the remaining sets in batches of about ten, with one pull request per batch.
 - `words.json` passes `validateWords` for every batch
 
 **Acceptance criteria**
-- Every word in the extracted list is included in a set.
+- Every word in the working list is included in a set.
 - A sample of the content has been reviewed manually.
 
 ### Step 13: Documentation and release
