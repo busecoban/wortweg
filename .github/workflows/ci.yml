@@ -38,7 +38,7 @@ jobs:
     concurrency: deploy-${{ github.ref }}
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
-      url: ${{ steps.pages.outputs.url }}
+      url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
@@ -47,17 +47,21 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
-      - name: Deploy to Cloudflare Pages
-        id: pages
+      - name: Deploy to Cloudflare Workers
+        id: deploy
         shell: bash
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
           WRANGLER_OUTPUT_FILE_PATH: ${{ runner.temp }}/wrangler-output.ndjson
-          BRANCH: ${{ github.head_ref || github.ref_name }}
-          COMMIT: ${{ github.event.pull_request.head.sha || github.sha }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
         run: |
-          npx wrangler pages deploy dist --project-name=wortweg-app --branch="$BRANCH" --commit-hash="$COMMIT"
-          # Wrangler writes the deployment URL to this file; GitHub shows it on the pull request.
-          url=$(jq -r 'select(.type == "pages-deploy-detailed") | .alias // .url' "$WRANGLER_OUTPUT_FILE_PATH")
+          if [ -n "$PR_NUMBER" ]; then
+            npx wrangler preview --name "pr-$PR_NUMBER"
+          else
+            npx wrangler deploy
+          fi
+          # Wrangler writes the site address to this file; GitHub shows it on the pull request.
+          # -e fails the step when the address is missing.
+          url=$(jq -er 'if .type == "preview" then .preview_urls[0] elif .type == "deploy" then .targets[0] else empty end' "$WRANGLER_OUTPUT_FILE_PATH")
           echo "url=$url" >> "$GITHUB_OUTPUT"

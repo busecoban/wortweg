@@ -1,0 +1,14 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "wortweg",
+  "compatibility_date": "2026-12-01",
+  // Serve the site on wortweg.<account subdomain>.workers.dev.
+  "workers_dev": true,
+  "preview_urls": true,
+  // Static site only: no Worker script.
+  "assets": {
+    "directory": "./dist"
+  },
+  // Required by `wrangler preview`; previews need no settings of their own.
+  "previews": {}
+}
