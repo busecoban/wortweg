@@ -10,7 +10,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Content**
 - [x] [Step 3: Word collection](#step-3-word-collection)
-- [ ] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
+- [x] [Step 4: Set catalogue and initial content](#step-4-set-catalogue-and-initial-content)
 
 **Core logic**
 - [ ] [Step 5: Scheduler](#step-5-scheduler)
@@ -127,11 +127,12 @@ Collect the A2 words with their articles, plurals and parts of speech. The worki
 Define the learning route and write the first three sets.
 
 **Scope**
-- About 50 themed sets, ordered from the most everyday topics, with every collected word assigned to one set, recorded in `scripts/set-catalogue.json`
+- About 60 themed sets of 15–25 words, ordered from the most everyday topics, with every collected word assigned to one set, recorded in `scripts/set-catalogue.json`
 - `src/data/words.json` with about 60 words, including Turkish meanings, original example sentences and translations; it contains only sets whose content is complete
 
 **Tests**
 - `words.json` passes `validateWords` in CI
+- Every set in `words.json` is complete and matches the catalogue, and catalogue IDs are unique
 
 **Acceptance criteria**
 - Meanings and sentences have been reviewed manually.
