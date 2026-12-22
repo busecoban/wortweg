@@ -27,12 +27,12 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - Calling an AI API at runtime: all content is generated once and committed
 
 ## User flow
-1. The user opens Wortweg on the phone (installed to the home screen). The home screen shows today's work: "12 reviews + 10 new words" and a Start button.
+1. The user opens Wortweg on the phone (installed to the home screen). The home screen shows today's work: "12 reviews + 10 new words" and a Start button. Once that work is done it says so, with the number of reviews due the next day.
 2. Due reviews come first, then new words from the open set(s).
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
 5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
-6. On the Practice screen the user picks one question type and plays rounds of up to 10 questions, as often as they like.
+6. On the Practice screen the user picks one question type and plays rounds of up to 10 questions, as often as they like. After the daily work they can also take more new words there.
 7. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 
 ## Spaced repetition rules
@@ -49,13 +49,16 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
 - Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow. Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
-- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order. When these are done, the user can ask for N more new words from open sets, as often as they like.
+- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order.
+- Backlog: if more than 30 reviews are overdue (due before today), the day brings no new words.
+- Extra words: once the day's session is done, the Practice screen offers N more new words from open sets, as often as the user likes. They count like any new word, so they are reviewed the next day. They stay available after a backlog, because the user asks for them. An unfinished extra session does not reopen the day.
+- A session that runs past midnight keeps counting for the day it started, until 04:00.
 - Wrong options (distractors): two other words from the same set with the same part of speech; fall back to the whole list if the set has too few.
 
 ### Practice
 
 - There are three modes: meaning, article (nouns only) and sentence. A mode asks only its own question type, whatever box a word is in.
-- Practice uses words that were asked at least once in a daily session, including learned words. New words are introduced only by the daily session.
+- Practice uses words that were asked at least once in a daily session, including learned words. New words are introduced only by the daily session and by extra words.
 - A round has 10 different words in random order, or fewer if fewer were asked so far.
 - Practice never changes stored data: not the box, the due date, the wrong-answer counters or the daily counters.
 
@@ -75,7 +78,7 @@ Content rules:
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`).
 - **Settings:** `newPerDay` (default 10).
-- **Daily state:** `date`, `newIntroducedToday`, `extraNewToday` (optional, new words allowed on top of the daily goal).
+- **Daily state:** `date`, `newIntroducedToday`, `newPaused` (optional, the day brings no new words because of a backlog).
 - A `version` field allows migrations later.
 
 ### Data validation (runs in CI)

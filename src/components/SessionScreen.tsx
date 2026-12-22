@@ -13,15 +13,24 @@ interface SessionScreenProps {
   vocabulary: Vocabulary
   data: StoredData
   today: LocalDate
+  /** New words on top of the daily task. The session then asks only these. */
+  extraWords?: Word[]
   onAnswer: (word: Word, correct: boolean) => void
   onClose: () => void
 }
 
 /**
- * Asks the cards of today one by one. The next card is always the first one that is
+ * Asks the cards of today, or the extra words, one by one. The next card is always the first one that is
  * still open in the stored data, so an interrupted session continues where it stopped.
  */
-export function SessionScreen({ vocabulary, data, today, onAnswer, onClose }: SessionScreenProps) {
+export function SessionScreen({
+  vocabulary,
+  data,
+  today,
+  extraWords,
+  onAnswer,
+  onClose,
+}: SessionScreenProps) {
   const { reviews, newWords } = pickSession({
     vocabulary,
     progress: data.progress,
@@ -29,7 +38,9 @@ export function SessionScreen({ vocabulary, data, today, onAnswer, onClose }: Se
     newPerDay: data.settings.newPerDay,
     today,
   })
-  const openWords = [...reviews, ...newWords]
+  const openWords = extraWords
+    ? extraWords.filter((word) => data.progress[word.id] === undefined)
+    : [...reviews, ...newWords]
   const [question, setQuestion] = useState(createNextQuestion)
   const [questionNumber, setQuestionNumber] = useState(1)
   const [results, setResults] = useState<Result[]>([])
@@ -45,7 +56,7 @@ export function SessionScreen({ vocabulary, data, today, onAnswer, onClose }: Se
     const wordsForTomorrow = getWordsForTomorrow(results, data.progress)
     return (
       <Summary
-        title="Bugün bitti"
+        title={extraWords ? 'Yeni kelimeler bitti' : 'Bugün bitti'}
         results={results}
         listTitle={`Yarın tekrar gelecek ${wordsForTomorrow.length} kelime`}
         listWords={wordsForTomorrow}

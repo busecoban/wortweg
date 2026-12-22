@@ -75,11 +75,13 @@ A word needs at least two days to reach box 3. A bar that counts only these word
 
 ### More new words
 
-When the work of the day is done, the home screen offers another batch of new words, as large as the daily goal. The words still come only from open sets, and the daily goal applies again on the next day.
+The home screen holds only the work of the day and says when it is done. More new words are taken on the practice screen, in batches as large as the daily goal, once that work is done. They still come only from open sets, and an unfinished batch does not reopen the day.
+
+A day that starts with more than 30 overdue reviews brings no new words on its own. A session that runs past midnight keeps counting for the day it started, until 04:00, so that cards are not added to it.
 
 ### Practice modes
 
-The daily session chooses the question type from the box of a word, so new users see only meaning questions at first. The practice modes let the user train one question type directly. Their answers are not stored, because extra correct answers would move words up without the waiting time that spaced repetition depends on. They use only words the user has already seen, so new words still arrive at the daily pace.
+The daily session chooses the question type from the box of a word, so new users see only meaning questions at first. The practice modes let the user train one question type directly. Their answers are not stored, because extra correct answers would move words up without the waiting time that spaced repetition depends on. They use only words the user has already seen, so practice brings no new words.
 
 ### Exporting from an installed application
 

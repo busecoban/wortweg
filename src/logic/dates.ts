@@ -19,3 +19,13 @@ function formatDate(year: number, month: number, day: number): LocalDate {
     String(day).padStart(2, '0'),
   ].join('-')
 }
+
+/** Until this hour, a session that started the day before still belongs to that day. */
+export const SESSION_GRACE_HOUR = 4
+
+/** The day a running session counts for, so that midnight does not add cards to it. */
+export function getSessionDay(startDay: LocalDate, now: Date): LocalDate {
+  const today = toLocalDate(now)
+  const isLateNight = today === addDays(startDay, 1) && now.getHours() < SESSION_GRACE_HOUR
+  return isLateNight ? startDay : today
+}

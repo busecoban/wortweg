@@ -1,7 +1,7 @@
 import type { StoredData } from '../storage'
 import type { LocalDate, Word } from '../types'
 import { schedule } from './scheduler'
-import { getDaily } from './session'
+import { getDaily, isNewWordsPaused } from './session'
 
 export interface WordAnswer {
   word: Word
@@ -21,6 +21,11 @@ export function applyAnswer(data: StoredData, { word, correct, today }: WordAnsw
       ...data.progress,
       [word.id]: schedule(current, { pos: word.pos, correct, today }),
     },
-    daily: current ? daily : { ...daily, newIntroducedToday: daily.newIntroducedToday + 1 },
+    daily: {
+      ...daily,
+      newIntroducedToday: daily.newIntroducedToday + (current ? 0 : 1),
+      // Decided before the answer is saved, while the backlog is still complete.
+      ...(isNewWordsPaused(data.progress, daily, today) && { newPaused: true }),
+    },
   }
 }

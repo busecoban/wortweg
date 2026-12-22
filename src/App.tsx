@@ -9,9 +9,10 @@ import { SessionScreen } from './components/SessionScreen'
 import { SettingsScreen } from './components/SettingsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer } from './logic/answer'
-import { allowMoreNewWords } from './logic/session'
+import { getSessionDay } from './logic/dates'
+import { getUnseenWords } from './logic/session'
 import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
-import type { QuestionType, Vocabulary, Word } from './types'
+import type { LocalDate, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
@@ -20,23 +21,27 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   const [data, setData] = useState(() => loadData(today))
   const [isSaved, setIsSaved] = useState(true)
   const [screen, setScreen] = useState<Screen>('home')
-  const [isSessionOpen, setIsSessionOpen] = useState(false)
+  /** The running session: the day it started and, if it is not the daily task, its words. */
+  const [session, setSession] = useState<{ startDay: LocalDate; extraWords?: Word[] } | null>(null)
   /** The practice mode that is running. */
   const [practiceType, setPracticeType] = useState<QuestionType | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
   // The focused button is gone after a session, so the focus moves to the heading.
   const [focusHeading, setFocusHeading] = useState(false)
 
+  /** The day that cards and answers count for. */
+  const sessionDay = session ? getSessionDay(session.startDay, new Date()) : today
+
   // An update reloads the page. That must not interrupt a session or an import, or delete
   // answers that could not be saved.
-  useAppUpdate(screen === 'home' && !isSessionOpen && isSaved)
+  useAppUpdate(screen === 'home' && !session && isSaved)
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {
-    const reload = () => setData(loadData(today))
+    const reload = () => setData(loadData(sessionDay))
     window.addEventListener('storage', reload)
     return () => window.removeEventListener('storage', reload)
-  }, [today])
+  }, [sessionDay])
 
   // Someone who already has progress knows the app, for example after an update or an import.
   const isFirstLaunch = !data.settings.onboardingSeen && Object.keys(data.progress).length === 0
@@ -47,18 +52,17 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     setFocusHeading(true)
   }
 
-  function startSession() {
-    setIsSessionOpen(true)
+  function startSession(extraWords?: Word[]) {
+    setSession({ startDay: today, extraWords })
     void requestPersistentStorage()
   }
 
   function startExtraSession() {
-    changeData({ ...data, daily: allowMoreNewWords(data.daily, today) })
-    startSession()
+    startSession(getUnseenWords(vocabulary, data.progress).slice(0, data.settings.newPerDay))
   }
 
   function closeSession() {
-    setIsSessionOpen(false)
+    setSession(null)
     setFocusHeading(true)
   }
 
@@ -81,7 +85,9 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   }
 
   function saveAnswer(word: Word, correct: boolean) {
-    changeData(applyAnswer(data, { word, correct, today }))
+    // Asked again here: midnight can pass without a new render.
+    const day = session ? getSessionDay(session.startDay, new Date()) : today
+    changeData(applyAnswer(data, { word, correct, today: day }))
   }
 
   return (
@@ -95,11 +101,12 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
 
       {isFirstLaunch ? (
         <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
-      ) : isSessionOpen ? (
+      ) : session ? (
         <SessionScreen
           vocabulary={vocabulary}
           data={data}
-          today={today}
+          today={sessionDay}
+          extraWords={session.extraWords}
           onAnswer={saveAnswer}
           onClose={closeSession}
         />
@@ -120,16 +127,17 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
               data={data}
               today={today}
               focusHeading={focusHeading}
-              onStart={startSession}
-              onStartExtra={startExtraSession}
+              onStart={() => startSession()}
             />
           )}
           {screen === 'practice' && (
             <PracticeScreen
               vocabulary={vocabulary}
-              progress={data.progress}
+              data={data}
+              today={today}
               focusHeading={focusHeading}
               onStart={setPracticeType}
+              onStartNewWords={startExtraSession}
             />
           )}
           {screen === 'route' && (

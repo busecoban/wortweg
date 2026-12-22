@@ -78,10 +78,17 @@ describe('export and import', () => {
     expect(parseData(serializeData(makeData()), TODAY)).toEqual(makeData())
   })
 
-  test('extra new words of today are kept', () => {
-    const data = makeData({ daily: { date: TODAY, newIntroducedToday: 12, extraNewToday: 10 } })
+  test('a day without new words is kept', () => {
+    const data = makeData({ daily: { date: TODAY, newIntroducedToday: 0, newPaused: true } })
 
     expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+
+  test('data of an earlier version with extra new words is still read', () => {
+    const old = makeData({ progress: { a1: makeProgress() } })
+    const json = JSON.stringify({ ...old, daily: { ...old.daily, extraNewToday: 10 } })
+
+    expect(parseData(json, TODAY)?.progress).toEqual(old.progress)
   })
 
   test('data exported on an earlier day starts with a new daily counter', () => {
@@ -102,8 +109,8 @@ describe('export and import', () => {
     ['missing settings', { ...makeData(), settings: undefined }],
     ['an invalid daily date', { ...makeData(), daily: { date: 'today', newIntroducedToday: 0 } }],
     [
-      'a negative number of extra words',
-      { ...makeData(), daily: { date: TODAY, newIntroducedToday: 0, extraNewToday: -1 } },
+      'an invalid backlog flag',
+      { ...makeData(), daily: { date: TODAY, newIntroducedToday: 0, newPaused: 1 } },
     ],
     ['a negative counter', { ...makeData(), daily: { date: TODAY, newIntroducedToday: -1 } }],
   ])('rejects %s', (_, data) => {

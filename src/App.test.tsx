@@ -68,11 +68,58 @@ describe('home screen', () => {
     vi.useFakeTimers({ now: new Date(2026, 4, 10, 23, 59, 30) })
     store({ daily: { date: today, newIntroducedToday: 10 } })
     renderApp()
-    expect(getCount('yeni kelime')).toBe('0')
+    expect(screen.getByRole('heading', { name: 'Bugün tamam ✓' })).toBeInTheDocument()
 
     act(() => void vi.advanceTimersByTime(60_000))
 
     expect(getCount('yeni kelime')).toBe('5')
+  })
+
+  test('says that the day is done, without counts, and how many come back tomorrow', () => {
+    const tomorrow = makeProgress({ dueDate: '2026-05-11' })
+    store({ progress: { a1: tomorrow, a2: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
+    renderApp()
+
+    expect(screen.getByRole('heading', { name: 'Bugün tamam ✓' })).toBeInTheDocument()
+    expect(screen.getByText('Yarın 2 tekrar seni bekliyor.')).toBeInTheDocument()
+    expect(screen.queryByText('tekrar')).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /yeni kelime/ })).not.toBeInTheDocument()
+  })
+
+  test('brings no new words for the whole day when reviews piled up', () => {
+    const many = makeVocabulary({ a: 40 })
+    const overdue = makeProgress({ dueDate: '2026-05-08' })
+    store({
+      progress: Object.fromEntries(many.words.slice(0, 31).map((word) => [word.id, overdue])),
+    })
+    render(<App vocabulary={many} />)
+
+    expect(getCount('yeni kelime')).toBe('0')
+    expect(screen.getByText(/Tekrarlar birikti/)).toBeInTheDocument()
+
+    click('Başla')
+    answer(true)
+    click('Oturumu kapat')
+
+    expect(loadData(today).daily.newPaused).toBe(true)
+    expect(getCount('tekrar')).toBe('30')
+    expect(getCount('yeni kelime')).toBe('0')
+  })
+
+  test('still offers new words on request after a backlog, with a warning', () => {
+    const many = makeVocabulary({ a: 40 })
+    store({
+      progress: { a1: makeProgress({ dueDate: '2026-05-11' }) },
+      daily: { date: today, newIntroducedToday: 0, newPaused: true },
+    })
+    render(<App vocabulary={many} />)
+
+    click('Pratik')
+
+    const button = screen.getByRole('button', { name: /^Yeni kelime al/ })
+    expect(button).toBeEnabled()
+    expect(button).toHaveTextContent('yükü artırır')
   })
 
   test('has no start button when all words of the open sets were asked', () => {
@@ -81,8 +128,7 @@ describe('home screen', () => {
     renderApp()
 
     expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
-    expect(screen.queryByRole('button', { name: /yeni kelime daha/ })).not.toBeInTheDocument()
-    expect(screen.getByText(/Bugün için kart kalmadı/)).toBeInTheDocument()
+    expect(screen.getByText('Yarın 5 tekrar seni bekliyor.')).toBeInTheDocument()
   })
 
   test('shows the work of the new day when the app is reopened', () => {
@@ -272,7 +318,7 @@ describe('session', () => {
 
     click('Tamam')
     expect(screen.getByRole('heading', { name: 'Wortweg' })).toHaveFocus()
-    expect(getCount('yeni kelime')).toBe('0')
+    expect(screen.getByRole('heading', { name: 'Bugün tamam ✓' })).toBeInTheDocument()
   })
 
   test('saves each answer at once and resumes after the app was closed', () => {
@@ -288,22 +334,6 @@ describe('session', () => {
 
     expect(screen.getByRole('img', { name: '4 karttan 0 tanesi cevaplandı' })).toBeInTheDocument()
     expect(answer(true)).toBe('a2')
-  })
-
-  test('offers more new words when the daily goal is reached', () => {
-    const tomorrow = makeProgress({ dueDate: '2026-05-11' })
-    store({ progress: { a1: tomorrow, a2: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
-    renderApp()
-    expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
-
-    click('3 yeni kelime daha')
-    expect(answer(true)).toBe('a3')
-    cleanup()
-
-    // The extra words are kept when the app is closed.
-    renderApp()
-    expect(getCount('yeni kelime')).toBe('2')
-    expect(loadData(today).daily).toMatchObject({ newIntroducedToday: 11, extraNewToday: 10 })
   })
 
   test('asks the question type of the box and counts wrong answers by that type', () => {
@@ -368,14 +398,46 @@ describe('session', () => {
     expect(getCount('yeni kelime')).toBe('4')
   })
 
-  test('asks a word again when it becomes due after midnight', () => {
+  const passMidnight = (hour: number) => {
+    vi.setSystemTime(new Date(2026, 4, 11, hour, 5))
+    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+  }
+
+  test('keeps the cards it started with past midnight', () => {
+    store({ progress: { a1: makeProgress() }, daily: { date: today, newIntroducedToday: 9 } })
+    renderApp()
+    click('Başla')
+    answer(false)
+
+    passMidnight(0)
+    click('Devam')
+    expect(answer(true)).toBe('a2')
+    click('Devam')
+
+    expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+    expect(loadData(today).progress.a2.lastSeen).toBe(today)
+  })
+
+  test('keeps the day when another tab saves after midnight', () => {
+    store({ daily: { date: today, newIntroducedToday: 9 } })
+    renderApp()
+    click('Başla')
+
+    passMidnight(0)
+    fireEvent(window, new StorageEvent('storage'))
+    answer(true)
+    click('Devam')
+
+    expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+  })
+
+  test('moves to the new day when it is continued in the morning', () => {
     store({ progress: { a1: makeProgress() }, daily: { date: today, newIntroducedToday: 10 } })
     renderApp()
     click('Başla')
     answer(false)
 
-    vi.setSystemTime(new Date(2026, 4, 11, 0, 5))
-    act(() => void document.dispatchEvent(new Event('visibilitychange')))
+    passMidnight(8)
     click('Devam')
 
     expect(answer(true)).toBe('a1')
@@ -399,6 +461,54 @@ describe('session', () => {
 
     expect(asked).toEqual(['a4', 'a5', 'b1', 'b2', 'b3'])
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+  })
+})
+
+describe('new words on the practice screen', () => {
+  const tomorrow = makeProgress({ dueDate: '2026-05-11' })
+  const takeButton = () => screen.getByRole('button', { name: /^Yeni kelime al/ })
+
+  test('are locked until the work of today is done', () => {
+    renderApp()
+    click('Pratik')
+
+    expect(takeButton()).toBeDisabled()
+    expect(takeButton()).toHaveTextContent('Önce Bugün ekranındaki işi bitir.')
+  })
+
+  test('run as their own session and come back tomorrow', () => {
+    store({ progress: { a1: tomorrow, a2: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
+    renderApp()
+    click('Pratik')
+    expect(takeButton()).toHaveTextContent('3 kelime')
+    expect(takeButton()).toHaveTextContent('yarın tekrar olarak gelir')
+
+    fireEvent.click(takeButton())
+    for (const id of ['a3', 'a4', 'a5']) {
+      expect(answer(true)).toBe(id)
+      click('Devam')
+    }
+
+    expect(screen.getByRole('heading', { name: 'Yeni kelimeler bitti' })).toBeInTheDocument()
+    expect(loadData(today).progress.a3).toMatchObject({ dueDate: '2026-05-11' })
+    click('Tamam')
+    expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
+    expect(takeButton()).toBeDisabled()
+    expect(takeButton()).toHaveTextContent('Açık setlerde yeni kelime kalmadı.')
+  })
+
+  test('do not reopen the day when they are left unfinished', () => {
+    store({ progress: { a1: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
+    renderApp()
+    click('Pratik')
+    fireEvent.click(takeButton())
+    answer(true)
+    click('Oturumu kapat')
+
+    click('Bugün')
+
+    expect(screen.getByRole('heading', { name: 'Bugün tamam ✓' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
   })
 })
 
@@ -438,7 +548,7 @@ describe('practice', () => {
     for (const name of [/^Anlam/, /^der/, /^Cümle/]) {
       expect(screen.getByRole('button', { name })).toBeDisabled()
     }
-    expect(screen.getAllByText(/Önce Bugün ekranında/)).toHaveLength(3)
+    expect(screen.getAllByText(/Önce Bugün ekranında birkaç/)).toHaveLength(3)
   })
 
   test.each([

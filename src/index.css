@@ -377,9 +377,17 @@ main:has(+ .navigation) {
   line-height: 1.2;
 }
 
-.home-done {
+.home-note {
+  margin: 0;
   color: var(--text-secondary);
   font-size: 17px;
+}
+
+.home-done-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: 40px;
+  font-weight: 700;
 }
 
 .set-panel {
@@ -500,6 +508,12 @@ main:has(+ .navigation) {
 .practice-note {
   color: var(--text-secondary);
   font-size: 15px;
+}
+
+.practice-heading {
+  margin: 8px 0 0;
+  font-family: var(--font-display);
+  font-size: 18px;
 }
 
 .practice-modes {

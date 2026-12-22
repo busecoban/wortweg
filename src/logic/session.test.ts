@@ -2,8 +2,9 @@ import { describe, expect, test } from 'vitest'
 import type { Box, Word } from '../types'
 import { schedule } from './scheduler'
 import {
-  allowMoreNewWords,
+  countDueReviews,
   getSetState,
+  isNewWordsPaused,
   isSetUnlocked,
   pickSession,
   type ProgressById,
@@ -133,27 +134,6 @@ describe('new words', () => {
     expect(pick({ daily }).newWords).toHaveLength(3)
   })
 
-  test('are available again when more are allowed', () => {
-    const vocabulary = makeVocabulary({ a: 20 })
-    const first = allowMoreNewWords({ date: TODAY, newIntroducedToday: 3 }, TODAY)
-    expect(pick({ vocabulary, daily: first }).newWords).toHaveLength(3)
-
-    const second = allowMoreNewWords({ ...first, newIntroducedToday: 6 }, TODAY)
-    expect(pick({ vocabulary, daily: { ...first, newIntroducedToday: 6 } }).newWords).toEqual([])
-    expect(pick({ vocabulary, daily: second }).newWords).toHaveLength(3)
-  })
-
-  test('are limited to the daily goal again on the next day', () => {
-    const daily = { date: YESTERDAY, newIntroducedToday: 6, extraNewToday: 3 }
-
-    expect(pick({ daily }).newWords).toHaveLength(3)
-    expect(allowMoreNewWords(daily, TODAY)).toEqual({
-      date: TODAY,
-      newIntroducedToday: 0,
-      extraNewToday: 0,
-    })
-  })
-
   test("include a set that was unlocked by the same day's reviews", () => {
     const progress: ProgressById = {
       ...advance('a', 5),
@@ -185,4 +165,43 @@ test.each([
   const progress = advance('a', count)
 
   expect(vocabulary.sets.map((set) => getSetState(set.id, vocabulary, progress))).toEqual(expected)
+})
+
+describe('backlog', () => {
+  const daily = { date: TODAY, newIntroducedToday: 0 }
+
+  /** Progress of this many words that were all due on the same day. */
+  const due = (count: number, dueDate: string): ProgressById =>
+    Object.fromEntries(
+      Array.from({ length: count }, (_, index) => [`x${index}`, makeProgress({ dueDate })]),
+    )
+
+  test.each([
+    [30, false],
+    [31, true],
+  ])('with %i overdue reviews the new words are paused: %s', (count, expected) => {
+    expect(isNewWordsPaused(due(count, YESTERDAY), daily, TODAY)).toBe(expected)
+    expect(pick({ progress: due(count, YESTERDAY) }).newWords).toHaveLength(expected ? 0 : 3)
+  })
+
+  test('ignores reviews that are due today', () => {
+    expect(isNewWordsPaused(due(50, TODAY), daily, TODAY)).toBe(false)
+  })
+
+  test('keeps the day without new words after the reviews were answered', () => {
+    expect(isNewWordsPaused({}, { ...daily, newPaused: true }, TODAY)).toBe(true)
+    expect(isNewWordsPaused({}, { date: YESTERDAY, newIntroducedToday: 0, newPaused: true }, TODAY))
+      .toBe(false)
+  })
+
+  test('counts the reviews that are due by a day, without learned words', () => {
+    const progress = {
+      a1: makeProgress({ dueDate: YESTERDAY }),
+      a2: makeProgress({ dueDate: '2026-05-11' }),
+      a3: makeProgress({ dueDate: '2026-05-12' }),
+      a4: makeProgress({ dueDate: YESTERDAY, learned: true }),
+    }
+
+    expect(countDueReviews(progress, '2026-05-11')).toBe(2)
+  })
 })

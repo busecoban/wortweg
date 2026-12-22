@@ -98,7 +98,7 @@ function isStoredData(value: unknown): value is StoredData {
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&
-    (value.daily.extraNewToday === undefined || isCount(value.daily.extraNewToday))
+    (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean')
   )
 }
 

@@ -2,6 +2,8 @@ import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSe
 
 const UNLOCK_BOX: Box = 3
 export const UNLOCK_PERCENT = 80
+/** A day that starts with more overdue reviews than this brings no new words. */
+export const BACKLOG_LIMIT = 30
 
 /** Progress by word id. Words that were never asked have no entry. */
 export type ProgressById = Record<string, WordProgress>
@@ -24,11 +26,25 @@ export function getDaily(daily: DailyState, today: LocalDate): DailyState {
   return daily.date === today ? daily : { date: today, newIntroducedToday: 0 }
 }
 
-/** Allows as many new words as the daily goal once more today, whatever was asked so far. */
-export function allowMoreNewWords(daily: DailyState, today: LocalDate): DailyState {
-  const current = getDaily(daily, today)
-  // The limit is `newPerDay + extraNewToday - newIntroducedToday`, so this opens one more daily goal.
-  return { ...current, extraNewToday: current.newIntroducedToday }
+/**
+ * Whether today brings no new words because reviews of earlier days piled up. Reviews that are
+ * due today do not count: they are the normal work of a day.
+ */
+export function isNewWordsPaused(
+  progress: ProgressById,
+  daily: DailyState,
+  today: LocalDate,
+): boolean {
+  const overdue = Object.values(progress).filter(
+    (entry) => !entry.learned && entry.dueDate < today,
+  )
+  // The stored flag keeps the day without new words after the backlog was worked off.
+  return getDaily(daily, today).newPaused === true || overdue.length > BACKLOG_LIMIT
+}
+
+/** The number of reviews that will be due on a day, if nothing else is answered until then. */
+export function countDueReviews(progress: ProgressById, day: LocalDate): number {
+  return Object.values(progress).filter((entry) => !entry.learned && entry.dueDate <= day).length
 }
 
 /** The sets in the order in which they open. */
@@ -88,9 +104,16 @@ export function getSetState(
   return advanced === total ? 'finished' : 'open'
 }
 
+/** The words of the open sets that were never asked, in route order. */
+export function getUnseenWords(vocabulary: Vocabulary, progress: ProgressById): Word[] {
+  return getRoute(vocabulary)
+    .filter((set) => isSetUnlocked(set.id, vocabulary, progress))
+    .flatMap((set) => vocabulary.words.filter((word) => word.setId === set.id))
+    .filter((word) => progress[word.id] === undefined)
+}
+
 /**
- * Selects the due reviews, oldest first, and the new words up to the daily limit,
- * which is the daily goal and the extra words the user asked for.
+ * Selects the due reviews, oldest first, and the new words that are left of the daily goal.
  *
  * Answers change the result: reviews can unlock a set with more new words. Call this
  * again after every answer instead of working through a fixed list.
@@ -111,12 +134,9 @@ export function pickSession({
     })
     .sort((a, b) => progress[a.id].dueDate.localeCompare(progress[b.id].dueDate))
 
-  const { newIntroducedToday, extraNewToday = 0 } = getDaily(daily, today)
-  const newWords = getRoute(vocabulary)
-    .filter((set) => isSetUnlocked(set.id, vocabulary, progress))
-    .flatMap((set) => words.filter((word) => word.setId === set.id))
-    .filter((word) => progress[word.id] === undefined)
-    .slice(0, Math.max(0, newPerDay + extraNewToday - newIntroducedToday))
+  const limit = isNewWordsPaused(progress, daily, today)
+    ? 0
+    : Math.max(0, newPerDay - getDaily(daily, today).newIntroducedToday)
 
-  return { reviews, newWords }
+  return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit) }
 }

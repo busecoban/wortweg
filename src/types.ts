@@ -58,6 +58,6 @@ export interface Settings {
 export interface DailyState {
   date: LocalDate
   newIntroducedToday: number
-  /** New words allowed today on top of the daily goal. Missing until the user asks for more. */
-  extraNewToday?: number
+  /** Set when the day started with a backlog of reviews: the day then brings no new words. */
+  newPaused?: boolean
 }

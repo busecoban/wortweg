@@ -1,7 +1,8 @@
 import { useEffect, useRef, type ReactNode } from 'react'
 import { getPracticeWords } from '../logic/practice'
-import type { ProgressById } from '../logic/session'
-import type { QuestionType, Vocabulary } from '../types'
+import { getUnseenWords, isNewWordsPaused, pickSession } from '../logic/session'
+import type { StoredData } from '../storage'
+import type { LocalDate, QuestionType, Vocabulary } from '../types'
 import { ArticleLabel } from './WordLabel'
 
 interface PracticeMode {
@@ -42,19 +43,35 @@ const MODES: PracticeMode[] = [
 
 interface PracticeScreenProps {
   vocabulary: Vocabulary
-  progress: ProgressById
+  data: StoredData
+  today: LocalDate
   /** Moves the focus to the heading, because the focused button of the round is gone. */
   focusHeading: boolean
   onStart: (type: QuestionType) => void
+  /** Starts a session with new words on top of the daily task. */
+  onStartNewWords: () => void
 }
 
-/** Offers one practice mode for each question type. */
+/** Offers one practice mode for each question type, and new words once the day is done. */
 export function PracticeScreen({
   vocabulary,
-  progress,
+  data,
+  today,
   focusHeading,
   onStart,
+  onStartNewWords,
 }: PracticeScreenProps) {
+  const { progress } = data
+  const { reviews, newWords } = pickSession({
+    vocabulary,
+    progress,
+    daily: data.daily,
+    newPerDay: data.settings.newPerDay,
+    today,
+  })
+  // New words before the daily task is done would use up its new words.
+  const isDayDone = reviews.length + newWords.length === 0
+  const newCount = Math.min(data.settings.newPerDay, getUnseenWords(vocabulary, progress).length)
   const heading = useRef<HTMLHeadingElement>(null)
 
   useEffect(() => {
@@ -92,6 +109,27 @@ export function PracticeScreen({
           )
         })}
       </div>
+
+      <h2 className="practice-heading">Yeni kelime</h2>
+      <div className="practice-modes">
+        <button
+          type="button"
+          className="practice-mode"
+          disabled={!isDayDone || newCount === 0}
+          onClick={onStartNewWords}
+        >
+          <span className="practice-mode-title">Yeni kelime al</span>{' '}
+          <span className="practice-mode-count">{newCount} kelime</span>{' '}
+          <span className="practice-mode-description">{describeNewWords(isDayDone, newCount, isNewWordsPaused(progress, data.daily, today))}</span>
+        </button>
+      </div>
     </main>
   )
+}
+
+function describeNewWords(isDayDone: boolean, count: number, isPaused: boolean): string {
+  if (count === 0) return 'Açık setlerde yeni kelime kalmadı.'
+  if (!isDayDone) return 'Önce Bugün ekranındaki işi bitir.'
+  if (isPaused) return 'Tekrarların birikmişti. Yeni kelime almak yükü artırır.'
+  return 'Bu pratik değil: kelimeler ilerlemene eklenir ve yarın tekrar olarak gelir.'
 }

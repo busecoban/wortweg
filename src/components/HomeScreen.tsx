@@ -1,8 +1,10 @@
 import { useEffect, useRef } from 'react'
+import { addDays } from '../logic/dates'
 import {
-  allowMoreNewWords,
+  countDueReviews,
   getRoute,
   getSetProgress,
+  isNewWordsPaused,
   isSetUnlocked,
   pickSession,
 } from '../logic/session'
@@ -17,8 +19,6 @@ interface HomeScreenProps {
   /** Moves the focus to the heading, because the focused button of the session is gone. */
   focusHeading: boolean
   onStart: () => void
-  /** Starts a session with more new words than the daily goal. */
-  onStartExtra: () => void
 }
 
 export function HomeScreen({
@@ -27,7 +27,6 @@ export function HomeScreen({
   today,
   focusHeading,
   onStart,
-  onStartExtra,
 }: HomeScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
@@ -35,16 +34,15 @@ export function HomeScreen({
     if (focusHeading) heading.current?.focus()
   }, [focusHeading])
 
-  const input = {
+  const { reviews, newWords } = pickSession({
     vocabulary,
     progress: data.progress,
     daily: data.daily,
     newPerDay: data.settings.newPerDay,
     today,
-  }
-  const { reviews, newWords } = pickSession(input)
+  })
   const cardCount = reviews.length + newWords.length
-  const extraWords = pickSession({ ...input, daily: allowMoreNewWords(data.daily, today) }).newWords
+  const tomorrowCount = countDueReviews(data.progress, addDays(today, 1))
 
   return (
     <main>
@@ -55,23 +53,40 @@ export function HomeScreen({
         <span>{formatDate(today)}</span>
       </header>
 
-      <div className="home-work">
-        <p className="overline">Bugünün işi</p>
-        <p className="big-number">
-          {cardCount} <small>kart</small>
-        </p>
-      </div>
+      {cardCount > 0 ? (
+        <>
+          <div className="home-work">
+            <p className="overline">Bugünün işi</p>
+            <p className="big-number">
+              {cardCount} <small>kart</small>
+            </p>
+          </div>
 
-      <dl className="home-counts">
-        <div className="panel">
-          <dt>tekrar</dt>
-          <dd>{reviews.length}</dd>
+          <dl className="home-counts">
+            <div className="panel">
+              <dt>tekrar</dt>
+              <dd>{reviews.length}</dd>
+            </div>
+            <div className="panel">
+              <dt>yeni kelime</dt>
+              <dd>{newWords.length}</dd>
+            </div>
+          </dl>
+
+          {isNewWordsPaused(data.progress, data.daily, today) && (
+            <p className="home-note">Tekrarlar birikti. Bugün yeni kelime yok, önce bunlar.</p>
+          )}
+        </>
+      ) : (
+        <div className="home-work">
+          <h2 className="home-done-title">Bugün tamam ✓</h2>
+          <p className="home-note">
+            {tomorrowCount > 0
+              ? `Yarın ${tomorrowCount} tekrar seni bekliyor.`
+              : 'Yarın görüşürüz!'}
+          </p>
         </div>
-        <div className="panel">
-          <dt>yeni kelime</dt>
-          <dd>{newWords.length}</dd>
-        </div>
-      </dl>
+      )}
 
       <OpenSet vocabulary={vocabulary} data={data} />
 
@@ -79,17 +94,6 @@ export function HomeScreen({
         <button type="button" className="primary-button" onClick={onStart}>
           Başla
         </button>
-      )}
-      {cardCount === 0 && extraWords.length > 0 && (
-        <>
-          <p className="home-done">Bugünün işi bitti. İstersen devam edebilirsin.</p>
-          <button type="button" className="primary-button" onClick={onStartExtra}>
-            {extraWords.length} yeni kelime daha
-          </button>
-        </>
-      )}
-      {cardCount === 0 && extraWords.length === 0 && (
-        <p className="home-done">Bugün için kart kalmadı. Yarın görüşürüz!</p>
       )}
     </main>
   )

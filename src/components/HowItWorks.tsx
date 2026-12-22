@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import { INTERVALS } from '../logic/scheduler'
-import { UNLOCK_PERCENT } from '../logic/session'
+import { BACKLOG_LIMIT, UNLOCK_PERCENT } from '../logic/session'
 
 /** The names the app uses for how well a word is known. The boxes behind them are not shown. */
 const STAGES = [
@@ -51,6 +51,17 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
         <p>
           Son tekrarda bilemediğin kelimeyi, doğru bildikten {INTERVALS[5]} gün sonra bir kez daha
           sorarız.
+        </p>
+      </section>
+
+      <section className="panel help-panel">
+        <h2 className="settings-title">Bir günde ne var?</h2>
+        <p>
+          Bugünün işi, zamanı gelen tekrarlar ve günlük yeni kelimelerdir. Bitince istersen
+          Pratik sayfasından yeni kelime alabilirsin; onlar da sonraki günlerde tekrar gelir.
+        </p>
+        <p>
+          Önceki günlerden {BACKLOG_LIMIT}’dan fazla tekrar biriktiyse o gün yeni kelime gelmez.
         </p>
       </section>
 
