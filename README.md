@@ -23,6 +23,24 @@ Wortweg ("word path") is a mobile-first web app for learning German vocabulary w
 
 The full rules are in [SPEC.md](SPEC.md), and the implementation steps and design decisions in [PLAN.md](PLAN.md).
 
+## Design
+
+Dark, focused theme: Space Grotesk for words and numbers, Inter for text, and colour reserved for the articles. Answers are marked with an icon and a solid or dashed border, never by colour alone, because red and green are article colours.
+
+<p>
+  <img src="docs/design/today.png" width="200" alt="Today: reviews and new words for the day, and the open set">
+  <img src="docs/design/meaning-wrong.png" width="200" alt="Meaning question after a wrong answer">
+  <img src="docs/design/article-correct.png" width="200" alt="Article question after a correct answer">
+  <img src="docs/design/sentence.png" width="200" alt="Gap sentence question">
+  <img src="docs/design/summary.png" width="200" alt="Session summary with the words that come back tomorrow">
+  <img src="docs/design/practice.png" width="200" alt="Practice modes for each question type">
+  <img src="docs/design/practice-summary.png" width="200" alt="Practice round summary">
+  <img src="docs/design/route.png" width="200" alt="Route of themed sets">
+  <img src="docs/design/settings.png" width="200" alt="Settings: daily new words, export and import, article colours">
+  <img src="docs/design/how-it-works.png" width="200" alt="How it works page">
+  <img src="docs/design/onboarding.png" width="200" alt="Second onboarding page: review intervals">
+</p>
+
 ## Install on a phone
 
 Open the live site, then choose **Add to Home Screen** (iOS: share menu in Safari; Android: browser menu). After the first visit the app works without a connection.
