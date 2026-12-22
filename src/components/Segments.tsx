@@ -1,4 +1,6 @@
-export type Segment = 'open' | 'done' | 'correct' | 'wrong'
+import type { SetProgress } from '../logic/session'
+
+export type Segment = 'open' | 'seen' | 'done' | 'correct' | 'wrong'
 
 interface SegmentsProps {
   segments: Segment[]
@@ -20,6 +22,22 @@ export function Segments({ segments, label, large = false }: SegmentsProps) {
         <span key={index} className={`segment segment-${segment}`} />
       ))}
     </div>
+  )
+}
+
+/**
+ * Bright segments are words in box 3 or above, shown to the user as words they know well. The UI
+ * never names the boxes, which mean nothing to the user. Dim segments are the other words asked
+ * so far.
+ */
+export function SetSegments({ seen, advanced, total }: SetProgress) {
+  return (
+    <Segments
+      segments={Array.from({ length: total }, (_, index) =>
+        index < advanced ? 'done' : index < seen ? 'seen' : 'open',
+      )}
+      label={`${total} kelimeden ${seen} tanesi görüldü, ${advanced} tanesi iyi biliniyor`}
+    />
   )
 }
 

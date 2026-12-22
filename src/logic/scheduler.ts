@@ -3,7 +3,7 @@ import { addDays } from './dates'
 
 const LAST_BOX = 5
 /** Days until the next review after a correct answer in each box. */
-const INTERVALS: Record<Box, number> = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 }
+export const INTERVALS: Record<Box, number> = { 1: 1, 2: 2, 3: 4, 4: 7, 5: 14 }
 
 export interface Answer {
   pos: PartOfSpeech

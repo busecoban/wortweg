@@ -93,9 +93,12 @@ function isStoredData(value: unknown): value is StoredData {
     Object.values(value.progress).every(isWordProgress) &&
     isRecord(value.settings) &&
     NEW_PER_DAY_OPTIONS.includes(value.settings.newPerDay as number) &&
+    (value.settings.onboardingSeen === undefined ||
+      typeof value.settings.onboardingSeen === 'boolean') &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
-    isCount(value.daily.newIntroducedToday)
+    isCount(value.daily.newIntroducedToday) &&
+    (value.daily.extraNewToday === undefined || isCount(value.daily.extraNewToday))
   )
 }
 

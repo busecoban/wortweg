@@ -2,7 +2,10 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
+import { useAppUpdate } from './useAppUpdate'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
+
+vi.mock('./useAppUpdate', () => ({ useAppUpdate: vi.fn() }))
 
 const today = '2026-05-10'
 const vocabulary = makeVocabulary({ a: 5, b: 3 })
@@ -10,6 +13,8 @@ const vocabulary = makeVocabulary({ a: 5, b: 3 })
 beforeEach(() => {
   localStorage.clear()
   vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 4, 10, 12) })
+  // The introduction of the first launch has its own tests.
+  store({ settings: { newPerDay: 10, onboardingSeen: true } })
 })
 
 afterEach(() => {
@@ -50,11 +55,13 @@ describe('home screen', () => {
 
   test('shows the progress of the last open set', () => {
     const advanced = makeProgress({ box: 3 })
-    store({ progress: { a1: advanced, a2: advanced, a3: advanced } })
+    store({ progress: { a1: advanced, a2: advanced, a3: advanced, a4: makeProgress() } })
     renderApp()
 
-    expect(screen.getByText('3 / 5')).toBeInTheDocument()
-    expect(screen.getByText('4 kelime 3. kutuya gelince sıradaki set açılır')).toBeInTheDocument()
+    expect(screen.getByText('4 / 5 görüldü')).toBeInTheDocument()
+    expect(
+      screen.getByText('İyi bildiğin kelime: 3. 4 olunca sıradaki set açılır.'),
+    ).toBeInTheDocument()
   })
 
   test('shows the work of the new day when the app stays open at midnight', () => {
@@ -68,11 +75,13 @@ describe('home screen', () => {
     expect(getCount('yeni kelime')).toBe('5')
   })
 
-  test('has no start button when nothing is left for today', () => {
-    store({ daily: { date: today, newIntroducedToday: 10 } })
+  test('has no start button when all words of the open sets were asked', () => {
+    const seen = makeProgress({ dueDate: '2026-05-11' })
+    store({ progress: { a1: seen, a2: seen, a3: seen, a4: seen, a5: seen } })
     renderApp()
 
     expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /yeni kelime daha/ })).not.toBeInTheDocument()
     expect(screen.getByText(/Bugün için kart kalmadı/)).toBeInTheDocument()
   })
 
@@ -278,6 +287,22 @@ describe('session', () => {
     expect(answer(true)).toBe('a2')
   })
 
+  test('offers more new words when the daily goal is reached', () => {
+    const tomorrow = makeProgress({ dueDate: '2026-05-11' })
+    store({ progress: { a1: tomorrow, a2: tomorrow }, daily: { date: today, newIntroducedToday: 10 } })
+    renderApp()
+    expect(screen.queryByRole('button', { name: 'Başla' })).not.toBeInTheDocument()
+
+    click('3 yeni kelime daha')
+    expect(answer(true)).toBe('a3')
+    cleanup()
+
+    // The extra words are kept when the app is closed.
+    renderApp()
+    expect(getCount('yeni kelime')).toBe('2')
+    expect(loadData(today).daily).toMatchObject({ newIntroducedToday: 11, extraNewToday: 10 })
+  })
+
   test('asks the question type of the box and counts wrong answers by that type', () => {
     const [noun, verb, ...others] = vocabulary.words
     const words = [{ ...noun, pos: 'noun' as const, article: 'das' as const }, verb, ...others]
@@ -374,6 +399,41 @@ describe('session', () => {
   })
 })
 
+test('allows updates only on the home screen', () => {
+  const canUpdate = () => vi.mocked(useAppUpdate).mock.lastCall?.[0]
+  store({ daily: { date: today, newIntroducedToday: 9 } })
+  renderApp()
+  expect(canUpdate()).toBe(true)
+
+  click('Rota')
+  expect(canUpdate()).toBe(false)
+  click('Ayarlar')
+  expect(canUpdate()).toBe(false)
+  click('Bugün')
+  expect(canUpdate()).toBe(true)
+
+  click('Başla')
+  expect(canUpdate()).toBe(false)
+  answer(true)
+  click('Devam')
+  expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+  expect(canUpdate()).toBe(false)
+  click('Tamam')
+  expect(canUpdate()).toBe(true)
+})
+
+test('allows no updates while answers are not saved', () => {
+  renderApp()
+  click('Başla')
+  vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+    throw new DOMException('Full', 'QuotaExceededError')
+  })
+  answer(true)
+  click('Oturumu kapat')
+
+  expect(vi.mocked(useAppUpdate)).toHaveBeenLastCalledWith(false)
+})
+
 test('warns when the progress cannot be saved, until saving works again', () => {
   renderApp()
   click('Başla')
@@ -389,4 +449,84 @@ test('warns when the progress cannot be saved, until saving works again', () => 
   answer(true)
   expect(screen.queryByRole('alert')).not.toBeInTheDocument()
   expect(Object.keys(loadData(today).progress)).toEqual(['a1', 'a2'])
+})
+
+describe('onboarding', () => {
+  const title = (name: string) => screen.getByRole('heading', { name })
+
+  beforeEach(() => localStorage.clear())
+
+  test('leads through three pages to the home screen and is not shown again', () => {
+    renderApp()
+    expect(title('Her gün 10 yeni kelime gelir')).toHaveFocus()
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+
+    click('İleri')
+    expect(title('Doğru bildikçe aralıklar uzar')).toHaveFocus()
+    click('İleri')
+    expect(title('Yeni setler açılır')).toHaveFocus()
+    expect(screen.queryByRole('button', { name: 'Atla' })).not.toBeInTheDocument()
+    click('Başlayalım')
+
+    expect(title('Wortweg')).toHaveFocus()
+    expect(loadData(today).settings.onboardingSeen).toBe(true)
+
+    cleanup()
+    renderApp()
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('can be skipped and is not shown again', () => {
+    renderApp()
+
+    click('Atla')
+
+    expect(title('Wortweg')).toBeInTheDocument()
+    cleanup()
+    renderApp()
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('is shown again if the app was closed before it was finished', () => {
+    renderApp()
+    click('İleri')
+    cleanup()
+
+    renderApp()
+
+    expect(title('Her gün 10 yeni kelime gelir')).toBeInTheDocument()
+  })
+
+  test('is not shown to someone who already has progress', () => {
+    store({ progress: { a1: makeProgress() } })
+
+    renderApp()
+
+    expect(title('Wortweg')).toBeInTheDocument()
+  })
+
+  test('closes and warns when it cannot be saved', () => {
+    renderApp()
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new DOMException('Full', 'QuotaExceededError')
+    })
+
+    click('Atla')
+
+    expect(title('Wortweg')).toBeInTheDocument()
+    expect(screen.getByRole('alert')).toHaveTextContent('İlerlemen kaydedilemedi')
+  })
+})
+
+test('opens the help page from the settings and returns', () => {
+  renderApp()
+  click('Ayarlar')
+
+  click('Nasıl çalışır?')
+  expect(screen.getByRole('heading', { name: 'Nasıl çalışır?' })).toHaveFocus()
+  expect(screen.queryByRole('radio')).not.toBeInTheDocument()
+
+  click('Ayarlara dön')
+  expect(screen.getByRole('button', { name: 'Nasıl çalışır?' })).toHaveFocus()
+  expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
 })

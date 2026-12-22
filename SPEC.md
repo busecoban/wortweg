@@ -13,6 +13,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come only from open sets; the next set opens when 80% of the current set's words reach box 3. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
 - [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device.
+- [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the growing intervals and how sets open; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the same rules. The help page names the stages of a word (new, being learned, known well, learned). Neither shows box numbers.
 
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
@@ -29,7 +30,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 2. Due reviews come first, then new words from the open set(s).
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
-5. On the Route screen the user sees the sets as a path: finished, open (with progress, e.g. 14/20 at box 3+), locked.
+5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
 6. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 
 ## Spaced repetition rules
@@ -46,7 +47,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - Correct in box 5 → the word is **learned** and is not asked again in the MVP.
 - Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow. Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
-- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order.
+- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order. When these are done, the user can ask for N more new words from open sets, as often as they like.
 - Wrong options (distractors): two other words from the same set with the same part of speech; fall back to the whole list if the set has too few.
 
 All of these rules live in pure functions (`schedule`, `pickSession`, `pickDistractors`, `isSetUnlocked`) so they can be unit tested without the UI.
@@ -65,11 +66,11 @@ Content rules:
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`).
 - **Settings:** `newPerDay` (default 10).
-- **Daily state:** `date`, `newIntroducedToday`.
+- **Daily state:** `date`, `newIntroducedToday`, `extraNewToday` (optional, new words allowed on top of the daily goal).
 - A `version` field allows migrations later.
 
 ### Data validation (runs in CI)
-A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___`, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
+A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___` with no letters attached to it, only nouns start a sentence with the gap, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
 
 ## Content pipeline (one-off, before the build starts)
 1. The A2 words are collected locally, outside the repo: headword, article, plural, part of speech.

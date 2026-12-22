@@ -33,8 +33,9 @@ PLAN.md lists the implementation steps; the first unchecked step is the current 
 - `npm run typecheck`: `tsc --noEmit`
 - `npm test`: run all tests once
 - `npm run build`: production build to `dist/`
+- `npm run check:build`: check that the build can be installed and works offline
 
-CI (`.github/workflows/ci.yml`) runs lint, typecheck, test and build on every push and pull request. When they pass, the `deploy` job publishes to the Cloudflare Worker `wortweg` (`wrangler.jsonc`): production from `main`, a preview for each pull request. There is no local deploy command.
+CI (`.github/workflows/ci.yml`) runs lint, typecheck, test, build and the build check on every push and pull request. When they pass, the `deploy` job publishes to the Cloudflare Worker `wortweg` (`wrangler.jsonc`): production from `main`, a preview for each pull request. There is no local deploy command.
 
 ## Rules
 - Read SPEC.md first.

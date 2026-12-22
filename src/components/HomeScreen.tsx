@@ -1,8 +1,14 @@
 import { useEffect, useRef } from 'react'
-import { getRoute, getSetProgress, isSetUnlocked, pickSession } from '../logic/session'
+import {
+  allowMoreNewWords,
+  getRoute,
+  getSetProgress,
+  isSetUnlocked,
+  pickSession,
+} from '../logic/session'
 import type { StoredData } from '../storage'
 import type { LocalDate, Vocabulary } from '../types'
-import { fillSegments, Segments } from './Segments'
+import { SetSegments } from './Segments'
 
 interface HomeScreenProps {
   vocabulary: Vocabulary
@@ -11,6 +17,8 @@ interface HomeScreenProps {
   /** Moves the focus to the heading, because the focused button of the session is gone. */
   focusHeading: boolean
   onStart: () => void
+  /** Starts a session with more new words than the daily goal. */
+  onStartExtra: () => void
 }
 
 export function HomeScreen({
@@ -19,6 +27,7 @@ export function HomeScreen({
   today,
   focusHeading,
   onStart,
+  onStartExtra,
 }: HomeScreenProps) {
   const heading = useRef<HTMLHeadingElement>(null)
 
@@ -26,14 +35,16 @@ export function HomeScreen({
     if (focusHeading) heading.current?.focus()
   }, [focusHeading])
 
-  const { reviews, newWords } = pickSession({
+  const input = {
     vocabulary,
     progress: data.progress,
     daily: data.daily,
     newPerDay: data.settings.newPerDay,
     today,
-  })
+  }
+  const { reviews, newWords } = pickSession(input)
   const cardCount = reviews.length + newWords.length
+  const extraWords = pickSession({ ...input, daily: allowMoreNewWords(data.daily, today) }).newWords
 
   return (
     <main>
@@ -64,11 +75,20 @@ export function HomeScreen({
 
       <OpenSet vocabulary={vocabulary} data={data} />
 
-      {cardCount > 0 ? (
+      {cardCount > 0 && (
         <button type="button" className="primary-button" onClick={onStart}>
           Başla
         </button>
-      ) : (
+      )}
+      {cardCount === 0 && extraWords.length > 0 && (
+        <>
+          <p className="home-done">Bugünün işi bitti. İstersen devam edebilirsin.</p>
+          <button type="button" className="primary-button" onClick={onStartExtra}>
+            {extraWords.length} yeni kelime daha
+          </button>
+        </>
+      )}
+      {cardCount === 0 && extraWords.length === 0 && (
         <p className="home-done">Bugün için kart kalmadı. Yarın görüşürüz!</p>
       )}
     </main>
@@ -80,7 +100,8 @@ function OpenSet({ vocabulary, data }: Pick<HomeScreenProps, 'vocabulary' | 'dat
   const route = getRoute(vocabulary)
   const openSets = route.filter((set) => isSetUnlocked(set.id, vocabulary, data.progress))
   const set = openSets[openSets.length - 1]
-  const { advanced, needed, total } = getSetProgress(set.id, vocabulary, data.progress)
+  const setProgress = getSetProgress(set.id, vocabulary, data.progress)
+  const { advanced, needed, seen, total } = setProgress
   const isLast = set === route[route.length - 1]
 
   return (
@@ -88,18 +109,17 @@ function OpenSet({ vocabulary, data }: Pick<HomeScreenProps, 'vocabulary' | 'dat
       <div className="set-panel-header">
         <span>Açık set</span>
         <span className="set-panel-count">
-          {advanced} / {total}
+          {seen} / {total} görüldü
         </span>
       </div>
       <h2 className="set-panel-title">
         <span lang="de">{set.title}</span> <small>· {set.titleTr}</small>
       </h2>
-      <Segments
-        segments={fillSegments(advanced, total)}
-        label={`${total} kelimeden ${advanced} tanesi 3. kutuda veya üstünde`}
-      />
+      <SetSegments {...setProgress} />
       {!isLast && (
-        <p className="set-panel-note">{needed} kelime 3. kutuya gelince sıradaki set açılır</p>
+        <p className="set-panel-note">
+          İyi bildiğin kelime: {advanced}. {needed} olunca sıradaki set açılır.
+        </p>
       )}
     </section>
   )

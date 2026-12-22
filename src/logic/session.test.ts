@@ -1,7 +1,14 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, Word } from '../types'
 import { schedule } from './scheduler'
-import { getSetState, isSetUnlocked, pickSession, type ProgressById, type SessionInput } from './session'
+import {
+  allowMoreNewWords,
+  getSetState,
+  isSetUnlocked,
+  pickSession,
+  type ProgressById,
+  type SessionInput,
+} from './session'
 import { makeProgress, makeVocabulary } from './testData'
 
 const TODAY = '2026-05-10'
@@ -124,6 +131,27 @@ describe('new words', () => {
     const daily = { date: YESTERDAY, newIntroducedToday: 3 }
 
     expect(pick({ daily }).newWords).toHaveLength(3)
+  })
+
+  test('are available again when more are allowed', () => {
+    const vocabulary = makeVocabulary({ a: 20 })
+    const first = allowMoreNewWords({ date: TODAY, newIntroducedToday: 3 }, TODAY)
+    expect(pick({ vocabulary, daily: first }).newWords).toHaveLength(3)
+
+    const second = allowMoreNewWords({ ...first, newIntroducedToday: 6 }, TODAY)
+    expect(pick({ vocabulary, daily: { ...first, newIntroducedToday: 6 } }).newWords).toEqual([])
+    expect(pick({ vocabulary, daily: second }).newWords).toHaveLength(3)
+  })
+
+  test('are limited to the daily goal again on the next day', () => {
+    const daily = { date: YESTERDAY, newIntroducedToday: 6, extraNewToday: 3 }
+
+    expect(pick({ daily }).newWords).toHaveLength(3)
+    expect(allowMoreNewWords(daily, TODAY)).toEqual({
+      date: TODAY,
+      newIntroducedToday: 0,
+      extraNewToday: 0,
+    })
   })
 
   test("include a set that was unlocked by the same day's reviews", () => {

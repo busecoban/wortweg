@@ -78,6 +78,12 @@ describe('export and import', () => {
     expect(parseData(serializeData(makeData()), TODAY)).toEqual(makeData())
   })
 
+  test('extra new words of today are kept', () => {
+    const data = makeData({ daily: { date: TODAY, newIntroducedToday: 12, extraNewToday: 10 } })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+
   test('data exported on an earlier day starts with a new daily counter', () => {
     expect(parseData(serializeData(makeData()), '2026-05-12')?.daily).toEqual({
       date: '2026-05-12',
@@ -95,6 +101,10 @@ describe('export and import', () => {
     ['an unknown daily goal', { ...makeData(), settings: { newPerDay: 7 } }],
     ['missing settings', { ...makeData(), settings: undefined }],
     ['an invalid daily date', { ...makeData(), daily: { date: 'today', newIntroducedToday: 0 } }],
+    [
+      'a negative number of extra words',
+      { ...makeData(), daily: { date: TODAY, newIntroducedToday: 0, extraNewToday: -1 } },
+    ],
     ['a negative counter', { ...makeData(), daily: { date: TODAY, newIntroducedToday: -1 } }],
   ])('rejects %s', (_, data) => {
     expect(parseData(JSON.stringify(data), TODAY)).toBeNull()
@@ -143,5 +153,19 @@ describe('requestPersistentStorage', () => {
     vi.stubGlobal('navigator', navigator)
 
     expect(await requestPersistentStorage()).toBe(false)
+  })
+})
+
+describe('the seen introduction', () => {
+  test('is kept', () => {
+    const data = makeData({ settings: { newPerDay: 10, onboardingSeen: true } })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+
+  test('must be a boolean', () => {
+    const data = { ...makeData(), settings: { newPerDay: 10, onboardingSeen: 'yes' } }
+
+    expect(parseData(JSON.stringify(data), TODAY)).toBeNull()
   })
 })

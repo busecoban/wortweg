@@ -23,8 +23,8 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 10: Route and settings screens](#step-10-route-and-settings-screens)
 
 **Release**
-- [ ] [Step 11: Offline support](#step-11-offline-support)
-- [ ] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
+- [x] [Step 11: Offline support](#step-11-offline-support)
+- [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
 - [ ] [Step 13: Documentation and release](#step-13-documentation-and-release)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
@@ -65,9 +65,21 @@ Article colours overlap with the usual feedback colours: *die* is red and *das* 
 
 The next set opens when 80% of a set has reached box 3. A set is shown as finished only when all its words have reached box 3, so more than one set can be open at the same time.
 
+### Set progress
+
+A word needs at least two days to reach box 3. A bar that counts only these words stays empty after the first session and looks as if nothing was saved. Set progress therefore also shows the words seen so far, in a dimmer colour. The interface never names the boxes: words in box 3 or above are called words the user knows well (*iyi bildiğin kelime*).
+
+### More new words
+
+When the work of the day is done, the home screen offers another batch of new words, as large as the daily goal. The words still come only from open sets, and the daily goal applies again on the next day.
+
 ### Exporting from an installed application
 
 Downloads are unreliable in applications installed to the iOS home screen. An installed application therefore exports progress with the share sheet if the browser can share the file, and with a normal download otherwise.
+
+### Updates
+
+A new version is downloaded in the background and applied, with a reload, only while the home screen is shown. The application looks for a new version whenever it is opened or returns to the foreground, because an installed application can stay open for days.
 
 ### Visual design
 
@@ -81,6 +93,10 @@ A distractor never shares its German form or any of its Turkish meanings with th
 
 - Word IDs are stable after release, because learning progress is stored by ID. Homographs are distinguished by a suffix, such as `see-der` and `see-die`.
 - Plural-only nouns, such as *Eltern*, use the article `die` and repeat the word in `plural`. A `null` plural is reserved for singular-only nouns.
+
+### Sentence gaps
+
+No ending may be attached to a gap, because it would show which option fits. A sentence also never starts with the gap unless the word is a noun, because all other words are written in lower case. Both rules are checked by the validation test.
 
 ### Content delivery
 
@@ -294,15 +310,17 @@ Add the remaining sets in batches of about ten, with one commit per batch.
 - Every word in the working list is included in a set.
 - A sample of the content has been reviewed manually.
 
-### Step 13: Documentation and release
+### Step 13: Introduction, documentation and release
 
 Prepare the project for daily use and public presentation.
 
 **Scope**
+- Introduction on the first launch and a "Nasıl çalışır?" page in the settings
 - README with a project overview, setup instructions, a description of the pipeline and a screenshot
 - Final check against the definition of done in the specification
 
 **Tests**
+- The introduction is shown once and can be skipped; the help page opens from the settings and returns
 - The full test suite passes on `main`
 - Manual test on a phone: installation and a complete session in airplane mode
 

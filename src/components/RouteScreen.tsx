@@ -8,7 +8,7 @@ import {
 } from '../logic/session'
 import type { Vocabulary, WordSet } from '../types'
 import { CheckIcon, LockIcon } from './icons'
-import { fillSegments, Segments } from './Segments'
+import { SetSegments } from './Segments'
 
 interface RouteScreenProps {
   vocabulary: Vocabulary
@@ -46,7 +46,7 @@ interface RouteSetProps {
   setProgress: SetProgress
 }
 
-function RouteSet({ set, state, setProgress: { advanced, total } }: RouteSetProps) {
+function RouteSet({ set, state, setProgress }: RouteSetProps) {
   return (
     <li className={`route-set route-set-${state}`}>
       <span className="route-marker">
@@ -58,17 +58,12 @@ function RouteSet({ set, state, setProgress: { advanced, total } }: RouteSetProp
         {state === 'finished' && <span>Bitti</span>}
         {state === 'open' && (
           <span>
-            {advanced} / {total}
+            {setProgress.seen} / {setProgress.total} görüldü
           </span>
         )}
       </div>
       <p className="route-set-translation">{set.titleTr}</p>
-      {state === 'open' && (
-        <Segments
-          segments={fillSegments(advanced, total)}
-          label={`${total} kelimeden ${advanced} tanesi 3. kutuda veya üstünde`}
-        />
-      )}
+      {state === 'open' && <SetSegments {...setProgress} />}
     </li>
   )
 }

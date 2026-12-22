@@ -51,9 +51,13 @@ export interface WordProgress {
 
 export interface Settings {
   newPerDay: number
+  /** Missing until the introduction of the first launch was finished or skipped. */
+  onboardingSeen?: boolean
 }
 
 export interface DailyState {
   date: LocalDate
   newIntroducedToday: number
+  /** New words allowed today on top of the daily goal. Missing until the user asks for more. */
+  extraNewToday?: number
 }
