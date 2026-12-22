@@ -81,6 +81,12 @@ Downloads are unreliable in applications installed to the iOS home screen. An in
 
 A new version is downloaded in the background and applied, with a reload, only while the home screen is shown. The application looks for a new version whenever it is opened or returns to the foreground, because an installed application can stay open for days.
 
+### Security
+
+The application needs nothing from other servers, so its content security policy allows only its own files. This and the other security headers are set in `public/_headers`, and the build check fails if they are missing.
+
+Only the deploy job uses the Cloudflare token. It installs packages without their install scripts and publishes the files built by the CI job instead of building them again. GitHub Actions are pinned to commit hashes, because a version tag can be moved to different code.
+
 ### Visual design
 
 The interface uses a single dark theme. The fonts (Inter and Space Grotesk) are bundled with the application, because fonts from an external server would not be available offline.
