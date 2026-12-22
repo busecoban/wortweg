@@ -47,6 +47,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
+- [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -592,6 +593,26 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 
 **Acceptance criteria**
 - Stored data from earlier versions loads unchanged.
+
+### Step 29: Optional Google sign-in
+
+Keep progress across devices with Firebase, without requiring an account.
+
+**Scope**
+- Sign-in with Google is optional; without it the app works as it does today, and it keeps working offline in both cases
+- The progress of a signed-in user syncs when the device is online; `localStorage` stays the copy the app reads
+- A signed-in user can sign out and can delete the account together with the stored data
+- A privacy text says what is stored and where
+- The content security policy allows only the hosts that sign-in and sync need
+- To decide before coding: what happens when a device and the account both have progress
+
+**Tests**
+- Merging of local and stored progress, use without an account, account deletion
+- Security rules: a user can read and write only their own data
+
+**Acceptance criteria**
+- A user who does not sign in sends no data anywhere.
+- Sign-in works in the app installed on an iPhone, tested on a real device.
 
 ## Later
 

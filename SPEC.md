@@ -18,11 +18,11 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 - [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
 
 ## Out of scope
-- Sync between devices, accounts, login (v2: progress stays on the device)
+- Required accounts, and logins other than Google (optional Google sign-in with sync is planned, see [PLAN.md](PLAN.md#step-29-optional-google-sign-in))
 - Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
 - Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). A weekly goal and word milestones are planned, see [PLAN.md](PLAN.md#step-26-studied-days-and-weekly-goal)
 - Editing words inside the app (fix them in `words.json` and push)
-- Docker (the app has no backend)
+- Docker (the app has no server of its own)
 - Calling an AI API at runtime: all content is generated once and committed
 
 ## More vocabulary (planned)
