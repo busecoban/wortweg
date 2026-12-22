@@ -12,7 +12,13 @@ import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
 import { getSessionDay } from './logic/dates'
-import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
+import {
+  createData,
+  loadData,
+  requestPersistentStorage,
+  saveData,
+  type StoredData,
+} from './storage'
 import type { LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
@@ -86,6 +92,13 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   function closeSettings() {
     setIsSettingsOpen(false)
     setFocusHeading(true)
+  }
+
+  /** A fresh start, which begins with the introduction again. */
+  function resetProgress() {
+    changeData(createData(today))
+    setIsSettingsOpen(false)
+    changeScreen('home')
   }
 
   /** Returns whether the new data was saved. */
@@ -192,7 +205,13 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           }
         />
       ) : isSettingsOpen ? (
-        <SettingsScreen data={data} today={today} onChange={changeData} onClose={closeSettings} />
+        <SettingsScreen
+          data={data}
+          today={today}
+          onChange={changeData}
+          onReset={resetProgress}
+          onClose={closeSettings}
+        />
       ) : (
         <>
           {renderTab()}

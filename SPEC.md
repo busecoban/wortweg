@@ -13,7 +13,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 - [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
 - [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come in route order, set after set; no set is locked. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
-- [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device.
+- [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device. The settings can also reset all progress after a confirmation, which starts the app as on the first launch.
 - [ ] **Word list:** all words asked so far, the last seen first, with a search and filters by stage and for the hard words.
 - [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
 
@@ -36,7 +36,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
 6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
 7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
-8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export or import their progress and read the help page.
+8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export, import or reset their progress and read the help page.
 
 ## Spaced repetition rules
 

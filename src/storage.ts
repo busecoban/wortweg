@@ -27,6 +27,16 @@ export interface StoredData {
   lastPractice?: PracticeResult
 }
 
+/** Data of a fresh start: no progress, default settings. */
+export function createData(today: LocalDate): StoredData {
+  return {
+    version: VERSION,
+    progress: {},
+    settings: { newPerDay: DEFAULT_NEW_PER_DAY },
+    daily: { date: today, newIntroducedToday: 0 },
+  }
+}
+
 /** Loads the stored data. Missing or unreadable data gives a fresh start. */
 export function loadData(today: LocalDate): StoredData {
   const json = readItem()
@@ -64,15 +74,6 @@ export async function requestPersistentStorage(): Promise<boolean> {
     return (await navigator.storage?.persist?.()) ?? false
   } catch {
     return false
-  }
-}
-
-function createData(today: LocalDate): StoredData {
-  return {
-    version: VERSION,
-    progress: {},
-    settings: { newPerDay: DEFAULT_NEW_PER_DAY },
-    daily: { date: today, newIntroducedToday: 0 },
   }
 }
 
