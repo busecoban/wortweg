@@ -4,6 +4,7 @@ import type { Article, LocalDate } from '../types'
 import { Backup } from './Backup'
 import { HowItWorks } from './HowItWorks'
 import { BackIcon } from './icons'
+import { ResetProgress } from './ResetProgress'
 import { ArticleLabel } from './WordLabel'
 
 const ARTICLE_COLOURS: [Article, string][] = [
@@ -17,10 +18,11 @@ interface SettingsScreenProps {
   today: LocalDate
   /** Returns whether the new data was saved. */
   onChange: (data: StoredData) => boolean
+  onReset: () => void
   onClose: () => void
 }
 
-export function SettingsScreen({ data, today, onChange, onClose }: SettingsScreenProps) {
+export function SettingsScreen({ data, today, onChange, onReset, onClose }: SettingsScreenProps) {
   const [isHelpOpen, setIsHelpOpen] = useState(false)
   const helpButton = useRef<HTMLButtonElement>(null)
   const wasHelpOpen = useRef(false)
@@ -93,6 +95,8 @@ export function SettingsScreen({ data, today, onChange, onClose }: SettingsScree
           ))}
         </ul>
       </section>
+
+      <ResetProgress onReset={onReset} />
     </main>
   )
 }

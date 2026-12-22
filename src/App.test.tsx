@@ -277,6 +277,40 @@ describe('settings', () => {
     })
   })
 
+  describe('reset', () => {
+    beforeEach(() => {
+      store({
+        progress: { a3: makeProgress() },
+        settings: { newPerDay: 20, onboardingSeen: true },
+      })
+      renderApp()
+      click('Ayarlar')
+      click('İlerlemeyi sıfırla')
+    })
+
+    test('deletes the progress and settings after a confirmation', () => {
+      expect(screen.getByRole('alert')).toHaveFocus()
+      expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
+
+      click('Sil')
+
+      expect(loadData(today).progress).toEqual({})
+      expect(loadData(today).settings).toEqual({ newPerDay: 10 })
+      expect(screen.getByText('1 / 3')).toBeInTheDocument()
+
+      click('Atla')
+
+      expect(screen.getByRole('heading', { name: 'Bugün' })).toHaveFocus()
+    })
+
+    test('keeps everything when it is cancelled', () => {
+      click('Vazgeç')
+
+      expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
+      expect(screen.getByRole('button', { name: 'İlerlemeyi sıfırla' })).toHaveFocus()
+    })
+  })
+
   test('shows an error when the export fails', async () => {
     URL.createObjectURL = () => {
       throw new Error('Failed')

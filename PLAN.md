@@ -31,6 +31,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 14: Practice modes](#step-14-practice-modes)
 - [x] [Step 15: Daily task and word lists](#step-15-daily-task-and-word-lists)
 - [x] [Step 16: New app structure](#step-16-new-app-structure)
+- [x] [Step 17: Reset progress](#step-17-reset-progress)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -404,6 +405,19 @@ Follow the approved design: daily task with Leitner boxes, one-tap practice, a w
 **Acceptance criteria**
 - Stored progress from earlier versions loads unchanged.
 - Practice changes no progress.
+
+### Step 17: Reset progress
+
+Start over without clearing the browser data.
+
+**Scope**
+- A button in the settings that deletes progress and settings after a confirmation
+
+**Tests**
+- Confirming deletes the data and shows the introduction; cancelling changes nothing
+
+**Acceptance criteria**
+- Nothing is deleted without the confirmation.
 
 ## Out of scope
 
