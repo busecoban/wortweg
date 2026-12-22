@@ -640,8 +640,8 @@
       "plural": "Zimmer",
       "pos": "noun",
       "tr": "oda",
-      "sentence": "Das Hotel hat heute noch ein freies ___.",
-      "sentenceTr": "Otelde bugün hâlâ boş bir oda var.",
+      "sentence": "Unsere Wohnung hat ein Bad, eine Küche und ein ___.",
+      "sentenceTr": "Dairemizde bir banyo, bir mutfak ve bir oda var.",
       "setId": "wohnung"
     },
     {
@@ -829,6 +829,39 @@
       "tr": "aydınlık, açık",
       "sentence": "Die Sonne scheint ins Zimmer, es ist sehr ___.",
       "sentenceTr": "Güneş odaya vuruyor, oda çok aydınlık.",
+      "setId": "wohnung"
+    },
+    {
+      "id": "apartment",
+      "de": "Apartment",
+      "article": "das",
+      "plural": "Apartments",
+      "pos": "noun",
+      "tr": "küçük daire, stüdyo daire",
+      "sentence": "Mein ___ im dritten Stock hat nur ein Zimmer.",
+      "sentenceTr": "Üçüncü kattaki stüdyo dairemin tek odası var.",
+      "setId": "wohnung"
+    },
+    {
+      "id": "blick",
+      "de": "Blick",
+      "article": "der",
+      "plural": "Blicke",
+      "pos": "noun",
+      "tr": "manzara, bakış",
+      "sentence": "Vom Balkon haben wir einen schönen ___ auf den Park.",
+      "sentenceTr": "Balkondan güzel bir park manzaramız var.",
+      "setId": "wohnung"
+    },
+    {
+      "id": "einzelzimmer",
+      "de": "Einzelzimmer",
+      "article": "das",
+      "plural": "Einzelzimmer",
+      "pos": "noun",
+      "tr": "tek kişilik oda",
+      "sentence": "Ein Zimmer für nur eine Person heißt ___.",
+      "sentenceTr": "Tek kişi için olan odaya tek kişilik oda denir.",
       "setId": "wohnung"
     },
     {
@@ -1049,6 +1082,28 @@
       "tr": "acı, baharatlı",
       "sentence": "In der Suppe ist viel Chili, sie ist sehr ___.",
       "sentenceTr": "Çorbada çok acı biber var, çok acı.",
+      "setId": "essen"
+    },
+    {
+      "id": "appetit",
+      "de": "Appetit",
+      "article": "der",
+      "plural": null,
+      "pos": "noun",
+      "tr": "iştah",
+      "sentence": "Guten ___! Das Essen ist fertig.",
+      "sentenceTr": "Afiyet olsun! Yemek hazır.",
+      "setId": "essen"
+    },
+    {
+      "id": "schinken",
+      "de": "Schinken",
+      "article": "der",
+      "plural": "Schinken",
+      "pos": "noun",
+      "tr": "jambon",
+      "sentence": "Der geräucherte ___ vom Schwein liegt in dünnen Scheiben.",
+      "sentenceTr": "Tütsülenmiş domuz jambonu ince dilimler halinde duruyor.",
       "setId": "essen"
     },
     {
@@ -2028,6 +2083,39 @@
       "tr": "kadın, dişi",
       "sentence": "Eine Tochter oder eine Schwester ist immer ___.",
       "sentenceTr": "Kız evlat ya da kız kardeş her zaman kadındır.",
+      "setId": "personalien"
+    },
+    {
+      "id": "familienstand",
+      "de": "Familienstand",
+      "article": "der",
+      "plural": null,
+      "pos": "noun",
+      "tr": "medeni durum",
+      "sentence": "Beim ___ schreibe ich „ledig“ oder „verheiratet“.",
+      "sentenceTr": "Medeni durum kısmına \"bekâr\" veya \"evli\" yazıyorum.",
+      "setId": "personalien"
+    },
+    {
+      "id": "gestorben",
+      "de": "gestorben",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "ölmüş, vefat etmiş",
+      "sentence": "Mein Opa lebt nicht mehr, er ist letztes Jahr ___.",
+      "sentenceTr": "Dedem artık yaşamıyor, geçen yıl vefat etti.",
+      "setId": "personalien"
+    },
+    {
+      "id": "vorwahl",
+      "de": "Vorwahl",
+      "article": "die",
+      "plural": "Vorwahlen",
+      "pos": "noun",
+      "tr": "alan kodu",
+      "sentence": "Für Anrufe nach Deutschland wählt man die ___ 0049.",
+      "sentenceTr": "Almanya'yı aramak için 0049 alan kodu çevrilir.",
       "setId": "personalien"
     },
     {
@@ -3483,6 +3571,28 @@
       "setId": "einkaufen"
     },
     {
+      "id": "geschlossen",
+      "de": "geschlossen",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "kapalı",
+      "sentence": "Der Supermarkt ist ___, die Tür geht nicht auf.",
+      "sentenceTr": "Süpermarket kapalı, kapı açılmıyor.",
+      "setId": "einkaufen"
+    },
+    {
+      "id": "geoeffnet",
+      "de": "geöffnet",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "açık (dükkân)",
+      "sentence": "Geh ruhig hinein, die Bäckerei ist schon ___.",
+      "sentenceTr": "Rahatça gir, fırın açılmış bile.",
+      "setId": "einkaufen"
+    },
+    {
       "id": "aufstehen",
       "de": "aufstehen",
       "article": null,
@@ -3711,6 +3821,39 @@
       "tr": "dolu, meşgul",
       "sentence": "Ich rufe sie an, aber die Leitung ist immer ___.",
       "sentenceTr": "Onu arıyorum ama hat hep meşgul.",
+      "setId": "alltag"
+    },
+    {
+      "id": "mitkommen",
+      "de": "mitkommen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "birlikte gelmek",
+      "sentence": "Wir gehen jetzt ins Kino. Willst du dorthin ___?",
+      "sentenceTr": "Şimdi sinemaya gidiyoruz. Sen de gelmek ister misin?",
+      "setId": "alltag"
+    },
+    {
+      "id": "mitmachen",
+      "de": "mitmachen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "katılmak (bir etkinliğe)",
+      "sentence": "Uns fehlt ein Spieler. Willst du beim Spiel ___?",
+      "sentenceTr": "Bir oyuncumuz eksik. Oyuna katılmak ister misin?",
+      "setId": "alltag"
+    },
+    {
+      "id": "mitnehmen",
+      "de": "mitnehmen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "yanına almak, götürmek, getirmek",
+      "sentence": "Ich esse die Pizza nicht hier, ich will sie ___.",
+      "sentenceTr": "Pizzayı burada yemeyeceğim, yanıma almak istiyorum.",
       "setId": "alltag"
     },
     {
@@ -4393,6 +4536,17 @@
       "tr": "sarışın",
       "sentence": "Ihre Haare sind hell, sie ist ___.",
       "sentenceTr": "Saçları açık renk, o sarışın.",
+      "setId": "koerper"
+    },
+    {
+      "id": "gewicht",
+      "de": "Gewicht",
+      "article": "das",
+      "plural": "Gewichte",
+      "pos": "noun",
+      "tr": "ağırlık, kilo",
+      "sentence": "Die Waage zeigt mein ___: 70 Kilo.",
+      "sentenceTr": "Tartı kilomu gösteriyor: 70.",
       "setId": "koerper"
     },
     {
@@ -5172,8 +5326,8 @@
       "plural": "Straßenbahnen",
       "pos": "noun",
       "tr": "tramvay",
-      "sentence": "Die ___ fährt auf Schienen durch die Stadt.",
-      "sentenceTr": "Tramvay şehirde raylar üzerinde gider.",
+      "sentence": "Die ___ fährt auf Schienen mitten auf der Straße.",
+      "sentenceTr": "Tramvay caddenin ortasında raylarda gider.",
       "setId": "verkehr"
     },
     {
@@ -5383,6 +5537,17 @@
       "tr": "tehlikeli",
       "sentence": "Bei Rot über die Straße zu gehen ist ___.",
       "sentenceTr": "Kırmızıda karşıya geçmek tehlikelidir.",
+      "setId": "verkehr"
+    },
+    {
+      "id": "s-bahn",
+      "de": "S-Bahn",
+      "article": "die",
+      "plural": "S-Bahnen",
+      "pos": "noun",
+      "tr": "banliyö treni",
+      "sentence": "Am grünen Schild mit dem „S“ hält die ___.",
+      "sentenceTr": "Yeşil \"S\" tabelasında banliyö treni durur.",
       "setId": "verkehr"
     },
     {
@@ -5636,6 +5801,17 @@
       "tr": "buluşmak, karşılaşmak",
       "sentence": "Wollen wir uns morgen im Café ___?",
       "sentenceTr": "Yarın kafede buluşalım mı?",
+      "setId": "verwandte"
+    },
+    {
+      "id": "partnerin",
+      "de": "Partnerin",
+      "article": "die",
+      "plural": "Partnerinnen",
+      "pos": "noun",
+      "tr": "partner (kadın)",
+      "sentence": "Sie sind ein Paar ohne Heirat, sie ist seine ___.",
+      "sentenceTr": "Evlenmemiş bir çiftler, kadın onun partneri.",
       "setId": "verwandte"
     },
     {
@@ -6365,6 +6541,17 @@
       "setId": "restaurant"
     },
     {
+      "id": "halbpension",
+      "de": "Halbpension",
+      "article": "die",
+      "plural": null,
+      "pos": "noun",
+      "tr": "yarım pansiyon",
+      "sentence": "Wir buchen ___: Frühstück und Abendessen sind dabei.",
+      "sentenceTr": "Yarım pansiyon ayırtıyoruz: kahvaltı ve akşam yemeği dahil.",
+      "setId": "restaurant"
+    },
+    {
       "id": "arbeit",
       "de": "Arbeit",
       "article": "die",
@@ -6607,6 +6794,17 @@
       "setId": "arbeit"
     },
     {
+      "id": "selbststaendig",
+      "de": "selbstständig",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "serbest çalışan, bağımsız",
+      "sentence": "Seit Mai ist sie mit eigener Firma ___.",
+      "sentenceTr": "Mayıstan beri kendi şirketiyle serbest çalışıyor.",
+      "setId": "arbeit"
+    },
+    {
       "id": "baecker",
       "de": "Bäcker",
       "article": "der",
@@ -6827,6 +7025,17 @@
       "setId": "berufe"
     },
     {
+      "id": "beamte",
+      "de": "Beamte",
+      "article": "der",
+      "plural": "Beamten",
+      "pos": "noun",
+      "tr": "memur (devlet)",
+      "sentence": "Der ___ im Rathaus bearbeitet meinen Antrag.",
+      "sentenceTr": "Belediyedeki memur başvurumu işliyor.",
+      "setId": "berufe"
+    },
+    {
       "id": "dann",
       "de": "dann",
       "article": null,
@@ -7022,6 +7231,17 @@
       "tr": "aniden, birden",
       "sentence": "Es war sonnig, doch ganz ___ kam ein Gewitter.",
       "sentenceTr": "Hava güneşliydi ama birden fırtına çıktı.",
+      "setId": "zeitadverbien"
+    },
+    {
+      "id": "zurzeit",
+      "de": "zurzeit",
+      "article": null,
+      "plural": null,
+      "pos": "other",
+      "tr": "şu sıralar, şu anda",
+      "sentence": "Früher hatte ich viel Zeit, aber ___ leider nicht.",
+      "sentenceTr": "Eskiden çok vaktim vardı ama şu sıralar maalesef yok.",
       "setId": "zeitadverbien"
     },
     {
@@ -8521,6 +8741,17 @@
       "setId": "schule"
     },
     {
+      "id": "kugelschreiber",
+      "de": "Kugelschreiber",
+      "article": "der",
+      "plural": "Kugelschreiber",
+      "pos": "noun",
+      "tr": "tükenmez kalem",
+      "sentence": "Unterschreiben Sie bitte mit einem ___, nicht mit Bleistift.",
+      "sentenceTr": "Lütfen kurşun kalemle değil, tükenmez kalemle imzalayın.",
+      "setId": "schule"
+    },
+    {
       "id": "telefon",
       "de": "Telefon",
       "article": "das",
@@ -8785,6 +9016,17 @@
       "setId": "telefon-internet"
     },
     {
+      "id": "anklicken",
+      "de": "anklicken",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "tıklamak",
+      "sentence": "Du musst den Link ___, dann öffnet sich die Seite.",
+      "sentenceTr": "Linke tıklaman gerekiyor, sonra sayfa açılıyor.",
+      "setId": "telefon-internet"
+    },
+    {
       "id": "bahnhof",
       "de": "Bahnhof",
       "article": "der",
@@ -9013,6 +9255,17 @@
       "tr": "kaçırmak",
       "sentence": "Beeil dich, sonst werden wir den Bus ___!",
       "sentenceTr": "Acele et, yoksa otobüsü kaçıracağız!",
+      "setId": "bahnhof"
+    },
+    {
+      "id": "ansage",
+      "de": "Ansage",
+      "article": "die",
+      "plural": "Ansagen",
+      "pos": "noun",
+      "tr": "sesli duyuru, anons",
+      "sentence": "Am Telefon sagt die ___: „Bitte später anrufen.“",
+      "sentenceTr": "Telefonda sesli duyuru \"Lütfen sonra arayın\" diyor.",
       "setId": "bahnhof"
     },
     {
@@ -10314,6 +10567,17 @@
       "setId": "feste"
     },
     {
+      "id": "kulturell",
+      "de": "kulturell",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "kültürel",
+      "sentence": "Die Stadt ist ___ interessant: viele Museen und Theater.",
+      "sentenceTr": "Şehir kültürel açıdan ilginç: birçok müze ve tiyatro var.",
+      "setId": "feste"
+    },
+    {
       "id": "miete",
       "de": "Miete",
       "article": "die",
@@ -10771,8 +11035,8 @@
       "plural": null,
       "pos": "verb",
       "tr": "yürüyüşe çıkmak, yürümek",
-      "sentence": "Wir wollen langsam und gemütlich durch den Park ___.",
-      "sentenceTr": "Parkta ağır ağır, keyifle yürümek istiyoruz.",
+      "sentence": "Wir wollen zu Fuß durch den Park ___.",
+      "sentenceTr": "Parkta yürüyerek gezmek istiyoruz.",
       "setId": "sport"
     },
     {
@@ -10806,6 +11070,17 @@
       "tr": "yorgun",
       "sentence": "Ich habe schlecht geschlafen und bin ___.",
       "sentenceTr": "Kötü uyudum ve yorgunum.",
+      "setId": "sport"
+    },
+    {
+      "id": "rad-fahren",
+      "de": "Rad fahren",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "bisiklete binmek",
+      "sentence": "Ich setze den Helm auf, denn ich will ___.",
+      "sentenceTr": "Kaskımı takıyorum, çünkü bisiklete bineceğim.",
       "setId": "sport"
     },
     {
@@ -11070,6 +11345,17 @@
       "tr": "gitmiş, uzakta",
       "sentence": "Mein Schlüssel ist ___, ich finde ihn nicht.",
       "sentenceTr": "Anahtarım yok olmuş, bulamıyorum.",
+      "setId": "reisen"
+    },
+    {
+      "id": "abflug",
+      "de": "Abflug",
+      "article": "der",
+      "plural": "Abflüge",
+      "pos": "noun",
+      "tr": "kalkış (uçak)",
+      "sentence": "Der Flug dauert lange, der ___ ist um neun.",
+      "sentenceTr": "Uçuş uzun sürüyor, kalkış saat dokuzda.",
       "setId": "reisen"
     },
     {
@@ -11557,6 +11843,17 @@
       "setId": "geld-bank"
     },
     {
+      "id": "kreditkarte",
+      "de": "Kreditkarte",
+      "article": "die",
+      "plural": "Kreditkarten",
+      "pos": "noun",
+      "tr": "kredi kartı, kart",
+      "sentence": "Ich habe kein Bargeld. Kann ich mit ___ bezahlen?",
+      "sentenceTr": "Nakit param yok. Kredi kartıyla ödeyebilir miyim?",
+      "setId": "geld-bank"
+    },
+    {
       "id": "laden",
       "de": "Laden",
       "article": "der",
@@ -11810,6 +12107,17 @@
       "setId": "kaufen-2"
     },
     {
+      "id": "zigarette",
+      "de": "Zigarette",
+      "article": "die",
+      "plural": "Zigaretten",
+      "pos": "noun",
+      "tr": "sigara",
+      "sentence": "Er geht vor die Tür und raucht eine ___.",
+      "sentenceTr": "Kapının önüne çıkıp bir sigara içiyor.",
+      "setId": "kaufen-2"
+    },
+    {
       "id": "einfach",
       "de": "einfach",
       "article": null,
@@ -12027,6 +12335,28 @@
       "tr": "zinde",
       "sentence": "Ich jogge jeden Tag und bin sehr ___.",
       "sentenceTr": "Her gün koşuyorum ve çok zindeyim.",
+      "setId": "eigenschaften"
+    },
+    {
+      "id": "breit",
+      "de": "breit",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "geniş",
+      "sentence": "Die Straße ist zehn Meter ___.",
+      "sentenceTr": "Cadde on metre genişliğinde.",
+      "setId": "eigenschaften"
+    },
+    {
+      "id": "verboten",
+      "de": "verboten",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "yasak",
+      "sentence": "Hier darf man nicht parken, Parken ist ___.",
+      "sentenceTr": "Buraya park edilmez, park etmek yasak.",
       "setId": "eigenschaften"
     },
     {
@@ -12280,6 +12610,17 @@
       "tr": "düşmek",
       "sentence": "Halt dich fest, sonst wirst du ___!",
       "sentenceTr": "Sıkı tutun, yoksa düşeceksin!",
+      "setId": "natur"
+    },
+    {
+      "id": "feuer",
+      "de": "Feuer",
+      "article": "das",
+      "plural": "Feuer",
+      "pos": "noun",
+      "tr": "ateş, yangın",
+      "sentence": "Im Wald darf man kein ___ machen.",
+      "sentenceTr": "Ormanda ateş yakmak yasaktır.",
       "setId": "natur"
     },
     {
@@ -13295,6 +13636,17 @@
       "setId": "probleme"
     },
     {
+      "id": "vorsicht",
+      "de": "Vorsicht",
+      "article": "die",
+      "plural": null,
+      "pos": "noun",
+      "tr": "dikkat",
+      "sentence": "___, die Treppe ist nass!",
+      "sentenceTr": "Dikkat, merdiven ıslak!",
+      "setId": "probleme"
+    },
+    {
       "id": "veranstaltung",
       "de": "Veranstaltung",
       "article": "die",
@@ -13823,6 +14175,28 @@
       "setId": "pruefung"
     },
     {
+      "id": "ankreuzen",
+      "de": "ankreuzen",
+      "article": null,
+      "plural": null,
+      "pos": "verb",
+      "tr": "çarpı koymak, işaretlemek",
+      "sentence": "Bitte die richtige Lösung mit einem X ___.",
+      "sentenceTr": "Lütfen doğru cevabı X ile işaretleyin.",
+      "setId": "pruefung"
+    },
+    {
+      "id": "bogen",
+      "de": "Bogen",
+      "article": "der",
+      "plural": "Bögen",
+      "pos": "noun",
+      "tr": "kâğıt yaprağı, cevap kâğıdı",
+      "sentence": "Schreiben Sie Ihre Lösungen auf diesen ___ Papier.",
+      "sentenceTr": "Cevaplarınızı bu kâğıda yazın.",
+      "setId": "pruefung"
+    },
+    {
       "id": "ausbildung",
       "de": "Ausbildung",
       "article": "die",
@@ -14051,6 +14425,17 @@
       "tr": "faydalı",
       "sentence": "Das Taschenmesser ist klein, aber im Alltag sehr ___.",
       "sentenceTr": "Çakı küçük ama günlük hayatta çok faydalı.",
+      "setId": "ausbildung"
+    },
+    {
+      "id": "ergebnis",
+      "de": "Ergebnis",
+      "article": "das",
+      "plural": "Ergebnisse",
+      "pos": "noun",
+      "tr": "sonuç",
+      "sentence": "Was ist 2 plus 3? Das ___ ist 5.",
+      "sentenceTr": "2 artı 3 kaç eder? Sonuç 5.",
       "setId": "ausbildung"
     },
     {
@@ -14357,8 +14742,8 @@
       "plural": "Empfänger",
       "pos": "noun",
       "tr": "alıcı",
-      "sentence": "Schreiben Sie die Adresse vom ___ auf den Umschlag.",
-      "sentenceTr": "Alıcının adresini zarfa yazın.",
+      "sentence": "Wer den Brief bekommt, ist der ___.",
+      "sentenceTr": "Mektubu alan kişi alıcıdır.",
       "setId": "post"
     },
     {
@@ -14513,6 +14898,50 @@
       "tr": "açık",
       "sentence": "Die Tür ist ___, komm einfach rein!",
       "sentenceTr": "Kapı açık, doğrudan gir!",
+      "setId": "post"
+    },
+    {
+      "id": "absender",
+      "de": "Absender",
+      "article": "der",
+      "plural": "Absender",
+      "pos": "noun",
+      "tr": "gönderen",
+      "sentence": "Auf dem Brief steht kein ___. Wer hat ihn geschickt?",
+      "sentenceTr": "Mektupta gönderen yazmıyor. Onu kim yollamış?",
+      "setId": "post"
+    },
+    {
+      "id": "anrede",
+      "de": "Anrede",
+      "article": "die",
+      "plural": "Anreden",
+      "pos": "noun",
+      "tr": "hitap",
+      "sentence": "„Sehr geehrte Frau Kaya“ ist eine höfliche ___ im Brief.",
+      "sentenceTr": "\"Sayın Bayan Kaya\" mektupta kibar bir hitaptır.",
+      "setId": "post"
+    },
+    {
+      "id": "fax",
+      "de": "Fax",
+      "article": "das",
+      "plural": "Faxe",
+      "pos": "noun",
+      "tr": "faks",
+      "sentence": "Mit dem ___ schickt man ein Blatt per Telefon.",
+      "sentenceTr": "Faksla bir sayfa telefon hattından gönderilir.",
+      "setId": "post"
+    },
+    {
+      "id": "zoll",
+      "de": "Zoll",
+      "article": "der",
+      "plural": "Zölle",
+      "pos": "noun",
+      "tr": "gümrük",
+      "sentence": "An der Grenze kontrolliert der ___ die Pakete.",
+      "sentenceTr": "Sınırda paketleri gümrük kontrol eder.",
       "setId": "post"
     },
     {
@@ -14931,6 +15360,28 @@
       "tr": "yabancı",
       "sentence": "In dieser Stadt bin ich ___, ich kenne niemanden.",
       "sentenceTr": "Bu şehirde yabancıyım, kimseyi tanımıyorum.",
+      "setId": "laender"
+    },
+    {
+      "id": "auslaender",
+      "de": "Ausländer",
+      "article": "der",
+      "plural": "Ausländer",
+      "pos": "noun",
+      "tr": "yabancı (kişi)",
+      "sentence": "Wer keinen deutschen Pass hat, ist hier ___.",
+      "sentenceTr": "Alman pasaportu olmayan, burada yabancıdır.",
+      "setId": "laender"
+    },
+    {
+      "id": "auslaendisch",
+      "de": "ausländisch",
+      "article": null,
+      "plural": null,
+      "pos": "adj",
+      "tr": "yabancı, yurt dışından",
+      "sentence": "Was nicht aus Deutschland kommt, ist für Deutsche ___.",
+      "sentenceTr": "Almanya'dan gelmeyen şey Almanlar için yabancıdır.",
       "setId": "laender"
     },
     {
@@ -15363,6 +15814,17 @@
       "setId": "meinung"
     },
     {
+      "id": "aussage",
+      "de": "Aussage",
+      "article": "die",
+      "plural": "Aussagen",
+      "pos": "noun",
+      "tr": "ifade, söylenen şey",
+      "sentence": "Er hat bei der Polizei eine ___ gemacht.",
+      "sentenceTr": "Poliste ifade verdi.",
+      "setId": "meinung"
+    },
+    {
       "id": "ding",
       "de": "Ding",
       "article": "das",
@@ -15602,6 +16064,17 @@
       "tr": "tek tek, ayrı",
       "sentence": "Die Eier gibt es auch ___ zu kaufen.",
       "sentenceTr": "Yumurtalar tek tek de satılıyor.",
+      "setId": "dinge"
+    },
+    {
+      "id": "cd",
+      "de": "CD",
+      "article": "die",
+      "plural": "CDs",
+      "pos": "noun",
+      "tr": "CD",
+      "sentence": "Auf dieser ___ sind zwölf Lieder.",
+      "sentenceTr": "Bu CD'de on iki şarkı var.",
       "setId": "dinge"
     }
   ]

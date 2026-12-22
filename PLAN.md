@@ -34,7 +34,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 17: Reset progress](#step-17-reset-progress)
 
 **More vocabulary**
-- [ ] [Step 18: A1 words](#step-18-a1-words)
+- [x] [Step 18: A1 words](#step-18-a1-words)
 - [ ] [Step 19: B1 word collection](#step-19-b1-word-collection)
 - [ ] [Step 20: Levels in the route](#step-20-levels-in-the-route)
 - [ ] [Step 21: B1 content](#step-21-b1-content)
@@ -435,8 +435,8 @@ Start over without clearing the browser data.
 A1 and A2 are one level. The app already has most A1 words; add the missing ones to the matching sets.
 
 **Scope**
-- About 45 content words with Turkish meanings, original sentences and translations
-- A set that would pass 25 words is split
+- 43 content words with Turkish meanings, original sentences and translations
+- A word goes to another fitting set when the first choice already has 25 words
 - Pronouns, articles and possessives are left out, because a three-option card does not teach them
 
 **Acceptance criteria**
