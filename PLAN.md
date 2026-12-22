@@ -85,7 +85,7 @@ A new version is downloaded in the background and applied, with a reload, only w
 
 The application needs nothing from other servers, so its content security policy allows only its own files. This and the other security headers are set in `public/_headers`, and the build check fails if they are missing.
 
-Only the deploy job uses the Cloudflare token. It installs packages without their install scripts and publishes the files built by the CI job instead of building them again. GitHub Actions are pinned to commit hashes, because a version tag can be moved to different code.
+Only the deploy job and the preview cleanup use the Cloudflare token. Both install packages without their install scripts, and the deploy job publishes the files built by the CI job instead of building them again. GitHub Actions are pinned to commit hashes, because a version tag can be moved to different code.
 
 ### Visual design
 

@@ -37,14 +37,15 @@ jobs:
   deploy:
     needs: ci
     # Production from main, previews for pull requests. Pull requests from
-    # forks are skipped because they cannot read the Cloudflare secrets.
+    # forks and Dependabot are skipped because they cannot read the Cloudflare secrets.
     if: >-
       (github.event_name == 'push' && github.ref == 'refs/heads/main') ||
       (github.event_name == 'pull_request' &&
-      github.event.pull_request.head.repo.full_name == github.repository)
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]')
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    concurrency: deploy-${{ github.ref }}
+    concurrency: deploy-${{ github.event.pull_request.number || github.ref }}
     environment:
       name: ${{ github.event_name == 'pull_request' && 'preview' || 'production' }}
       url: ${{ steps.deploy.outputs.url }}

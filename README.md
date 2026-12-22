@@ -57,7 +57,7 @@ Built with Vite, React, TypeScript, `vite-plugin-pwa` and Vitest.
 The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
 
 1. **CI:** install, lint, typecheck, test, build and build check.
-2. **Deploy:** publishes the build from CI, and runs only when CI passes. A pull request gets its own preview URL; a merge to `main` publishes to production on Cloudflare Workers.
+2. **Deploy:** publishes the build from CI, and runs only when CI passes. A pull request gets its own preview URL, which [`preview-cleanup.yml`](.github/workflows/preview-cleanup.yml) deletes when the pull request is closed; a merge to `main` publishes to production on Cloudflare Workers.
 
 `main` is protected, so a pull request cannot be merged while CI fails. The Cloudflare API token is stored as a GitHub Actions secret.
 
