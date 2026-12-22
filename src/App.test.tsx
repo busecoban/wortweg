@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
@@ -262,7 +262,8 @@ describe('settings', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'Dosyada 2 kelimenin ilerlemesi var. Bu cihazdaki 1 kelimenin ilerlemesi',
       )
-      expect(screen.getByRole('alert')).toHaveFocus()
+      // The focus moves in an effect, which can run after the alert is found.
+      await waitFor(() => expect(screen.getByRole('alert')).toHaveFocus())
       expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
 
       click('Değiştir')
