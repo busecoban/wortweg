@@ -76,6 +76,8 @@ export interface Settings {
   newPerDay: number
   /** Missing until the introduction of the first launch was finished or skipped. */
   onboardingSeen?: boolean
+  /** The German word is pronounced with the voice of the device. */
+  readAloud?: boolean
 }
 
 export interface DailyState {

@@ -147,6 +147,7 @@ export function SessionScreen({
         key={cardNumber}
         question={card.question}
         isNew={card.isNew}
+        readAloud={data.settings.readAloud}
         onSkip={card.isNew ? () => skipWord(word) : undefined}
         onAnswer={(correct) => {
           setResults([...results, { word, correct }])

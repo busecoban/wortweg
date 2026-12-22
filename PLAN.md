@@ -41,7 +41,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
-- [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
+- [x] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
 - [ ] [Step 24: Placement test](#step-24-placement-test)
 - [ ] [Step 25: Reverse question](#step-25-reverse-question)
 - [x] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
@@ -524,7 +524,7 @@ A setting that pronounces the German word when its question opens.
 
 **Scope**
 - The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
-- A switch in the settings, stored with the other settings and in the backup file
+- A switch in the settings, off at first, stored with the other settings and in the backup file
 - A question must not give its answer away: the article and sentence questions speak only after the answer
 
 **Tests**

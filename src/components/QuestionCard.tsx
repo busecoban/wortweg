@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Question, QuestionOption } from '../logic/question'
+import { speakGerman } from '../speech'
 import type { QuestionType } from '../types'
 import { CheckIcon, CrossIcon, RepeatIcon } from './icons'
 import { ArticleLabel, WordLabel } from './WordLabel'
@@ -20,6 +21,8 @@ interface QuestionCardProps {
   isNew?: boolean
   /** Offers to skip a new word after a correct answer. The next card follows at once. */
   onSkip?: () => void
+  /** Pronounces the German word. */
+  readAloud?: boolean
   onAnswer: (correct: boolean) => void
   onNext: () => void
 }
@@ -30,6 +33,7 @@ export function QuestionCard({
   isPractice = false,
   isNew = false,
   onSkip,
+  readAloud = false,
   onAnswer,
   onNext,
 }: QuestionCardProps) {
@@ -44,6 +48,12 @@ export function QuestionCard({
   useEffect(() => {
     if (selected) nextButton.current?.focus({ preventScroll: true })
   }, [selected])
+
+  // Only the meaning question shows its word; the others would give their answer away.
+  const canSpeak = type === 'meaning' || selected !== null
+  useEffect(() => {
+    if (readAloud && canSpeak) speakGerman(word.article ? `${word.article} ${word.de}` : word.de)
+  }, [readAloud, canSpeak, word])
 
   function select(option: QuestionOption) {
     setSelected(option)
