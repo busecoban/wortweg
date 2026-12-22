@@ -1,14 +1,14 @@
 import { useEffect, useRef } from 'react'
 import { INTERVALS } from '../logic/scheduler'
-import { BACKLOG_LIMIT, UNLOCK_PERCENT } from '../logic/session'
+import { BACKLOG_LIMIT } from '../logic/session'
 
-/** The names the app uses for how well a word is known. The boxes behind them are not shown. */
+/** The names the app uses for how well a word is known. */
 const STAGES = [
   ['Yeni', 'Henüz hiç sorulmadı.'],
-  ['Öğreniliyor', 'En az bir kez soruldu. Türkçe anlamını seçersin.'],
+  ['Öğreniliyor', 'Kutu 1 ve 2. Türkçe anlamını seçersin.'],
   [
     'İyi bilinen',
-    'İki ayrı günde doğru bildin. Artık artikeli ya da cümledeki boşluk sorulur.',
+    'Kutu 3, 4 ve 5. Artık artikeli ya da cümledeki boşluk sorulur.',
   ],
   ['Öğrenildi', 'Bütün tekrarları geçti. Artık yalnızca pratikte çıkabilir.'],
 ]
@@ -39,17 +39,31 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
       </section>
 
       <section className="panel help-panel">
+        <h2 className="settings-title">Yeni bir kelime</h2>
+        <p>
+          İlk gün anlamından sonra artikeli (isimlerde) ve cümlesi de sorulur. Hepsini hatasız
+          bilirsen kelime doğrudan Kutu 3’e geçer.
+        </p>
+        <p>
+          Kelimeyi zaten biliyorsan, doğru cevaptan sonra “Bunu zaten biliyorum” de. Kelime Kutu
+          4’e geçer ve 1 hafta sonra bir kez kontrol edilir. Orada yanlış yaparsan Kutu 1’e döner.
+        </p>
+      </section>
+
+      <section className="panel help-panel">
         <h2 className="settings-title">Ne zaman tekrar sorulur?</h2>
         <p>
-          Kelimeyi doğru bildikçe ara uzar: {INTERVALS[1]}, {INTERVALS[2]}, {INTERVALS[3]} ve{' '}
-          {INTERVALS[4]} gün. Bundan sonraki doğru cevapla kelime öğrenilmiş olur.
+          Kelimeyi doğru bildikçe üst kutuya geçer ve ara uzar. Kutuların aralıkları{' '}
+          {INTERVALS[1]}, {INTERVALS[2]}, {INTERVALS[3]}, {INTERVALS[4]} ve {INTERVALS[5]} gündür.
+          Kutu 5’ten sonraki doğru cevapla kelime öğrenilmiş olur.
         </p>
         <p>
-          Bilemezsen kelime ertesi gün aynı soru tipiyle geri gelir. İlerlemen geriye gitmez, ama
-          yanlıştan sonraki ilk doğru cevap kelimeyi ileri de taşımaz.
+          Bilemezsen kelime ertesi gün geri gelir ve kutusu değişmez, ama yanlıştan sonraki ilk
+          doğru cevap kelimeyi ileri de taşımaz. Tek istisna, zaten bildiğini söylediğin kelimenin
+          kontrolü.
         </p>
         <p>
-          Son tekrarda bilemediğin kelimeyi, doğru bildikten {INTERVALS[5]} gün sonra bir kez daha
+          Kutu 5’te bilemediğin kelimeyi, doğru bildikten {INTERVALS[5]} gün sonra bir kez daha
           sorarız.
         </p>
       </section>
@@ -57,8 +71,8 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
       <section className="panel help-panel">
         <h2 className="settings-title">Bir günde ne var?</h2>
         <p>
-          Bugünün işi, zamanı gelen tekrarlar ve günlük yeni kelimelerdir. Bitince istersen
-          Pratik sayfasından yeni kelime alabilirsin; onlar da sonraki günlerde tekrar gelir.
+          Bugünün işi, zamanı gelen tekrarlar ve günlük yeni kelimelerdir. Daha fazlasını
+          istersen Rota’da bir sete girip yeni kelimelerini öğrenebilirsin.
         </p>
         <p>
           Önceki günlerden {BACKLOG_LIMIT}’dan fazla tekrar biriktiyse o gün yeni kelime gelmez.
@@ -66,10 +80,10 @@ export function HowItWorks({ onClose }: { onClose: () => void }) {
       </section>
 
       <section className="panel help-panel">
-        <h2 className="settings-title">Yeni set ne zaman açılır?</h2>
+        <h2 className="settings-title">Kelimeler hangi sırayla gelir?</h2>
         <p>
-          Son açılan setteki kelimelerin en az %{UNLOCK_PERCENT}’i iyi bilinen (ya da öğrenilmiş)
-          olunca sıradaki set açılır.
+          Kelimeler konulara göre setlerde, en günlük konular önce. Bir setteki kelimeler
+          bitince sıradaki sete geçilir. Bütün setlere Rota’dan bakabilirsin.
         </p>
       </section>
 

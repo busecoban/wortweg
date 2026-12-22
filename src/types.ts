@@ -47,6 +47,29 @@ export interface WordProgress {
   wrongCount: number
   wrongByType: Record<QuestionType, number>
   lastSeen: LocalDate
+  /** Set on the first day of a new word, until it was asked with all its question types. */
+  firstDay?: FirstDay
+  /** The word was skipped as already known; a wrong answer at the check moves it to box 1. */
+  skipCheck?: boolean
+}
+
+export interface FirstDay {
+  /** The question types that are still to be asked, in this order. */
+  types: QuestionType[]
+  /** The word was learned from its set, so it is not part of the daily task. */
+  extra?: boolean
+}
+
+export type PracticeMode = QuestionType | 'mixed' | 'hard'
+
+/** The result of the last finished practice round. */
+export interface PracticeResult {
+  mode: PracticeMode
+  /** Set for a round with the words of one set. */
+  setId?: string
+  date: LocalDate
+  correct: number
+  total: number
 }
 
 export interface Settings {

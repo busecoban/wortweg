@@ -1,26 +1,52 @@
-import type { QuestionType, Vocabulary, Word } from '../types'
+import type { PracticeMode, QuestionType, Vocabulary, Word } from '../types'
 import { shuffle, type Random } from './distractors'
+import { firstDayTypes } from './scheduler'
 import type { ProgressById } from './session'
+import { isHard } from './stages'
 
 export const PRACTICE_ROUND_SIZE = 10
 
-/** The words that can be practised: those asked before, and only nouns for article questions. */
-export function getPracticeWords(
-  type: QuestionType,
-  { words }: Vocabulary,
-  progress: ProgressById,
-): Word[] {
-  return words.filter(
-    (word) => progress[word.id] !== undefined && (type !== 'article' || word.pos === 'noun'),
-  )
+export interface PracticeCard {
+  word: Word
+  type: QuestionType
 }
 
-/** Picks the words of one round in random order. No word is asked twice in a round. */
+/**
+ * The words that can be practised: those asked before, only nouns for article questions, and
+ * only the words with mistakes for the hard ones. A set id limits them to that set.
+ */
+export function getPracticeWords(
+  mode: PracticeMode,
+  { words }: Vocabulary,
+  progress: ProgressById,
+  setId?: string,
+): Word[] {
+  return words.filter((word) => {
+    const entry = progress[word.id]
+    if (!entry || (setId !== undefined && word.setId !== setId)) return false
+    if (mode === 'article') return word.pos === 'noun'
+    return mode !== 'hard' || isHard(entry)
+  })
+}
+
+/**
+ * Picks the cards of one round in random order. No word is asked twice in a round. Mixed rounds
+ * and rounds with hard words choose a question type for each word.
+ */
 export function pickPracticeRound(
-  type: QuestionType,
+  mode: PracticeMode,
   vocabulary: Vocabulary,
   progress: ProgressById,
   random: Random,
-): Word[] {
-  return shuffle(getPracticeWords(type, vocabulary, progress), random).slice(0, PRACTICE_ROUND_SIZE)
+  setId?: string,
+): PracticeCard[] {
+  return shuffle(getPracticeWords(mode, vocabulary, progress, setId), random)
+    .slice(0, PRACTICE_ROUND_SIZE)
+    .map((word) => ({ word, type: pickType(mode, word, random) }))
+}
+
+function pickType(mode: PracticeMode, word: Word, random: Random): QuestionType {
+  if (mode !== 'mixed' && mode !== 'hard') return mode
+  const types: QuestionType[] = ['meaning', ...firstDayTypes(word.pos)]
+  return types[Math.floor(random() * types.length)]
 }

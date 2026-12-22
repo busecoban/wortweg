@@ -163,6 +163,28 @@ describe('requestPersistentStorage', () => {
   })
 })
 
+describe('optional fields', () => {
+  test('keeps the first day, the skip and the last practice round', () => {
+    const data = makeData({
+      progress: {
+        a1: makeProgress({ firstDay: { types: ['article', 'sentence'], extra: true } }),
+        a2: makeProgress({ box: 4, skipCheck: true }),
+      },
+      lastPractice: { mode: 'mixed', setId: 'a', date: TODAY, correct: 7, total: 10 },
+    })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+
+  test.each<[string, object]>([
+    ['question type', { progress: { a1: { ...makeProgress(), firstDay: { types: ['x'] } } } }],
+    ['skip flag', { progress: { a1: { ...makeProgress(), skipCheck: 'yes' } } }],
+    ['practice mode', { lastPractice: { mode: 'x', date: TODAY, correct: 1, total: 1 } }],
+  ])('rejects an unknown %s', (_, changes) => {
+    expect(parseData(JSON.stringify({ ...makeData(), ...changes }), TODAY)).toBeNull()
+  })
+})
+
 describe('the seen introduction', () => {
   test('is kept', () => {
     const data = makeData({ settings: { newPerDay: 10, onboardingSeen: true } })

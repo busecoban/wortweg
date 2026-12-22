@@ -1,7 +1,8 @@
 import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
+import { firstDayTypes, getOpenTypes } from './scheduler'
 
-export const UNLOCK_BOX: Box = 3
-export const UNLOCK_PERCENT = 80
+/** From this box on, the app says that a word is known well. */
+export const KNOWN_BOX: Box = 3
 /** A day that starts with more overdue reviews than this brings no new words. */
 export const BACKLOG_LIMIT = 30
 
@@ -19,6 +20,8 @@ export interface SessionInput {
 export interface Session {
   reviews: Word[]
   newWords: Word[]
+  /** New words of today that are still to be asked with other question types. */
+  followUps: Word[]
 }
 
 /** The counter of today; it starts again when the local date changes. */
@@ -47,7 +50,7 @@ export function countDueReviews(progress: ProgressById, day: LocalDate): number 
   return Object.values(progress).filter((entry) => !entry.learned && entry.dueDate <= day).length
 }
 
-/** The sets in the order in which they open. */
+/** The sets in route order. */
 export function getRoute({ sets }: Vocabulary): WordSet[] {
   return [...sets].sort((a, b) => a.order - b.order)
 }
@@ -56,10 +59,8 @@ export interface SetProgress {
   total: number
   /** Words that were asked at least once. */
   seen: number
-  /** Words that have reached the box that counts towards opening the next set. */
+  /** Words that are known well. */
   advanced: number
-  /** Advanced words needed to open the next set. */
-  needed: number
 }
 
 export function getSetProgress(
@@ -71,52 +72,56 @@ export function getSetProgress(
   return {
     total: setWords.length,
     seen: setWords.filter((word) => progress[word.id] !== undefined).length,
-    advanced: setWords.filter((word) => progress[word.id]?.box >= UNLOCK_BOX).length,
-    needed: Math.ceil((setWords.length * UNLOCK_PERCENT) / 100),
+    advanced: setWords.filter((word) => progress[word.id]?.box >= KNOWN_BOX).length,
   }
 }
 
-/** The first set is always open; the others open when most of the previous set has reached box 3. */
-export function isSetUnlocked(
-  setId: string,
-  vocabulary: Vocabulary,
-  progress: ProgressById,
-): boolean {
-  const route = getRoute(vocabulary)
-  const position = route.findIndex((set) => set.id === setId)
-  if (position <= 0) return position === 0
+export type SetState = 'finished' | 'started' | 'new'
 
-  const previous = getSetProgress(route[position - 1].id, vocabulary, progress)
-  return previous.advanced >= previous.needed
-}
-
-export type SetState = 'finished' | 'open' | 'locked'
-
-/** A set is finished when all its words have reached box 3, not only those needed for the next set. */
+/** A set is finished when all its words are known well. */
 export function getSetState(
   setId: string,
   vocabulary: Vocabulary,
   progress: ProgressById,
 ): SetState {
-  if (!isSetUnlocked(setId, vocabulary, progress)) return 'locked'
-
-  const { advanced, total } = getSetProgress(setId, vocabulary, progress)
-  return advanced === total ? 'finished' : 'open'
+  const { advanced, seen, total } = getSetProgress(setId, vocabulary, progress)
+  if (advanced === total) return 'finished'
+  return seen > 0 ? 'started' : 'new'
 }
 
-/** The words of the open sets that were never asked, in route order. */
+/** The words that were never asked, in route order. */
 export function getUnseenWords(vocabulary: Vocabulary, progress: ProgressById): Word[] {
   return getRoute(vocabulary)
-    .filter((set) => isSetUnlocked(set.id, vocabulary, progress))
     .flatMap((set) => vocabulary.words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
 }
 
 /**
+ * The words whose first day is not finished, those with the most open question types first, so
+ * that a word does not get two questions in a row.
+ */
+export function getFollowUps(words: Word[], progress: ProgressById, today: LocalDate): Word[] {
+  const openCount = (word: Word) => {
+    const entry = progress[word.id]
+    return entry ? getOpenTypes(entry, today).length : 0
+  }
+  return words.filter((word) => openCount(word) > 0).sort((a, b) => openCount(b) - openCount(a))
+}
+
+/** The number of questions that are left if all of them are answered correctly. */
+export function countQuestions(words: Word[], progress: ProgressById, today: LocalDate): number {
+  return words.reduce((count, word) => {
+    const entry = progress[word.id]
+    if (!entry) return count + 1 + firstDayTypes(word.pos).length
+    return count + (getOpenTypes(entry, today).length || 1)
+  }, 0)
+}
+
+/**
  * Selects the due reviews, oldest first, and the new words that are left of the daily goal.
  *
- * Answers change the result: reviews can unlock a set with more new words. Call this
- * again after every answer instead of working through a fixed list.
+ * Answers change the result. Call this again after every answer instead of working through
+ * a fixed list.
  */
 export function pickSession({
   vocabulary,
@@ -138,5 +143,9 @@ export function pickSession({
     ? 0
     : Math.max(0, newPerDay - getDaily(daily, today).newIntroducedToday)
 
-  return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit) }
+  const followUps = getFollowUps(words, progress, today).filter(
+    (word) => !progress[word.id].firstDay?.extra,
+  )
+
+  return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit), followUps }
 }

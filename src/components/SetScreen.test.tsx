@@ -1,0 +1,99 @@
+import { fireEvent, render, screen } from '@testing-library/react'
+import { expect, test, vi } from 'vitest'
+import type { ProgressById } from '../logic/session'
+import { makeProgress, makeVocabulary } from '../logic/testData'
+import type { DailyState } from '../types'
+import { SetScreen } from './SetScreen'
+
+const today = '2026-05-10'
+const vocabulary = makeVocabulary({ a: 4, b: 3 })
+
+function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
+  const onLearn = vi.fn()
+  const onPractise = vi.fn()
+  render(
+    <SetScreen
+      set={vocabulary.sets[0]}
+      vocabulary={vocabulary}
+      data={{
+        version: 1,
+        progress,
+        settings: { newPerDay: 10 },
+        daily: { date: today, newIntroducedToday: 0, ...daily },
+      }}
+      today={today}
+      onLearn={onLearn}
+      onPractise={onPractise}
+      onClose={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+  return { onLearn, onPractise }
+}
+
+const getGroups = () =>
+  screen.getAllByRole('heading', { level: 2 }).map((heading) => heading.textContent)
+const getWords = () => screen.getAllByRole('listitem').map((item) => item.textContent)
+
+test('lists the words of the set by how well they are known', () => {
+  renderSet({
+    a1: makeProgress({ box: 5, learned: true }),
+    a2: makeProgress({ box: 3 }),
+    a3: makeProgress({ box: 2 }),
+  })
+
+  expect(screen.getByRole('heading', { name: 'a' })).toHaveFocus()
+  expect(getGroups()).toEqual([
+    'Öğreniliyor · 1 kelime',
+    'İyi bilinen · 1 kelime',
+    'Öğrenildi · 1 kelime',
+    'Yeni · 1 kelime',
+  ])
+  expect(getWords()).toEqual(['de-a3tr-a3', 'de-a2tr-a2', 'de-a1tr-a1', 'de-a4tr-a4'])
+})
+
+test('offers to learn the new words and to practise the seen ones', () => {
+  const { onLearn, onPractise } = renderSet({ a1: makeProgress() })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Yeni kelimelerini öğren (3)' }))
+  fireEvent.click(screen.getByRole('button', { name: 'Bu seti pratik et (1)' }))
+
+  expect(onLearn.mock.calls[0][0].map((word: { id: string }) => word.id)).toEqual([
+    'a2',
+    'a3',
+    'a4',
+  ])
+  expect(onPractise).toHaveBeenCalledOnce()
+})
+
+test('has nothing to practise before the first word of the set', () => {
+  renderSet({})
+
+  expect(screen.queryByRole('button', { name: /pratik et/ })).not.toBeInTheDocument()
+})
+
+test('has nothing to learn when all words were asked', () => {
+  const seen = makeProgress()
+  renderSet({ a1: seen, a2: seen, a3: seen, a4: seen })
+
+  expect(screen.queryByRole('button', { name: /öğren/ })).not.toBeInTheDocument()
+})
+
+test('warns after a backlog that more words add to the load', () => {
+  renderSet({}, { newPaused: true })
+
+  expect(screen.getByText(/yükü artırır/)).toBeInTheDocument()
+})
+
+test('offers to continue words of the set whose first day was interrupted', () => {
+  const open = makeProgress({
+    box: 2,
+    lastSeen: today,
+    firstDay: { types: ['sentence'], extra: true },
+  })
+  const { onLearn } = renderSet({ a1: open, a2: open, a3: makeProgress(), a4: makeProgress() })
+
+  fireEvent.click(screen.getByRole('button', { name: 'Yeni kelimelerine devam et (2)' }))
+
+  expect(onLearn.mock.calls[0][0].map((word: { id: string }) => word.id)).toEqual(['a1', 'a2'])
+})
