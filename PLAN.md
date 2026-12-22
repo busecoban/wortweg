@@ -43,6 +43,9 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
 - [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
 - [ ] [Step 24: Placement test](#step-24-placement-test)
+- [ ] [Step 25: Reverse question](#step-25-reverse-question)
+- [ ] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
+- [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -527,6 +530,47 @@ Start where the user already is, instead of at the first set. It needs the B1 co
 
 **Acceptance criteria**
 - Progress of words that were not asked does not change.
+
+### Step 25: Reverse question
+
+The other direction of the meaning question: the Turkish meaning is shown, and the German word is chosen from three options.
+
+**Scope**
+- A fourth question type with the same three options and feedback as the others
+- Distractors never share the meaning of the answer
+- To decide before coding: when this type is asked in the schedule, and whether it is part of practice
+
+**Tests**
+- Options and distractors; the schedule stays correct for stored progress
+
+**Acceptance criteria**
+- Stored data from earlier versions loads unchanged.
+
+### Step 26: Studied days and weekly goal
+
+The first part of the "Yol" proposal: progress that is shown without points and without anything that can be lost.
+
+**Scope**
+- Store the days on which the user studied, also in the backup file
+- A "Bu hafta" panel on Bugün with a goal of 5 days a week; a new week starts on Monday and a missed day resets nothing
+
+**Tests**
+- Counting the days of a week across month and year boundaries
+
+**Acceptance criteria**
+- Stored data from earlier versions loads unchanged.
+
+### Step 27: Milestones and finished sets
+
+**Scope**
+- A "Yolun" panel on Bugün with milestones at 50, 100, 250, 500 and 1,000 learned words and at all words; reaching one shows a celebration once
+- A short summary when all words of a set are well known or learned: the hardest words and the next set
+
+**Tests**
+- A milestone and a finished set are each announced only once
+
+**Acceptance criteria**
+- Words learned before this step count towards the milestones.
 
 ## Open decisions
 

@@ -20,7 +20,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
 - Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
-- Streaks, points, achievement badges, statistics charts (the box bars on the Bugün tab are the only chart)
+- Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). A weekly goal and word milestones are planned, see [PLAN.md](PLAN.md#step-26-studied-days-and-weekly-goal)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed
@@ -39,6 +39,11 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Not decided:** how the route and the word list show the two levels (see the open decisions in [PLAN.md](PLAN.md#open-decisions)).
 
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
+
+## More ways to learn (planned)
+- **Reverse question:** the Turkish meaning is shown and the German word is chosen from three options.
+- **Weekly goal:** 5 studied days a week; a missed day resets nothing.
+- **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
 
 ## User flow
 The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button for the settings in its header.
