@@ -46,6 +46,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 25: Reverse question](#step-25-reverse-question)
 - [ ] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
+- [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -463,11 +464,16 @@ Let the app tell A1–A2 and B1 sets apart, before any B1 content exists.
 
 **Scope**
 - `level` on every set, checked by the data validation test
-- The route shows a heading for each level that has sets
+- The route has A1–A2 and B1 tabs and opens on the current level; a B1 set shows how many of its words come from A1–A2
+- A B1 set page lists the words already seen in A1–A2 apart
+- Each row of the word list has a level tag, without a level filter
+- Bugün shows the current level and set, and a progress bar for each level
+- A screen shows once when A1–A2 is finished; new words then come from B1
+- Practice does not change
 - The set catalogue gets the B1 sets after the A1–A2 sets
 
 **Tests**
-- Validation of `level`, route headings, new words cross from the last A1–A2 set into the first B1 set
+- Validation of `level`, route tabs, the one-time screen, new words cross from the last A1–A2 set into the first B1 set
 
 **Acceptance criteria**
 - Ids and stored progress of A2 words are unchanged.
@@ -536,9 +542,11 @@ Start where the user already is, instead of at the first set. It needs the B1 co
 The other direction of the meaning question: the Turkish meaning is shown, and the German word is chosen from three options.
 
 **Scope**
-- A fourth question type with the same three options and feedback as the others
+- A fourth question type with the same three options and feedback as the others; German nouns are shown with their article
+- Asked from box 3 on, mixed with the article and sentence questions; boxes 1 and 2 do not change
+- Options have the same part of speech as the answer, from the same set where possible, with mixed articles
+- Mixed practice includes it, without a tile of its own
 - Distractors never share the meaning of the answer
-- To decide before coding: when this type is asked in the schedule, and whether it is part of practice
 
 **Tests**
 - Options and distractors; the schedule stays correct for stored progress
@@ -572,12 +580,18 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 **Acceptance criteria**
 - Words learned before this step count towards the milestones.
 
-## Open decisions
+### Step 28: Grouped settings
 
-Drawn in the design file, not approved yet. Nothing here is planned work.
+**Scope**
+- Groups for learning (level, new words per day, placement test), questions (reading words aloud), data (export, import, reset) and help (how it works)
+- The level setting chooses where new words come from: with B1 they come from B1 at once, and A1–A2 reviews continue
+- Article colours and the sentence translation get no setting
 
-- **B1 screens:** A1–A2 and B1 tabs on the route, opening on the current level, with the number of words a B1 set takes over from A1–A2; those words listed apart on a B1 set page; a level tag on each row of the word list, without a level filter; the current level and a progress bar per level on Bugün; a one-time screen when A1–A2 is finished. Practice does not change. Step 20 plans level headings; tabs would replace them.
-- **Grouped settings:** learning, questions, data and help groups, including a level setting.
+**Tests**
+- The level setting changes which words are new
+
+**Acceptance criteria**
+- Stored data from earlier versions loads unchanged.
 
 ## Later
 
