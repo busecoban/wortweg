@@ -1,6 +1,6 @@
 import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
 
-const UNLOCK_BOX: Box = 3
+export const UNLOCK_BOX: Box = 3
 export const UNLOCK_PERCENT = 80
 /** A day that starts with more overdue reviews than this brings no new words. */
 export const BACKLOG_LIMIT = 30

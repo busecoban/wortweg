@@ -29,6 +29,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Extensions**
 - [x] [Step 14: Practice modes](#step-14-practice-modes)
+- [x] [Step 15: Daily task and word lists](#step-15-daily-task-and-word-lists)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -361,6 +362,24 @@ Let the user practise one question type at a time, separately from the daily ses
 
 **Acceptance criteria**
 - The daily session and its counters behave exactly as before.
+
+### Step 15: Daily task and word lists
+
+Make clear when the work of a day is done, and show the words that were learned so far.
+
+**Scope**
+- The home screen holds only the daily task and says when it is done, with the reviews due the next day
+- More new words are taken on the practice screen; no new words on their own after a backlog
+- A running session keeps its start day past midnight, until 04:00
+- Word lists on the route screen, per set and for all seen words, grouped by how well each word is known
+
+**Tests**
+- Done state, extra words, backlog and midnight
+- Opening a word list, its groups and the way back
+
+**Acceptance criteria**
+- An unfinished batch of extra words does not reopen the day.
+- The word lists show no box numbers.
 
 ## Out of scope
 

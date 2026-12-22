@@ -31,7 +31,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 2. Due reviews come first, then new words from the open set(s).
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
-5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
+5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked. Tapping a finished or open set lists its words; a button lists all seen words. The words are grouped by the stage names of the help page (being learned, known well, learned, new), without box numbers.
 6. On the Practice screen the user picks one question type and plays rounds of up to 10 questions, as often as they like. After the daily work they can also take more new words there.
 7. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 

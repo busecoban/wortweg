@@ -673,6 +673,27 @@ main:has(+ .navigation) {
   margin-top: 8px;
 }
 
+.route-set-button {
+  position: absolute;
+  /* Leaves out most of the space below the entry, so that the focus ring fits the text. */
+  inset: -6px -6px 12px;
+  border: 0;
+  border-radius: 12px;
+  background: none;
+}
+
+.route-hint {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+/* The list can be long; the way back stays in view. */
+.word-list-back {
+  position: sticky;
+  top: 8px;
+  z-index: 1;
+}
+
 /* Settings screen */
 
 .settings-panel {
