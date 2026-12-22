@@ -1,6 +1,12 @@
 import { addDays } from './logic/dates'
 import { getDaily, type ProgressById } from './logic/session'
-import type { DailyState, LocalDate, Settings, WordProgress } from './types'
+import type {
+  DailyState,
+  LocalDate,
+  PracticeResult,
+  Settings,
+  WordProgress,
+} from './types'
 
 const STORAGE_KEY = 'wortweg:v1'
 /** Keeps data that could not be read, so that it is not lost with the next save. */
@@ -10,6 +16,7 @@ const VERSION = 1
 
 export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20]
 const DEFAULT_NEW_PER_DAY = 10
+const QUESTION_TYPES = ['meaning', 'article', 'sentence']
 
 /** Everything the app stores on the device; exported files have the same format. */
 export interface StoredData {
@@ -17,6 +24,7 @@ export interface StoredData {
   progress: ProgressById
   settings: Settings
   daily: DailyState
+  lastPractice?: PracticeResult
 }
 
 /** Loads the stored data. Missing or unreadable data gives a fresh start. */
@@ -98,7 +106,8 @@ function isStoredData(value: unknown): value is StoredData {
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&
-    (value.daily.extraNewToday === undefined || isCount(value.daily.extraNewToday))
+    (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean') &&
+    (value.lastPractice === undefined || isPracticeResult(value.lastPractice))
   )
 }
 
@@ -114,7 +123,29 @@ function isWordProgress(value: unknown): value is WordProgress {
     isRecord(value.wrongByType) &&
     isCount(value.wrongByType.meaning) &&
     isCount(value.wrongByType.article) &&
-    isCount(value.wrongByType.sentence)
+    isCount(value.wrongByType.sentence) &&
+    (value.firstDay === undefined || isFirstDay(value.firstDay)) &&
+    (value.skipCheck === undefined || typeof value.skipCheck === 'boolean')
+  )
+}
+
+function isFirstDay(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    Array.isArray(value.types) &&
+    value.types.every((type) => QUESTION_TYPES.includes(type as string)) &&
+    (value.extra === undefined || typeof value.extra === 'boolean')
+  )
+}
+
+function isPracticeResult(value: unknown): boolean {
+  return (
+    isRecord(value) &&
+    [...QUESTION_TYPES, 'mixed', 'hard'].includes(value.mode as string) &&
+    (value.setId === undefined || typeof value.setId === 'string') &&
+    isLocalDate(value.date) &&
+    isCount(value.correct) &&
+    isCount(value.total)
   )
 }
 

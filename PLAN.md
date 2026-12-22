@@ -29,6 +29,8 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Extensions**
 - [x] [Step 14: Practice modes](#step-14-practice-modes)
+- [x] [Step 15: Daily task and word lists](#step-15-daily-task-and-word-lists)
+- [x] [Step 16: New app structure](#step-16-new-app-structure)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
@@ -59,7 +61,7 @@ CI runs on every push. Changes reach `main` through a pull request with a passin
 
 After a correct answer, the next review date uses the interval of the box in which the word was asked, not the box it moves to. A word answered correctly in box 1 moves to box 2 and is due again in 1 day.
 
-Without mistakes, a word is reviewed after 1, 2, 4 and 7 days and is learned 14 days after its first answer. New words are selected after the due reviews are completed, so a set unlocked by those reviews is available the same day. Together, these rules keep set unlocking in pace with the default of 10 new words per day. Applying the interval of the new box would space reviews further apart (27 days in total) but delay each unlock and reduce the pace to 6–7 new words per day. The 14-day interval of box 5 applies only after a lapse.
+A new word is asked with all its question types on its first day. Without mistakes it starts in box 3, is reviewed after 2, 4 and 7 days and is learned 13 days after its first answer; a word with a mistake on the way takes longer. New words are selected after the due reviews are completed, so that a day's session is complete in one go. The 14-day interval of box 5 applies only after a lapse.
 
 ### Answer feedback
 
@@ -67,19 +69,21 @@ Article colours overlap with the usual feedback colours: *die* is red and *das* 
 
 ### Finished sets
 
-The next set opens when 80% of a set has reached box 3. A set is shown as finished only when all its words have reached box 3, so more than one set can be open at the same time.
+No set is locked: new words come in route order at the daily pace. Steps 4–10 describe an earlier rule that opened sets one by one; it was removed in step 15, because it slowed new words to about half of the daily goal. A set is shown as finished when all its words have reached box 3.
 
 ### Set progress
 
-A word needs at least two days to reach box 3. A bar that counts only these words stays empty after the first session and looks as if nothing was saved. Set progress therefore also shows the words seen so far, in a dimmer colour. The interface never names the boxes: words in box 3 or above are called words the user knows well (*iyi bildiğin kelime*).
+Words reach box 3 only without mistakes on their first day, or after correct answers on two days. Set progress therefore shows the words seen so far in a dimmer colour, next to the words known well. Step 16 shows the boxes by number on the home screen and in the word list, because the approved design teaches the Leitner system openly.
 
 ### More new words
 
-When the work of the day is done, the home screen offers another batch of new words, as large as the daily goal. The words still come only from open sets, and the daily goal applies again on the next day.
+The home screen holds the work of the day, says when it is done and shows the Leitner boxes. More new words are learned from a set page. They do not count towards the daily goal, and an unfinished batch does not reopen the day.
+
+A day that starts with more than 30 overdue reviews brings no new words on its own. A session that runs past midnight keeps counting for the day it started, until 04:00, so that cards are not added to it.
 
 ### Practice modes
 
-The daily session chooses the question type from the box of a word, so new users see only meaning questions at first. The practice modes let the user train one question type directly. Their answers are not stored, because extra correct answers would move words up without the waiting time that spaced repetition depends on. They use only words the user has already seen, so new words still arrive at the daily pace.
+The daily session chooses the question type from the box of a word, so new users see only meaning questions at first. The practice modes let the user train one question type directly. Their answers are not stored, because extra correct answers would move words up without the waiting time that spaced repetition depends on. They use only words the user has already seen, so practice brings no new words.
 
 ### Exporting from an installed application
 
@@ -359,6 +363,47 @@ Let the user practise one question type at a time, separately from the daily ses
 
 **Acceptance criteria**
 - The daily session and its counters behave exactly as before.
+
+### Step 15: Daily task and word lists
+
+Make clear when the work of a day is done, and show the words that were learned so far.
+
+**Scope**
+- The home screen holds only the daily task and says when it is done, with the reviews due the next day
+- More new words are taken on the practice screen; no new words on their own after a backlog
+- A running session keeps its start day past midnight, until 04:00
+- Word lists on the route screen, per set and for all seen words, grouped by how well each word is known
+- The set lock is removed: new words arrive every day in route order, and every set can be opened
+
+**Tests**
+- Done state, extra words, backlog and midnight
+- Opening a word list, its groups and the way back
+
+**Acceptance criteria**
+- An unfinished batch of extra words does not reopen the day.
+- The word lists show no box numbers.
+
+### Step 16: New app structure
+
+Follow the approved design: daily task with Leitner boxes, one-tap practice, a word list and set pages.
+
+**Scope**
+- Tabs Bugün, Pratik, Kelimelerim and Rota; settings behind a header button
+- The introduction of the first launch follows the new rules
+- Leitner boxes on the Bugün tab
+- Practice with mixed, single-type and hard-word rounds, and the result of the last round
+- Word list with search, filters and days
+- Set page to learn its new words and practise its seen words
+- First day of a new word with all its question types; skipping a known word
+
+**Tests**
+- Scheduling of the first day and of a skipped word
+- Practice selection, search, word stages
+- The new screens and the session flow
+
+**Acceptance criteria**
+- Stored progress from earlier versions loads unchanged.
+- Practice changes no progress.
 
 ## Out of scope
 

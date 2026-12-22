@@ -1,12 +1,12 @@
-import { PracticeIcon, RouteIcon, SettingsIcon, TodayIcon } from './icons'
+import { PracticeIcon, RouteIcon, TodayIcon, WordsIcon } from './icons'
 
-export type Screen = 'home' | 'practice' | 'route' | 'settings'
+export type Screen = 'home' | 'practice' | 'words' | 'route'
 
 const ITEMS = [
   { screen: 'home', label: 'Bugün', Icon: TodayIcon },
   { screen: 'practice', label: 'Pratik', Icon: PracticeIcon },
+  { screen: 'words', label: 'Kelimelerim', Icon: WordsIcon },
   { screen: 'route', label: 'Rota', Icon: RouteIcon },
-  { screen: 'settings', label: 'Ayarlar', Icon: SettingsIcon },
 ] as const
 
 interface NavigationProps {

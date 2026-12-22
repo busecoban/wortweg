@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
-import { addDays, toLocalDate } from './dates'
+import { addDays, getSessionDay, toLocalDate } from './dates'
 
 // Berlin changes its clocks on 29 March and 25 October 2026.
 beforeEach(() => vi.stubEnv('TZ', 'Europe/Berlin'))
@@ -29,5 +29,18 @@ describe('addDays', () => {
     ['the end of summer time', '2026-10-24', 2, '2026-10-26'],
   ])('handles %s', (_, date, days, expected) => {
     expect(addDays(date, days)).toBe(expected)
+  })
+})
+
+describe('getSessionDay', () => {
+  // The dates are built inside the test, in the time zone the test runs in.
+  test.each<[string, number, number, string]>([
+    ['the same day', 10, 23, '2026-05-10'],
+    ['just after midnight', 11, 0, '2026-05-10'],
+    ['before 04:00', 11, 3, '2026-05-10'],
+    ['at 04:00', 11, 4, '2026-05-11'],
+    ['the night after the next day', 12, 1, '2026-05-12'],
+  ])('of a session started on 10 May, %s', (_, day, hour, expected) => {
+    expect(getSessionDay('2026-05-10', new Date(2026, 4, day, hour))).toBe(expected)
   })
 })

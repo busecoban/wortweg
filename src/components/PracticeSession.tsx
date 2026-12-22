@@ -2,32 +2,38 @@ import { useState } from 'react'
 import { pickPracticeRound } from '../logic/practice'
 import { createQuestion, type Question } from '../logic/question'
 import type { ProgressById } from '../logic/session'
-import type { QuestionType, Vocabulary } from '../types'
+import type { PracticeMode, Vocabulary } from '../types'
 import { QuestionCard } from './QuestionCard'
 import { SessionHeader } from './SessionHeader'
 import { Summary, type Result } from './Summary'
 
 interface PracticeSessionProps {
-  type: QuestionType
+  mode: PracticeMode
+  /** Limits the round to the words of this set. */
+  setId?: string
   vocabulary: Vocabulary
   progress: ProgressById
   onClose: () => void
   onRestart: () => void
+  /** Called with the result when the last question is answered. */
+  onFinish: (correct: number, total: number) => void
 }
 
 /**
- * One round of a single question type. The answers are only counted for the summary: practice
- * never changes the stored progress. Give each round its own `key`.
+ * One practice round. The answers are only counted for the summary: practice never changes the
+ * progress of a word. Give each round its own `key`.
  */
 export function PracticeSession({
-  type,
+  mode,
+  setId,
   vocabulary,
   progress,
   onClose,
   onRestart,
+  onFinish,
 }: PracticeSessionProps) {
   const [questions] = useState<Question[]>(() =>
-    pickPracticeRound(type, vocabulary, progress, Math.random).map((word) =>
+    pickPracticeRound(mode, vocabulary, progress, Math.random, setId).map(({ word, type }) =>
       createQuestion(word, type, vocabulary.words, Math.random),
     ),
   )
@@ -61,7 +67,13 @@ export function PracticeSession({
         key={position}
         question={question}
         isPractice
-        onAnswer={(correct) => setResults([...results, { word: question.word, correct }])}
+        onAnswer={(correct) => {
+          const newResults = [...results, { word: question.word, correct }]
+          setResults(newResults)
+          if (newResults.length === questions.length) {
+            onFinish(newResults.filter((result) => result.correct).length, questions.length)
+          }
+        }}
         onNext={() => setPosition(position + 1)}
       />
     </main>

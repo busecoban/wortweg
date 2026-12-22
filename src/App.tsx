@@ -6,12 +6,14 @@ import { PracticeScreen } from './components/PracticeScreen'
 import { PracticeSession } from './components/PracticeSession'
 import { RouteScreen } from './components/RouteScreen'
 import { SessionScreen } from './components/SessionScreen'
+import { SetScreen } from './components/SetScreen'
 import { SettingsScreen } from './components/SettingsScreen'
+import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
-import { applyAnswer } from './logic/answer'
-import { allowMoreNewWords } from './logic/session'
+import { applyAnswer, applySkip, undoSkip } from './logic/answer'
+import { getSessionDay } from './logic/dates'
 import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
-import type { QuestionType, Vocabulary, Word } from './types'
+import type { LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
@@ -20,23 +22,31 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   const [data, setData] = useState(() => loadData(today))
   const [isSaved, setIsSaved] = useState(true)
   const [screen, setScreen] = useState<Screen>('home')
-  const [isSessionOpen, setIsSessionOpen] = useState(false)
-  /** The practice mode that is running. */
-  const [practiceType, setPracticeType] = useState<QuestionType | null>(null)
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false)
+  /** The set whose page is open on the route tab, and the one that was open before. */
+  const [openSetId, setOpenSetId] = useState<string | null>(null)
+  const [closedSetId, setClosedSetId] = useState<string | null>(null)
+  /** The running session: the day it started and, if it is not the daily task, its words. */
+  const [session, setSession] = useState<{ startDay: LocalDate; extraWords?: Word[] } | null>(null)
+  /** The practice round that is running. */
+  const [practice, setPractice] = useState<{ mode: PracticeMode; setId?: string } | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
   // The focused button is gone after a session, so the focus moves to the heading.
   const [focusHeading, setFocusHeading] = useState(false)
 
+  /** The day that cards and answers count for. */
+  const sessionDay = session ? getSessionDay(session.startDay, new Date()) : today
+
   // An update reloads the page. That must not interrupt a session or an import, or delete
   // answers that could not be saved.
-  useAppUpdate(screen === 'home' && !isSessionOpen && isSaved)
+  useAppUpdate(screen === 'home' && !session && !isSettingsOpen && isSaved)
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {
-    const reload = () => setData(loadData(today))
+    const reload = () => setData(loadData(sessionDay))
     window.addEventListener('storage', reload)
     return () => window.removeEventListener('storage', reload)
-  }, [today])
+  }, [sessionDay])
 
   // Someone who already has progress knows the app, for example after an update or an import.
   const isFirstLaunch = !data.settings.onboardingSeen && Object.keys(data.progress).length === 0
@@ -47,29 +57,35 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     setFocusHeading(true)
   }
 
-  function startSession() {
-    setIsSessionOpen(true)
+  function startSession(extraWords?: Word[]) {
+    setSession({ startDay: today, extraWords })
     void requestPersistentStorage()
   }
 
-  function startExtraSession() {
-    changeData({ ...data, daily: allowMoreNewWords(data.daily, today) })
-    startSession()
-  }
-
   function closeSession() {
-    setIsSessionOpen(false)
+    setSession(null)
     setFocusHeading(true)
   }
 
   function closePractice() {
-    setPracticeType(null)
+    setPractice(null)
     setFocusHeading(true)
   }
 
   function changeScreen(newScreen: Screen) {
     setScreen(newScreen)
+    setOpenSetId(null)
+    setClosedSetId(null)
     setFocusHeading(false)
+  }
+
+  function openSettings() {
+    setIsSettingsOpen(true)
+  }
+
+  function closeSettings() {
+    setIsSettingsOpen(false)
+    setFocusHeading(true)
   }
 
   /** Returns whether the new data was saved. */
@@ -80,8 +96,65 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     return wasSaved
   }
 
-  function saveAnswer(word: Word, correct: boolean) {
-    changeData(applyAnswer(data, { word, correct, today }))
+  // Asked again for each answer: midnight can pass without a new render.
+  const getAnswerDay = () => (session ? getSessionDay(session.startDay, new Date()) : today)
+
+  function saveAnswer(word: Word, correct: boolean, type: QuestionType) {
+    const extra = session?.extraWords !== undefined
+    changeData(applyAnswer(data, { word, correct, today: getAnswerDay(), extra, type }))
+  }
+
+  function skipWord(word: Word) {
+    changeData(applySkip(data, word, getAnswerDay()))
+    return data.progress[word.id]
+  }
+
+  const openSet = screen === 'route' && vocabulary.sets.find(({ id }) => id === openSetId)
+
+  function renderTab() {
+    const common = { vocabulary, focusHeading, onSettings: openSettings }
+    if (screen === 'home') {
+      return <HomeScreen {...common} data={data} today={today} onStart={() => startSession()} />
+    }
+    if (screen === 'practice') {
+      return (
+        <PracticeScreen
+          {...common}
+          data={data}
+          today={today}
+          onStart={(mode) => setPractice({ mode })}
+        />
+      )
+    }
+    if (screen === 'words') {
+      return <WordsScreen {...common} progress={data.progress} today={today} />
+    }
+    if (openSet) {
+      return (
+        <SetScreen
+          key={openSet.id}
+          set={openSet}
+          vocabulary={vocabulary}
+          data={data}
+          today={today}
+          onLearn={startSession}
+          onPractise={() => setPractice({ mode: 'mixed', setId: openSet.id })}
+          onClose={() => {
+            setClosedSetId(openSet.id)
+            setOpenSetId(null)
+          }}
+          onSettings={openSettings}
+        />
+      )
+    }
+    return (
+      <RouteScreen
+        {...common}
+        progress={data.progress}
+        closedSetId={closedSetId}
+        onOpenSet={setOpenSetId}
+      />
+    )
   }
 
   return (
@@ -95,49 +168,34 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
 
       {isFirstLaunch ? (
         <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
-      ) : isSessionOpen ? (
+      ) : session ? (
         <SessionScreen
           vocabulary={vocabulary}
           data={data}
-          today={today}
+          today={sessionDay}
+          extraWords={session.extraWords}
           onAnswer={saveAnswer}
+          onSkip={skipWord}
+          onUndoSkip={(word, previous) => changeData(undoSkip(data, word, previous))}
           onClose={closeSession}
         />
-      ) : practiceType ? (
+      ) : practice ? (
         <PracticeSession
           key={practiceRound}
-          type={practiceType}
+          {...practice}
           vocabulary={vocabulary}
           progress={data.progress}
           onClose={closePractice}
           onRestart={() => setPracticeRound(practiceRound + 1)}
+          onFinish={(correct, total) =>
+            changeData({ ...data, lastPractice: { ...practice, date: today, correct, total } })
+          }
         />
+      ) : isSettingsOpen ? (
+        <SettingsScreen data={data} today={today} onChange={changeData} onClose={closeSettings} />
       ) : (
         <>
-          {screen === 'home' && (
-            <HomeScreen
-              vocabulary={vocabulary}
-              data={data}
-              today={today}
-              focusHeading={focusHeading}
-              onStart={startSession}
-              onStartExtra={startExtraSession}
-            />
-          )}
-          {screen === 'practice' && (
-            <PracticeScreen
-              vocabulary={vocabulary}
-              progress={data.progress}
-              focusHeading={focusHeading}
-              onStart={setPracticeType}
-            />
-          )}
-          {screen === 'route' && (
-            <RouteScreen vocabulary={vocabulary} progress={data.progress} />
-          )}
-          {screen === 'settings' && (
-            <SettingsScreen data={data} today={today} onChange={changeData} />
-          )}
+          {renderTab()}
           <Navigation screen={screen} onChange={changeScreen} />
         </>
       )}

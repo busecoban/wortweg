@@ -1,6 +1,6 @@
 import { expect, test } from 'vitest'
 import type { StoredData } from '../storage'
-import { applyAnswer } from './answer'
+import { applyAnswer, applySkip } from './answer'
 import { makeProgress, makeWord } from './testData'
 
 const today = '2026-05-10'
@@ -37,4 +37,26 @@ test('starts the counter again after midnight', () => {
   const data = applyAnswer(makeData(), { word, correct: true, today: '2026-05-11' })
 
   expect(data.daily).toEqual({ date: '2026-05-11', newIntroducedToday: 1 })
+})
+
+test('does not count a word learned from a set towards the daily goal', () => {
+  const data = applyAnswer(makeData(), { word, correct: true, today, extra: true })
+
+  expect(data.daily.newIntroducedToday).toBe(3)
+  expect(data.progress.a1.firstDay?.extra).toBe(true)
+})
+
+test('skips a word that was just answered', () => {
+  const answered = applyAnswer(makeData(), { word, correct: true, today })
+
+  const data = applySkip(answered, word, today)
+
+  expect(data.progress.a1).toMatchObject({ box: 4, skipCheck: true })
+  expect(data.daily).toBe(answered.daily)
+})
+
+test('cannot skip a word that was never asked', () => {
+  const data = makeData()
+
+  expect(applySkip(data, word, today)).toBe(data)
 })

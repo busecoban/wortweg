@@ -5,18 +5,20 @@ Wortweg ("word path") is a mobile-first web app for learning German vocabulary w
 **Live:** https://wortweg.busecoban.workers.dev
 
 <p>
-  <img src="docs/home.png" width="240" alt="Home screen with today's cards and the open set">
+  <img src="docs/home.png" width="240" alt="Daily task with the five Leitner boxes">
   <img src="docs/answer.png" width="240" alt="A meaning question after a wrong answer, with the full word card">
-  <img src="docs/route.png" width="240" alt="Route screen with the sets and their progress">
+  <img src="docs/route.png" width="240" alt="Route with the sets and their progress">
 </p>
 
 ## Features
 
 - 1,384 words in 63 themed sets, each with article, plural, Turkish meaning and an example sentence
 - Three question types with three options each: meaning, article and gap sentence
-- A practice mode for each question type, independent of the daily reviews
-- Five Leitner boxes: a word answered correctly is reviewed after 1, 2, 4 and 7 days and is then learned
-- Sets open one after another, when 80% of the previous set is well known
+- Practice with one tap: mixed, by question type or hard words, independent of the daily reviews
+- Five Leitner boxes: a word answered correctly is reviewed at growing intervals until it is learned
+- Words that are already known can be skipped and are checked a week later
+- New words arrive every day, set after set; any set can also be learned or practised on its own
+- A searchable list of the words seen so far
 - Articles are colour-coded: *der* blue, *die* red, *das* green
 - Progress stays on the device and can be exported and imported
 - No account, no backend and no AI calls at runtime
