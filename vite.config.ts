@@ -14,7 +14,7 @@ export default defineConfig({
         id: '/',
         name: 'Wortweg',
         short_name: 'Wortweg',
-        description: 'Almanca A2 kelimelerini aralıklı tekrarla öğren',
+        description: 'Almanca kelimeleri aralıklı tekrarla öğren',
         lang: 'tr',
         display: 'standalone',
         background_color: BACKGROUND,
@@ -31,6 +31,10 @@ export default defineConfig({
       },
     }),
   ],
+  build: {
+    // The vocabulary is part of the bundle, because the app needs all of it offline.
+    chunkSizeWarningLimit: 700,
+  },
   test: {
     environment: 'jsdom',
     setupFiles: './src/setupTests.ts',
