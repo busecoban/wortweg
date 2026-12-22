@@ -10,7 +10,7 @@ const STAGES = [
     'İyi bilinen',
     'İki ayrı günde doğru bildin. Artık artikeli ya da cümledeki boşluk sorulur.',
   ],
-  ['Öğrenildi', 'Bütün tekrarları geçti. Bir daha sorulmaz.'],
+  ['Öğrenildi', 'Bütün tekrarları geçti. Artık yalnızca pratikte çıkabilir.'],
 ]
 
 export function HowItWorks({ onClose }: { onClose: () => void }) {

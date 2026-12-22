@@ -14,12 +14,19 @@ const LONG_WORD_LENGTH = 11
 
 interface QuestionCardProps {
   question: Question
+  /** A wrong answer in practice does not bring the word back tomorrow. */
+  isPractice?: boolean
   onAnswer: (correct: boolean) => void
   onNext: () => void
 }
 
 /** Asks one question and then shows the full card. Give each question its own `key`. */
-export function QuestionCard({ question, onAnswer, onNext }: QuestionCardProps) {
+export function QuestionCard({
+  question,
+  isPractice = false,
+  onAnswer,
+  onNext,
+}: QuestionCardProps) {
   const [selected, setSelected] = useState<QuestionOption | null>(null)
   const card = useRef<HTMLElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
@@ -75,7 +82,7 @@ export function QuestionCard({ question, onAnswer, onNext }: QuestionCardProps) 
               <p lang="de">{word.sentence.replace('___', word.de)}</p>
               <p className="full-card-translation">{word.sentenceTr}</p>
             </div>
-            {!selected.correct && (
+            {!selected.correct && !isPractice && (
               <p className="repeat-note">
                 <RepeatIcon />
                 Yarın aynı soru tipiyle tekrar gelecek

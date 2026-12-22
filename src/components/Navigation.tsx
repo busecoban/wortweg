@@ -1,9 +1,10 @@
-import { RouteIcon, SettingsIcon, TodayIcon } from './icons'
+import { PracticeIcon, RouteIcon, SettingsIcon, TodayIcon } from './icons'
 
-export type Screen = 'home' | 'route' | 'settings'
+export type Screen = 'home' | 'practice' | 'route' | 'settings'
 
 const ITEMS = [
   { screen: 'home', label: 'Bugün', Icon: TodayIcon },
+  { screen: 'practice', label: 'Pratik', Icon: PracticeIcon },
   { screen: 'route', label: 'Rota', Icon: RouteIcon },
   { screen: 'settings', label: 'Ayarlar', Icon: SettingsIcon },
 ] as const

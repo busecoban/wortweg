@@ -2,6 +2,8 @@ import { useEffect, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
 import { Navigation, type Screen } from './components/Navigation'
 import { Onboarding } from './components/Onboarding'
+import { PracticeScreen } from './components/PracticeScreen'
+import { PracticeSession } from './components/PracticeSession'
 import { RouteScreen } from './components/RouteScreen'
 import { SessionScreen } from './components/SessionScreen'
 import { SettingsScreen } from './components/SettingsScreen'
@@ -9,7 +11,7 @@ import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer } from './logic/answer'
 import { allowMoreNewWords } from './logic/session'
 import { loadData, requestPersistentStorage, saveData, type StoredData } from './storage'
-import type { Vocabulary, Word } from './types'
+import type { QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
@@ -19,7 +21,11 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   const [isSaved, setIsSaved] = useState(true)
   const [screen, setScreen] = useState<Screen>('home')
   const [isSessionOpen, setIsSessionOpen] = useState(false)
-  const [isBackFromSession, setIsBackFromSession] = useState(false)
+  /** The practice mode that is running. */
+  const [practiceType, setPracticeType] = useState<QuestionType | null>(null)
+  const [practiceRound, setPracticeRound] = useState(1)
+  // The focused button is gone after a session, so the focus moves to the heading.
+  const [focusHeading, setFocusHeading] = useState(false)
 
   // An update reloads the page. That must not interrupt a session or an import, or delete
   // answers that could not be saved.
@@ -38,7 +44,7 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   function finishOnboarding() {
     changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })
     // The same as after a session: the focused button is gone.
-    setIsBackFromSession(true)
+    setFocusHeading(true)
   }
 
   function startSession() {
@@ -53,12 +59,17 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
 
   function closeSession() {
     setIsSessionOpen(false)
-    setIsBackFromSession(true)
+    setFocusHeading(true)
+  }
+
+  function closePractice() {
+    setPracticeType(null)
+    setFocusHeading(true)
   }
 
   function changeScreen(newScreen: Screen) {
     setScreen(newScreen)
-    setIsBackFromSession(false)
+    setFocusHeading(false)
   }
 
   /** Returns whether the new data was saved. */
@@ -92,6 +103,15 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           onAnswer={saveAnswer}
           onClose={closeSession}
         />
+      ) : practiceType ? (
+        <PracticeSession
+          key={practiceRound}
+          type={practiceType}
+          vocabulary={vocabulary}
+          progress={data.progress}
+          onClose={closePractice}
+          onRestart={() => setPracticeRound(practiceRound + 1)}
+        />
       ) : (
         <>
           {screen === 'home' && (
@@ -99,9 +119,17 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
               vocabulary={vocabulary}
               data={data}
               today={today}
-              focusHeading={isBackFromSession}
+              focusHeading={focusHeading}
               onStart={startSession}
               onStartExtra={startExtraSession}
+            />
+          )}
+          {screen === 'practice' && (
+            <PracticeScreen
+              vocabulary={vocabulary}
+              progress={data.progress}
+              focusHeading={focusHeading}
+              onStart={setPracticeType}
             />
           )}
           {screen === 'route' && (
