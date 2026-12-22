@@ -8,6 +8,8 @@ export interface QuestionOption {
   correct: boolean
   /** Set for article options, which are shown in their colour. */
   article?: Article
+  /** Set for German word options, which are shown with their article. */
+  word?: Word
 }
 
 export interface Question {
@@ -47,9 +49,10 @@ function createOptions(
     }))
   }
 
-  return [word, ...pickDistractors(word, words, random)].map((option) => ({
+  return [word, ...pickDistractors(word, words, random, type === 'reverse')].map((option) => ({
     label: type === 'meaning' ? option.tr : option.de,
     correct: option === word,
+    ...(type === 'reverse' && { word: option }),
   }))
 }
 

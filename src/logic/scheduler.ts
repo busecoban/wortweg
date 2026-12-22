@@ -36,6 +36,12 @@ export function questionType(box: Box, pos: PartOfSpeech): QuestionType {
   return 'sentence'
 }
 
+/** The type of a review: from box 3 on, every second one asks for the German word. */
+export function reviewType(box: Box, pos: PartOfSpeech, random: () => number): QuestionType {
+  if (box >= 3 && random() < 0.5) return 'reverse'
+  return questionType(box, pos)
+}
+
 /** Returns the progress after an answer. `null` means the word is asked for the first time. */
 export function schedule(progress: WordProgress | null, answer: Answer): WordProgress {
   const { pos, correct, today, extra } = answer
@@ -53,7 +59,7 @@ export function schedule(progress: WordProgress | null, answer: Answer): WordPro
       dueDate: addDays(today, 1),
       lapsed: !skipCheck,
       wrongCount: current.wrongCount + 1,
-      wrongByType: { ...current.wrongByType, [type]: current.wrongByType[type] + 1 },
+      wrongByType: { ...current.wrongByType, [type]: (current.wrongByType[type] ?? 0) + 1 },
       lastSeen: today,
     }
   }

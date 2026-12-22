@@ -557,6 +557,8 @@ describe('session', () => {
     const words = [{ ...noun, pos: 'noun' as const, article: 'das' as const }, verb, ...others]
     const progress = { a1: makeProgress({ box: 3 }), a2: makeProgress({ box: 3 }) }
     store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    // A high draw keeps the type of the box instead of a reverse question.
+    vi.spyOn(Math, 'random').mockReturnValue(0.9)
     render(<App vocabulary={{ ...vocabulary, words }} />)
     click('Başla')
 
@@ -566,6 +568,19 @@ describe('session', () => {
 
     click('Devam')
     expect(screen.getByText('Eksik kelimeyi seç')).toBeInTheDocument()
+  })
+
+  test('asks a word of box 3 for its German form and saves the wrong answer', () => {
+    store({ progress: { a1: makeProgress({ box: 3 }) }, daily: { date: today, newIntroducedToday: 10 } })
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    renderApp()
+    click('Başla')
+
+    expect(screen.getByRole('heading', { name: 'tr-a1' })).toBeInTheDocument()
+    const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
+    fireEvent.click(options.find((button) => button.textContent.trim() !== 'de-a1')!)
+
+    expect(loadData(today).progress.a1).toMatchObject({ box: 3, wrongByType: { reverse: 1 } })
   })
 
   test('asks the browser to keep the data when it starts', () => {

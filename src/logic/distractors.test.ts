@@ -107,3 +107,14 @@ test('shuffle can produce every order and keeps the original list', () => {
   expect(new Set(orders).size).toBe(6)
   expect(items).toEqual(['x', 'y', 'z'])
 })
+
+describe('a note in brackets', () => {
+  test('does not make a different meaning', () => {
+    const answer = makeWord('rechnung', { tr: 'fatura, hesap' })
+    const words = [answer, makeWord('konto', { tr: 'hesap (banka)' }), makeWord('a'), makeWord('b')]
+
+    const picked = pickDistractors(answer, words, makeRandom())
+
+    expect(picked.map((word) => word.id).sort()).toEqual(['a', 'b'])
+  })
+})

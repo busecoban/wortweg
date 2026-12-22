@@ -16,7 +16,9 @@ const VERSION = 1
 
 export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20]
 const DEFAULT_NEW_PER_DAY = 10
-const QUESTION_TYPES = ['meaning', 'article', 'sentence']
+/** The types that also have a practice mode of their own. */
+const PRACTICE_TYPES = ['meaning', 'article', 'sentence']
+const QUESTION_TYPES = [...PRACTICE_TYPES, 'reverse']
 
 /** Everything the app stores on the device; exported files have the same format. */
 export interface StoredData {
@@ -130,6 +132,7 @@ function isWordProgress(value: unknown): value is WordProgress {
     isCount(value.wrongByType.meaning) &&
     isCount(value.wrongByType.article) &&
     isCount(value.wrongByType.sentence) &&
+    (value.wrongByType.reverse === undefined || isCount(value.wrongByType.reverse)) &&
     (value.firstDay === undefined || isFirstDay(value.firstDay)) &&
     (value.skipCheck === undefined || typeof value.skipCheck === 'boolean')
   )
@@ -147,7 +150,7 @@ function isFirstDay(value: unknown): boolean {
 function isPracticeResult(value: unknown): boolean {
   return (
     isRecord(value) &&
-    [...QUESTION_TYPES, 'mixed', 'hard'].includes(value.mode as string) &&
+    [...PRACTICE_TYPES, 'mixed', 'hard'].includes(value.mode as string) &&
     (value.setId === undefined || typeof value.setId === 'string') &&
     isLocalDate(value.date) &&
     isCount(value.correct) &&

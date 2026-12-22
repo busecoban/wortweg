@@ -180,3 +180,25 @@ describe('reading aloud', () => {
     expect(speech.spoken()).toEqual([])
   })
 })
+
+describe('a reverse question', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  test('shows the meaning, German options with articles and speaks only after the answer', () => {
+    const speech = stubSpeech()
+    render(
+      <QuestionCard
+        question={createQuestion(house, 'reverse', words, makeRandom())}
+        readAloud
+        onAnswer={vi.fn()}
+        onNext={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('heading', { name: house.tr })).toBeInTheDocument()
+    expect(speech.spoken()).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'das Haus' }))
+
+    expect(speech.spoken()).toEqual(['das Haus'])
+  })
+})

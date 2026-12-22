@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, PartOfSpeech, QuestionType, WordProgress } from '../types'
-import { questionType, schedule, skip } from './scheduler'
+import { questionType, reviewType, schedule, skip } from './scheduler'
 import { makeProgress } from './testData'
 
 const TODAY = '2026-05-10'
@@ -247,4 +247,31 @@ test('does not change the given progress', () => {
   answer(progress, false)
 
   expect(progress).toEqual(copy)
+})
+
+describe('reviewType', () => {
+  test.each<[Box, PartOfSpeech, QuestionType]>([
+    [1, 'noun', 'meaning'],
+    [2, 'verb', 'meaning'],
+    [3, 'noun', 'reverse'],
+    [5, 'verb', 'reverse'],
+  ])('asks box %i (%s) with a %s question when the draw is low', (box, pos, type) => {
+    expect(reviewType(box, pos, () => 0)).toBe(type)
+  })
+
+  test('keeps the type of the box when the draw is high', () => {
+    expect(reviewType(3, 'noun', () => 0.9)).toBe('article')
+    expect(reviewType(4, 'noun', () => 0.9)).toBe('sentence')
+  })
+})
+
+describe('wrong reverse answers', () => {
+  test('are counted for stored progress that has no count for them', () => {
+    const before = makeProgress({ box: 3 })
+
+    const after = schedule(before, { pos: 'noun', correct: false, today: '2026-05-10', type: 'reverse' })
+
+    expect(after).toMatchObject({ box: 3, dueDate: '2026-05-11', wrongCount: 1 })
+    expect(after.wrongByType).toEqual({ meaning: 0, article: 0, sentence: 0, reverse: 1 })
+  })
 })

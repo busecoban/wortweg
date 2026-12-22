@@ -4,10 +4,11 @@
 A mobile-first, offline PWA for learning German vocabulary (word, article, plural and meaning), first at A1–A2 and then at B1, through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
-- [x] **Three question types:** every card is a 3-option multiple choice question, and the app checks the answer:
+- [x] **Four question types:** every card is a 3-option multiple choice question, and the app checks the answer:
   - *Meaning:* `das Haus` is shown, pick the Turkish meaning (ev / araba / okul).
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
+  - *Reverse:* the Turkish meaning is shown; choose the German word.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
 - [x] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
 - [x] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
@@ -41,7 +42,6 @@ B1 is the next level. It continues the route; it is not a separate mode.
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## More ways to learn (planned)
-- **Reverse question:** the Turkish meaning is shown and the German word is chosen from three options.
 - **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
 
 ## User flow
@@ -62,11 +62,12 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 | --- | --- | --- | --- |
 | 1 | 1 day | meaning | meaning |
 | 2 | 2 days | meaning | meaning |
-| 3 | 4 days | article | sentence |
-| 4 | 7 days | sentence | sentence |
-| 5 | 14 days | sentence | sentence |
+| 3 | 4 days | article or reverse | sentence or reverse |
+| 4 | 7 days | sentence or reverse | sentence or reverse |
+| 5 | 14 days | sentence or reverse | sentence or reverse |
 
 - A new word enters box 1 the first time it is asked.
+- A **reverse** question shows the Turkish meaning and asks for the German word, nouns with their article. From box 3 on, each review is a reverse question with a chance of one half. Its options mix articles.
 - **First day:** a new word that was answered correctly is asked again the same day with its other question types (nouns: article, then sentence; other words: sentence). If all are correct it moves to box 3, due in 2 days. A wrong one ends this and counts like any wrong answer. What is not answered by the end of the day is dropped.
 - **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days. The next card follows at once, without a page in between, and this can be undone there until that card is left with Next. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
@@ -100,7 +101,7 @@ Content rules:
 - Reference material is never committed. Only the words themselves (headword, article, plural) go into the repo; the grouping into sets is our own.
 
 ### Progress in `localStorage` (key `wortweg:v1`)
-- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped).
+- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped).
 - **Settings:** `newPerDay` (default 10), `readAloud` (optional, off).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
 - **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.

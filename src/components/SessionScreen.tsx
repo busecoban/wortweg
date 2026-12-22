@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
 import { createQuestion, type Question } from '../logic/question'
-import { getOpenTypes, questionType } from '../logic/scheduler'
+import { getOpenTypes, reviewType } from '../logic/scheduler'
 import { countQuestions, getFollowUps, pickSession, type ProgressById } from '../logic/session'
 import type { StoredData } from '../storage'
 import type { LocalDate, QuestionType, Vocabulary, Word, WordProgress } from '../types'
@@ -82,7 +82,7 @@ export function SessionScreen({
 
   function createCard(word: Word, entry: WordProgress | undefined): Card {
     const openType = entry && getOpenTypes(entry, today)[0]
-    const type = openType ?? questionType(entry?.box ?? 1, word.pos)
+    const type = openType ?? reviewType(entry?.box ?? 1, word.pos, Math.random)
     return {
       question: createQuestion(word, type, vocabulary.words, Math.random),
       isNew: !entry,

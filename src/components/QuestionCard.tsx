@@ -9,6 +9,7 @@ const INSTRUCTIONS: Record<QuestionType, string> = {
   meaning: 'Anlamını seç',
   article: 'Artikeli seç',
   sentence: 'Eksik kelimeyi seç',
+  reverse: 'Almancasını seç',
 }
 /** Longer words need a smaller font to fit on a phone. */
 const LONG_WORD_LENGTH = 11
@@ -79,7 +80,7 @@ export function QuestionCard({
             onClick={() => select(option)}
           >
             <span lang={type === 'meaning' ? undefined : 'de'}>
-              {option.article ? <ArticleLabel article={option.article} /> : option.label}
+              <OptionText option={option} />
             </span>{' '}
             {selected && option.correct && <CheckIcon label="Doğru cevap" />}
             {selected === option && !option.correct && <CrossIcon label="Senin cevabın" />}
@@ -137,12 +138,20 @@ function Prompt({ question: { word, type } }: { question: Question }) {
     )
   }
 
-  const size = word.de.length >= LONG_WORD_LENGTH ? 'prompt-word prompt-word-long' : 'prompt-word'
+  const text = type === 'reverse' ? word.tr : word.de
+  const size = text.length >= LONG_WORD_LENGTH ? 'prompt-word prompt-word-long' : 'prompt-word'
   return (
     <h2 className={size}>
-      {type === 'article' ? <span lang="de">{word.de}</span> : <WordLabel word={word} />}
+      {type === 'reverse' && word.tr}
+      {type === 'article' && <span lang="de">{word.de}</span>}
+      {type === 'meaning' && <WordLabel word={word} />}
     </h2>
   )
+}
+
+function OptionText({ option }: { option: QuestionOption }) {
+  if (option.article) return <ArticleLabel article={option.article} />
+  return option.word ? <WordLabel word={option.word} /> : option.label
 }
 
 function getOptionState(option: QuestionOption, selected: QuestionOption | null): string {
