@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
 import { createQuestion, type Question } from '../logic/question'
 import { getOpenTypes, questionType } from '../logic/scheduler'
@@ -7,6 +7,7 @@ import type { StoredData } from '../storage'
 import type { LocalDate, QuestionType, Vocabulary, Word, WordProgress } from '../types'
 import { QuestionCard } from './QuestionCard'
 import { SessionHeader } from './SessionHeader'
+import { SkipNotice } from './SkipNotice'
 import { Summary, type Result } from './Summary'
 
 interface SessionScreenProps {
@@ -46,7 +47,15 @@ export function SessionScreen({
   const [card, setCard] = useState(createNextCard)
   const [cardNumber, setCardNumber] = useState(1)
   const [results, setResults] = useState<Result[]>([])
-  const [beforeSkip, setBeforeSkip] = useState<WordProgress>()
+  /** The word skipped on the card before this one. */
+  const [skipped, setSkipped] = useState<{ word: Word; previous: WordProgress } | null>(null)
+  const [isUndone, setIsUndone] = useState(false)
+  const notice = useRef<HTMLDivElement>(null)
+
+  // The undo button is gone once it was used.
+  useEffect(() => {
+    if (isUndone) notice.current?.focus()
+  }, [isUndone])
 
   function getOpenWords(): Word[] {
     const { progress, daily, settings } = data
@@ -64,10 +73,13 @@ export function SessionScreen({
     return [...reviews, ...newWords, ...followUps]
   }
 
-  function createNextCard(): Card | null {
-    if (openWords.length === 0) return null
-    const [word] = openWords
-    const entry = data.progress[word.id]
+  function createNextCard(words = openWords): Card | null {
+    if (words.length === 0) return null
+    const [word] = words
+    return createCard(word, data.progress[word.id])
+  }
+
+  function createCard(word: Word, entry: WordProgress | undefined): Card {
     const openType = entry && getOpenTypes(entry, today)[0]
     const type = openType ?? questionType(entry?.box ?? 1, word.pos)
     return {
@@ -75,6 +87,31 @@ export function SessionScreen({
       isNew: !entry,
     }
   }
+
+  function showCard(next: Card | null) {
+    setCard(next)
+    setCardNumber(cardNumber + 1)
+  }
+
+  function skipWord(word: Word) {
+    const previous = onSkip(word)
+    if (previous) setSkipped({ word, previous })
+    setIsUndone(false)
+    // `data` is still from before the skip, so the word is left out by hand.
+    showCard(createNextCard(openWords.filter((open) => open.id !== word.id)))
+  }
+
+  function undo() {
+    if (!skipped) return
+    onUndoSkip(skipped.word, skipped.previous)
+    setIsUndone(true)
+    // After the last card, the word has to be asked again right away.
+    if (!card) showCard(createCard(skipped.word, skipped.previous))
+  }
+
+  const skipNotice = (
+    <SkipNotice ref={notice} word={skipped?.word} isUndone={isUndone} onUndo={undo} />
+  )
 
   if (!card) {
     const wordsForTomorrow = getWordsForTomorrow(results, data.progress)
@@ -85,6 +122,7 @@ export function SessionScreen({
         listTitle={`Yarın tekrar gelecek ${wordsForTomorrow.length} kelime`}
         listWords={wordsForTomorrow}
         onClose={onClose}
+        notice={skipNotice}
       />
     )
   }
@@ -101,25 +139,20 @@ export function SessionScreen({
         closeLabel="Oturumu kapat"
         onClose={onClose}
       />
+      {skipNotice}
       <QuestionCard
         key={cardNumber}
         question={card.question}
         isNew={card.isNew}
-        skip={
-          card.isNew
-            ? {
-                onSkip: () => setBeforeSkip(onSkip(word)),
-                onUndo: () => beforeSkip && onUndoSkip(word, beforeSkip),
-              }
-            : undefined
-        }
+        onSkip={card.isNew ? () => skipWord(word) : undefined}
         onAnswer={(correct) => {
           setResults([...results, { word, correct }])
           onAnswer(word, correct, card.question.type)
         }}
         onNext={() => {
-          setCard(createNextCard())
-          setCardNumber(cardNumber + 1)
+          setSkipped(null)
+          setIsUndone(false)
+          showCard(createNextCard())
         }}
       />
     </main>

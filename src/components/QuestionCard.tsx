@@ -18,8 +18,8 @@ interface QuestionCardProps {
   isPractice?: boolean
   /** The word is asked for the first time. */
   isNew?: boolean
-  /** Offers to skip a new word after a correct answer. */
-  skip?: { onSkip: () => void; onUndo: () => void }
+  /** Offers to skip a new word after a correct answer. The next card follows at once. */
+  onSkip?: () => void
   onAnswer: (correct: boolean) => void
   onNext: () => void
 }
@@ -29,12 +29,11 @@ export function QuestionCard({
   question,
   isPractice = false,
   isNew = false,
-  skip,
+  onSkip,
   onAnswer,
   onNext,
 }: QuestionCardProps) {
   const [selected, setSelected] = useState<QuestionOption | null>(null)
-  const [isSkipped, setIsSkipped] = useState(false)
   const card = useRef<HTMLElement>(null)
   const nextButton = useRef<HTMLButtonElement>(null)
   const { word, type, options, hint } = question
@@ -44,46 +43,11 @@ export function QuestionCard({
 
   useEffect(() => {
     if (selected) nextButton.current?.focus({ preventScroll: true })
-  }, [selected, isSkipped])
+  }, [selected])
 
   function select(option: QuestionOption) {
     setSelected(option)
     onAnswer(option.correct)
-  }
-
-  if (skip && isSkipped) {
-    return (
-      <section className="question" aria-label="Soru">
-        <div className="prompt">
-          <p className="full-card-word">
-            <WordLabel word={word} />
-          </p>
-          <p className="full-card-meaning">{word.tr}</p>
-        </div>
-        <div className="panel skipped-note" role="status">
-          <h2 className="settings-title">Kutu 4’e geçti</h2>
-          <p>
-            1 hafta sonra bir kez kontrol için soracağız. Doğru bilirsen yoluna devam eder, yanlış
-            yaparsan Kutu 1’e döner.
-          </p>
-        </div>
-        <div className="question-buttons push-down">
-          <button ref={nextButton} type="button" className="primary-button" onClick={onNext}>
-            Devam
-          </button>
-          <button
-            type="button"
-            className="secondary-button"
-            onClick={() => {
-              setIsSkipped(false)
-              skip.onUndo()
-            }}
-          >
-            Geri al, normal öğreneyim
-          </button>
-        </div>
-      </section>
-    )
   }
 
   return (
@@ -140,15 +104,8 @@ export function QuestionCard({
           <button ref={nextButton} type="button" className="primary-button" onClick={onNext}>
             Devam
           </button>
-          {skip && selected.correct && (
-            <button
-              type="button"
-              className="secondary-button"
-              onClick={() => {
-                setIsSkipped(true)
-                skip.onSkip()
-              }}
-            >
+          {onSkip && selected.correct && (
+            <button type="button" className="secondary-button" onClick={onSkip}>
               Bunu zaten biliyorum
             </button>
           )}

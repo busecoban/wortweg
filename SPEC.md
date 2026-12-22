@@ -50,7 +50,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 
 - A new word enters box 1 the first time it is asked.
 - **First day:** a new word that was answered correctly is asked again the same day with its other question types (nouns: article, then sentence; other words: sentence). If all are correct it moves to box 3, due in 2 days. A wrong one ends this and counts like any wrong answer. What is not answered by the end of the day is dropped.
-- **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days; this can be undone at once. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
+- **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days. The next card follows at once, without a page in between, and this can be undone there until that card is left with Next. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
 - Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow (the check of a skipped word is the exception, see below). Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
