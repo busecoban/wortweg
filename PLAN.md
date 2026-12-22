@@ -72,6 +72,8 @@ Related steps share a branch and are merged together in one pull request:
 
 CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
 
+A merge into `main` is treated as a release. Changes, including small ones such as plan updates, are committed and pushed to a shared working branch without a pull request each; the pull request is opened when they add up to a release.
+
 ## Design decisions
 
 ### Review intervals
