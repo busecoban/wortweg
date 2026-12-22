@@ -67,7 +67,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 | 5 | 14 days | sentence or reverse | sentence or reverse |
 
 - A new word enters box 1 the first time it is asked.
-- A **reverse** question shows the Turkish meaning and asks for the German word, nouns with their article. From box 3 on, each review is a reverse question with a chance of one half. Its options mix articles.
+- A **reverse** question shows the Turkish meaning and asks for the German word, nouns with their article. From box 3 on, each review is a reverse question with a chance of one half; after a wrong answer the next review asks the same type again (`retryType`). Its options mix articles.
 - **First day:** a new word that was answered correctly is asked again the same day with its other question types (nouns: article, then sentence; other words: sentence). If all are correct it moves to box 3, due in 2 days. A wrong one ends this and counts like any wrong answer. What is not answered by the end of the day is dropped.
 - **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days. The next card follows at once, without a page in between, and this can be undone there until that card is left with Next. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
@@ -101,7 +101,7 @@ Content rules:
 - Reference material is never committed. Only the words themselves (headword, article, plural) go into the repo; the grouping into sets is our own.
 
 ### Progress in `localStorage` (key `wortweg:v1`)
-- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped).
+- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped), `retryType` (optional, the type of the last wrong answer from box 3 on).
 - **Settings:** `newPerDay` (default 10), `readAloud` (optional, off).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
 - **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.

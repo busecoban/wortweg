@@ -125,6 +125,7 @@ function isWordProgress(value: unknown): value is WordProgress {
     [1, 2, 3, 4, 5].includes(value.box as number) &&
     isLocalDate(value.dueDate) &&
     isLocalDate(value.lastSeen) &&
+    (value.retryType === undefined || QUESTION_TYPES.includes(value.retryType as string)) &&
     typeof value.lapsed === 'boolean' &&
     typeof value.learned === 'boolean' &&
     isCount(value.wrongCount) &&

@@ -275,3 +275,35 @@ describe('wrong reverse answers', () => {
     expect(after.wrongByType).toEqual({ meaning: 0, article: 0, sentence: 0, reverse: 1 })
   })
 })
+
+describe('the review after a wrong answer', () => {
+  const wrong = { pos: 'noun', correct: false, today: '2026-05-10' } as const
+
+  test('asks the same type again from box 3 on, until it is answered correctly', () => {
+    const missed = schedule(makeProgress({ box: 4 }), { ...wrong, type: 'reverse' })
+
+    expect(missed.retryType).toBe('reverse')
+    expect(reviewType(missed.box, 'noun', () => 0.9, missed.retryType)).toBe('reverse')
+    const known = schedule(missed, { ...wrong, correct: true, today: '2026-05-11' })
+    expect(known).not.toHaveProperty('retryType')
+  })
+
+  test('keeps the type of the box when that was asked, even when the draw is low', () => {
+    const missed = schedule(makeProgress({ box: 3 }), { ...wrong, type: 'article' })
+
+    expect(reviewType(missed.box, 'noun', () => 0, missed.retryType)).toBe('article')
+  })
+
+  test('counts an answer without a type under the stored one', () => {
+    const after = schedule(makeProgress({ box: 3, retryType: 'reverse' }), wrong)
+
+    expect(after.wrongByType.reverse).toBe(1)
+  })
+
+  test('asks the meaning in boxes 1 and 2', () => {
+    const skipped = schedule(makeProgress({ box: 4, skipCheck: true }), { ...wrong, type: 'reverse' })
+
+    expect(skipped).not.toHaveProperty('retryType')
+    expect(reviewType(2, 'noun', () => 0, 'article')).toBe('meaning')
+  })
+})

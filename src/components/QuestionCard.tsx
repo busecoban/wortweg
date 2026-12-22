@@ -24,6 +24,8 @@ interface QuestionCardProps {
   onSkip?: () => void
   /** Pronounces the German word. */
   readAloud?: boolean
+  /** A wrong answer brings the same type of question back tomorrow. */
+  keepsType?: boolean
   onAnswer: (correct: boolean) => void
   onNext: () => void
 }
@@ -35,6 +37,7 @@ export function QuestionCard({
   isNew = false,
   onSkip,
   readAloud = false,
+  keepsType = false,
   onAnswer,
   onNext,
 }: QuestionCardProps) {
@@ -103,7 +106,7 @@ export function QuestionCard({
             {!selected.correct && !isPractice && (
               <p className="repeat-note">
                 <RepeatIcon />
-                Yarın tekrar gelecek
+                {keepsType ? 'Yarın aynı soru tipiyle tekrar gelecek' : 'Yarın tekrar gelecek'}
               </p>
             )}
           </>

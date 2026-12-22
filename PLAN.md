@@ -556,6 +556,7 @@ The other direction of the meaning question: the Turkish meaning is shown, and t
 **Scope**
 - A fourth question type with the same three options and feedback as the others; German nouns are shown with their article
 - Asked from box 3 on, mixed with the article and sentence questions; boxes 1 and 2 do not change
+- From box 3 on, a wrongly answered question comes back with the same type
 - Options have the same part of speech as the answer, from the same set where possible, with mixed articles
 - Mixed practice includes it, without a tile of its own
 - Distractors never share the meaning of the answer

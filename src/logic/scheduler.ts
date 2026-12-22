@@ -36,10 +36,18 @@ export function questionType(box: Box, pos: PartOfSpeech): QuestionType {
   return 'sentence'
 }
 
-/** The type of a review: from box 3 on, every second one asks for the German word. */
-export function reviewType(box: Box, pos: PartOfSpeech, random: () => number): QuestionType {
-  if (box >= 3 && random() < 0.5) return 'reverse'
-  return questionType(box, pos)
+/**
+ * The type of a review. From box 3 on, it has a chance of one half to ask for the German word;
+ * after a wrong answer it asks the type of that answer again.
+ */
+export function reviewType(
+  box: Box,
+  pos: PartOfSpeech,
+  random: () => number,
+  retryType?: QuestionType,
+): QuestionType {
+  if (box <= 2) return questionType(box, pos)
+  return retryType ?? (random() < 0.5 ? 'reverse' : questionType(box, pos))
 }
 
 /** Returns the progress after an answer. `null` means the word is asked for the first time. */
@@ -47,15 +55,17 @@ export function schedule(progress: WordProgress | null, answer: Answer): WordPro
   const { pos, correct, today, extra } = answer
   const previous = progress ?? createProgress(today)
   const openTypes = progress ? getOpenTypes(progress, today) : []
-  const { firstDay, skipCheck, ...current } = previous
+  const { firstDay, skipCheck, retryType, ...current } = previous
   const { box, lapsed } = current
 
   if (!correct) {
-    const type = answer.type ?? openTypes[0] ?? questionType(box, pos)
+    const type = answer.type ?? retryType ?? openTypes[0] ?? questionType(box, pos)
+    // Only the check of a skipped word moves a word down.
+    const newBox = skipCheck ? 1 : box
     return {
       ...current,
-      // Only the check of a skipped word moves a word down.
-      box: skipCheck ? 1 : box,
+      box: newBox,
+      ...(newBox >= 3 && { retryType: type }),
       dueDate: addDays(today, 1),
       lapsed: !skipCheck,
       wrongCount: current.wrongCount + 1,

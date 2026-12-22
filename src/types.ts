@@ -49,6 +49,8 @@ export interface WordProgress {
   /** Data from earlier versions has no count for reverse questions. */
   wrongByType: Record<Exclude<QuestionType, 'reverse'>, number> & { reverse?: number }
   lastSeen: LocalDate
+  /** Set by a wrong answer from box 3 on: the next review asks this type again. */
+  retryType?: QuestionType
   /** Set on the first day of a new word, until it was asked with all its question types. */
   firstDay?: FirstDay
   /** The word was skipped as already known; a wrong answer at the check moves it to box 1. */

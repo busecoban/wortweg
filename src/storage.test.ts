@@ -179,6 +179,7 @@ describe('optional fields', () => {
 
   test.each<[string, object]>([
     ['question type', { progress: { a1: { ...makeProgress(), firstDay: { types: ['x'] } } } }],
+    ['retry type', { progress: { a1: { ...makeProgress(), retryType: 'x' } } }],
     ['skip flag', { progress: { a1: { ...makeProgress(), skipCheck: 'yes' } } }],
     ['practice mode', { lastPractice: { mode: 'x', date: TODAY, correct: 1, total: 1 } }],
     ['studied day', { studiedDays: ['2026-02-30'] }],

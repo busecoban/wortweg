@@ -27,6 +27,7 @@ interface SessionScreenProps {
 interface Card {
   question: Question
   isNew: boolean
+  keepsType: boolean
 }
 
 /**
@@ -82,10 +83,12 @@ export function SessionScreen({
 
   function createCard(word: Word, entry: WordProgress | undefined): Card {
     const openType = entry && getOpenTypes(entry, today)[0]
-    const type = openType ?? reviewType(entry?.box ?? 1, word.pos, Math.random)
+    const type = openType ?? reviewType(entry?.box ?? 1, word.pos, Math.random, entry?.retryType)
     return {
       question: createQuestion(word, type, vocabulary.words, Math.random),
       isNew: !entry,
+      // The check of a skipped word goes back to box 1, where only the meaning is asked.
+      keepsType: entry !== undefined && entry.box >= 3 && !entry.skipCheck,
     }
   }
 
@@ -147,6 +150,7 @@ export function SessionScreen({
         key={cardNumber}
         question={card.question}
         isNew={card.isNew}
+        keepsType={card.keepsType}
         readAloud={data.settings.readAloud}
         onSkip={card.isNew ? () => skipWord(word) : undefined}
         onAnswer={(correct) => {

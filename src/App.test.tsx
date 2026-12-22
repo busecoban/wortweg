@@ -580,7 +580,35 @@ describe('session', () => {
     const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
     fireEvent.click(options.find((button) => button.textContent.trim() !== 'de-a1')!)
 
-    expect(loadData(today).progress.a1).toMatchObject({ box: 3, wrongByType: { reverse: 1 } })
+    expect(loadData(today).progress.a1).toMatchObject({
+      box: 3,
+      retryType: 'reverse',
+      wrongByType: { reverse: 1 },
+    })
+    expect(screen.getByText('Yarın aynı soru tipiyle tekrar gelecek')).toBeInTheDocument()
+  })
+
+  test('asks the type of the last wrong answer again', () => {
+    const progress = { a1: makeProgress({ box: 3, retryType: 'reverse' as const }) }
+    store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    // Without the stored type, a high draw would give the sentence question.
+    vi.spyOn(Math, 'random').mockReturnValue(0.9)
+    renderApp()
+    click('Başla')
+
+    expect(screen.getByText('Almancasını seç')).toBeInTheDocument()
+  })
+
+  test('does not promise the same type after a wrong check of a skipped word', () => {
+    const progress = { a1: makeProgress({ box: 4, skipCheck: true }) }
+    store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    renderApp()
+    click('Başla')
+    const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
+    fireEvent.click(options.find((button) => button.textContent.trim() !== 'de-a1')!)
+
+    expect(screen.getByText('Yarın tekrar gelecek')).toBeInTheDocument()
   })
 
   test('asks the browser to keep the data when it starts', () => {
