@@ -40,7 +40,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 21: B1 content](#step-21-b1-content)
 
 **Design follow-ups**
-- [ ] [Step 22: Bottom bar](#step-22-bottom-bar)
+- [x] [Step 22: Bottom bar](#step-22-bottom-bar)
 - [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
 - [ ] [Step 24: Placement test](#step-24-placement-test)
 

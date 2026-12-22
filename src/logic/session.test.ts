@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 import type { Box, Word, WordProgress } from '../types'
 import {
   countDueReviews,
+  countOpenCards,
   countQuestions,
   getFollowUps,
   getSetState,
@@ -156,6 +157,25 @@ describe('follow-ups of the first day', () => {
     expect(countQuestions([noun, verb, seen, open], progress, TODAY)).toBe(3 + 2 + 1 + 2)
     // An unfinished first day of yesterday is an ordinary review.
     expect(countQuestions([open], progress, '2026-05-11')).toBe(1)
+  })
+})
+
+describe('open cards', () => {
+  const input = {
+    vocabulary: makeVocabulary({ a: 5 }),
+    daily: { date: TODAY, newIntroducedToday: 1 },
+    newPerDay: 1,
+    today: TODAY,
+  }
+
+  test('counts the due reviews', () => {
+    const progress = { a1: makeProgress({ dueDate: TODAY }) }
+
+    expect(countOpenCards({ ...input, progress })).toBe(1)
+  })
+
+  test('is zero when nothing is left for today', () => {
+    expect(countOpenCards({ ...input, progress: advance('a', 1) })).toBe(0)
   })
 })
 

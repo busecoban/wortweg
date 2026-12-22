@@ -149,3 +149,9 @@ export function pickSession({
 
   return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit), followUps }
 }
+
+/** The cards that are left for the daily task. */
+export function countOpenCards(input: SessionInput): number {
+  const { reviews, newWords, followUps } = pickSession(input)
+  return countQuestions([...reviews, ...newWords, ...followUps], input.progress, input.today)
+}

@@ -20,7 +20,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
 - Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
-- Streaks, points, badges, statistics charts (the box bars on the Bugün tab are the only chart)
+- Streaks, points, achievement badges, statistics charts (the box bars on the Bugün tab are the only chart)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed

@@ -12,9 +12,11 @@ const ITEMS = [
 interface NavigationProps {
   screen: Screen
   onChange: (screen: Screen) => void
+  /** Cards left for today, shown on the first tab. */
+  openCards: number
 }
 
-export function Navigation({ screen: current, onChange }: NavigationProps) {
+export function Navigation({ screen: current, onChange, openCards }: NavigationProps) {
   return (
     <nav className="navigation" aria-label="Ana menü">
       {ITEMS.map(({ screen, label, Icon }) => (
@@ -22,12 +24,26 @@ export function Navigation({ screen: current, onChange }: NavigationProps) {
           key={screen}
           type="button"
           aria-current={screen === current ? 'page' : undefined}
+          // The name stays the label; the count is read as a description.
+          aria-describedby={screen === 'home' && openCards > 0 ? 'open-cards' : undefined}
           onClick={() => onChange(screen)}
         >
-          <Icon />
+          <span className="nav-icon">
+            <Icon />
+            {screen === 'home' && openCards > 0 && (
+              <span className="nav-badge" aria-hidden="true">
+                {openCards}
+              </span>
+            )}
+          </span>
           {label}
         </button>
       ))}
+      {openCards > 0 && (
+        <span id="open-cards" hidden>
+          {openCards} kart kaldı
+        </span>
+      )}
     </nav>
   )
 }

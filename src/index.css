@@ -769,27 +769,72 @@ main:has(+ .navigation) {
   bottom: 0;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
+  gap: 4px;
+  padding: 0 8px max(8px, env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: #0c0f12;
 }
 
 .navigation button {
+  position: relative;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 4px;
-  min-height: 52px;
+  min-height: 58px;
+  padding-top: 10px;
   border: 0;
   background: none;
   color: var(--text-muted);
   font-size: 12px;
-  font-weight: 600;
+  font-weight: 500;
 }
 
+/* The active tab has a line and a bold label, so that it does not rely on colour. */
 .navigation button[aria-current='page'] {
   color: var(--text);
+  font-weight: 700;
+}
+
+.navigation button[aria-current='page']::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 28px;
+  height: 3px;
+  margin-left: -14px;
+  border-radius: 0 0 3px 3px;
+  background: var(--text);
+}
+
+.nav-icon {
+  position: relative;
+  display: flex;
+}
+
+.nav-icon .icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* Not red: that is the colour of "die". */
+.nav-badge {
+  position: absolute;
+  top: -7px;
+  left: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 18px;
+  height: 18px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--text);
+  color: var(--background);
+  font-size: 11px;
+  font-weight: 700;
 }
 
 /* Route screen */
