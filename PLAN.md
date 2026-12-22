@@ -25,7 +25,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Release**
 - [x] [Step 11: Offline support](#step-11-offline-support)
 - [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
-- [ ] [Step 13: Documentation and release](#step-13-documentation-and-release)
+- [x] [Step 13: Documentation and release](#step-13-documentation-and-release)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
