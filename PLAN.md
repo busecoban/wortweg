@@ -44,7 +44,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
 - [ ] [Step 24: Placement test](#step-24-placement-test)
 - [ ] [Step 25: Reverse question](#step-25-reverse-question)
-- [ ] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
+- [x] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
@@ -571,7 +571,7 @@ The other direction of the meaning question: the Turkish meaning is shown, and t
 The first part of the "Yol" proposal: progress that is shown without points and without anything that can be lost.
 
 **Scope**
-- Store the days on which the user studied, also in the backup file
+- Store the days on which the user studied (an answer in a session or a finished practice round), also in the backup file
 - A "Bu hafta" panel on Bugün with a goal of 5 days a week; a new week starts on Monday and a missed day resets nothing
 
 **Tests**

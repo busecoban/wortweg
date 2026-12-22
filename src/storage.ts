@@ -25,6 +25,8 @@ export interface StoredData {
   settings: Settings
   daily: DailyState
   lastPractice?: PracticeResult
+  /** The days with an answer in a session or with a finished practice round. */
+  studiedDays?: LocalDate[]
 }
 
 /** Data of a fresh start: no progress, default settings. */
@@ -108,7 +110,9 @@ function isStoredData(value: unknown): value is StoredData {
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&
     (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean') &&
-    (value.lastPractice === undefined || isPracticeResult(value.lastPractice))
+    (value.lastPractice === undefined || isPracticeResult(value.lastPractice)) &&
+    (value.studiedDays === undefined ||
+      (Array.isArray(value.studiedDays) && value.studiedDays.every(isLocalDate)))
   )
 }
 

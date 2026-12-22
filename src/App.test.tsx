@@ -91,6 +91,26 @@ describe('home screen', () => {
     expect(screen.getByRole('button', { name: 'Bugün' })).toHaveTextContent(`${count}Bugün`)
   })
 
+  test('counts a day towards the weekly goal once a card is answered', () => {
+    store({
+      progress: { a1: makeProgress() },
+      daily: { date: today, newIntroducedToday: 10 },
+    })
+    renderApp()
+    const week = () => screen.getByRole('heading', { name: 'Bu hafta' }).closest('section')!
+
+    expect(week()).toHaveTextContent('0 / 5 gün')
+    click('Başla')
+    answer(true)
+    click('Devam')
+    expect(week()).toHaveTextContent('1 / 5 gün')
+    click('Tamam')
+
+    expect(week()).toHaveTextContent('1 / 5 gün')
+    expect(week()).toHaveTextContent('Pazar: çalışıldı')
+    expect(loadData(today).studiedDays).toEqual([today])
+  })
+
   test('counts the questions of the new words with all their types', () => {
     store({
       progress: { a1: makeProgress() },
@@ -399,7 +419,8 @@ describe('session', () => {
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toHaveFocus()
     expect(screen.getByText('/ 4 doğru').parentElement).toHaveTextContent('3 / 4 doğru')
     expect(screen.getByText('Yarın tekrar gelecek 1 kelime')).toBeInTheDocument()
-    expect(screen.getByRole('listitem')).toHaveTextContent('de-a2tr-a2')
+    const words = screen.getByRole('heading', { name: /^Yarın tekrar gelecek/ }).closest('section')!
+    expect(within(words).getByRole('listitem')).toHaveTextContent('de-a2tr-a2')
 
     const { progress, daily } = loadData(today)
     expect(progress).toMatchObject({
@@ -586,6 +607,8 @@ describe('session', () => {
 
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
     expect(loadData(today).progress.a2.lastSeen).toBe(today)
+    // The answer after midnight still counts for the day the session started.
+    expect(loadData(today).studiedDays).toEqual([today])
   })
 
   test('keeps the day when another tab saves after midnight', () => {
@@ -712,6 +735,7 @@ describe('new words of a set', () => {
 
     expect(screen.getByRole('heading', { name: 'b' })).toBeInTheDocument()
     expect(loadData(today).lastPractice).toMatchObject({ mode: 'mixed', setId: 'b', total: 1 })
+    expect(loadData(today).studiedDays).toEqual([today])
   })
 })
 

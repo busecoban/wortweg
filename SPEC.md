@@ -20,7 +20,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 ## Out of scope
 - Required accounts, and logins other than Google (optional Google sign-in with sync is planned, see [PLAN.md](PLAN.md#step-29-optional-google-sign-in))
 - Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
-- Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). A weekly goal and word milestones are planned, see [PLAN.md](PLAN.md#step-26-studied-days-and-weekly-goal)
+- Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). The weekly goal of 5 studied days resets nothing when a day is missed. Word milestones are planned, see [PLAN.md](PLAN.md#step-27-milestones-and-finished-sets)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no server of its own)
 - Calling an AI API at runtime: all content is generated once and committed
@@ -42,16 +42,15 @@ Article colours and the Turkish translation of the example sentence stay always 
 
 ## More ways to learn (planned)
 - **Reverse question:** the Turkish meaning is shown and the German word is chosen from three options.
-- **Weekly goal:** 5 studied days a week; a missed day resets nothing.
 - **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
 
 ## User flow
 The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button for the settings in its header.
 
-1. The user opens Wortweg on the phone (installed to the home screen). The Bugün tab shows today's work with a Start button, and below it the five Leitner boxes with their intervals and word counts. Once the work is done it says so, with the number of reviews due the next day.
+1. The user opens Wortweg on the phone (installed to the home screen). The Bugün tab shows today's work with a Start button, and below it the week's studied days towards the goal of 5 and the five Leitner boxes with their intervals and word counts. Once the work is done it says so, with the number of reviews due the next day.
 2. Due reviews come first, then new words in route order, then the other question types of those new words.
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next. A new word that was answered correctly can also be skipped as already known.
-4. At the end a short summary: how many correct, how many come back tomorrow.
+4. At the end a short summary: how many correct, the days of this week (after the daily task), how many come back tomorrow.
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
 6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
 7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
@@ -104,6 +103,7 @@ Content rules:
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped).
 - **Settings:** `newPerDay` (default 10).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
+- **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.
 - **Daily state:** `date`, `newIntroducedToday`, `newPaused` (optional, the day brings no new words because of a backlog).
 - A `version` field allows migrations later.
 

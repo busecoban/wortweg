@@ -13,6 +13,7 @@ import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
 import { getSessionDay } from './logic/dates'
 import { countOpenCards } from './logic/session'
+import { addStudiedDay } from './logic/week'
 import {
   createData,
   loadData,
@@ -115,7 +116,8 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
 
   function saveAnswer(word: Word, correct: boolean, type: QuestionType) {
     const extra = session?.extraWords !== undefined
-    changeData(applyAnswer(data, { word, correct, today: getAnswerDay(), extra, type }))
+    const day = getAnswerDay()
+    changeData(addStudiedDay(applyAnswer(data, { word, correct, today: day, extra, type }), day))
   }
 
   function skipWord(word: Word) {
@@ -202,7 +204,12 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           onClose={closePractice}
           onRestart={() => setPracticeRound(practiceRound + 1)}
           onFinish={(correct, total) =>
-            changeData({ ...data, lastPractice: { ...practice, date: today, correct, total } })
+            changeData(
+              addStudiedDay(
+                { ...data, lastPractice: { ...practice, date: today, correct, total } },
+                today,
+              ),
+            )
           }
         />
       ) : isSettingsOpen ? (

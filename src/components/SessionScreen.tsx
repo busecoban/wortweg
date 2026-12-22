@@ -9,6 +9,7 @@ import { QuestionCard } from './QuestionCard'
 import { SessionHeader } from './SessionHeader'
 import { SkipNotice } from './SkipNotice'
 import { Summary, type Result } from './Summary'
+import { WeekPanel } from './WeekPanel'
 
 interface SessionScreenProps {
   vocabulary: Vocabulary
@@ -123,7 +124,9 @@ export function SessionScreen({
         listWords={wordsForTomorrow}
         onClose={onClose}
         notice={skipNotice}
-      />
+      >
+        {!extraWords && <WeekPanel studiedDays={data.studiedDays} today={today} />}
+      </Summary>
     )
   }
 

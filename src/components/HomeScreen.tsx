@@ -10,6 +10,7 @@ import {
 import type { StoredData } from '../storage'
 import type { Box, LocalDate, Vocabulary } from '../types'
 import { ScreenHeader } from './ScreenHeader'
+import { WeekPanel } from './WeekPanel'
 
 const BOXES: Box[] = [1, 2, 3, 4, 5]
 
@@ -87,6 +88,7 @@ export function HomeScreen({
         </div>
       )}
 
+      <WeekPanel studiedDays={data.studiedDays} today={today} />
       <Boxes progress={data.progress} />
     </main>
   )

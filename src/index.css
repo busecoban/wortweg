@@ -844,6 +844,56 @@ main:has(+ .navigation) {
   font-weight: 700;
 }
 
+/* Weekly goal */
+
+.week-days {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  margin: 12px 0;
+  padding: 0;
+  list-style: none;
+}
+
+.week-days li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: var(--text-muted);
+  font-size: 12px;
+}
+
+.week-days li[aria-current] {
+  color: var(--text);
+  font-weight: 700;
+}
+
+.week-dot {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border: 2px solid var(--border);
+  border-radius: 50%;
+}
+
+.week-days li[aria-current] .week-dot {
+  border-color: var(--text);
+}
+
+.week-days .week-dot-studied,
+.week-days li[aria-current] .week-dot-studied {
+  border-color: var(--text);
+  background: var(--text);
+  color: var(--background);
+}
+
+.week-dot .icon {
+  width: 14px;
+  height: 14px;
+}
+
 /* Route screen */
 
 .route {
