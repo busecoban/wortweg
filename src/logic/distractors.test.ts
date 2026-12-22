@@ -80,14 +80,21 @@ describe('pickDistractors', () => {
     )
   })
 
-  // Stricter than the fallback rule: options from the same topic make better questions.
-  test('finds two options from the same set for every published word', () => {
+  // Stricter than the fallback rule: options from the same topic make better questions. Only a
+  // set whose other words mean the same as each other may lend one option from elsewhere.
+  test('finds two options for every published word, nearly always from the same set', () => {
     const { words } = vocabularyJson as Vocabulary
+    const borrowing: string[] = []
 
     for (const word of words) {
-      const setIds = pickDistractors(word, words, makeRandom()).map((option) => option.setId)
-      expect(setIds, word.id).toEqual([word.setId, word.setId])
+      const options = pickDistractors(word, words, makeRandom())
+      expect(options, word.id).toHaveLength(2)
+      expect(options[0].setId, word.id).toBe(word.setId)
+      if (options[1].setId !== word.setId) borrowing.push(word.id)
     }
+
+    // Listed by name, so that a new case is noticed.
+    expect(borrowing).toEqual(['beliebt', 'toll', 'super', 'sportlich', 'aktiv', 'muede'])
   })
 })
 

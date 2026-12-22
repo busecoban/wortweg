@@ -24,7 +24,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Release**
 - [x] [Step 11: Offline support](#step-11-offline-support)
-- [ ] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
+- [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
 - [ ] [Step 13: Documentation and release](#step-13-documentation-and-release)
 
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
@@ -93,6 +93,10 @@ A distractor never shares its German form or any of its Turkish meanings with th
 
 - Word IDs are stable after release, because learning progress is stored by ID. Homographs are distinguished by a suffix, such as `see-der` and `see-die`.
 - Plural-only nouns, such as *Eltern*, use the article `die` and repeat the word in `plural`. A `null` plural is reserved for singular-only nouns.
+
+### Sentence gaps
+
+No ending may be attached to a gap, because it would show which option fits. A sentence also never starts with the gap unless the word is a noun, because all other words are written in lower case. Both rules are checked by the validation test.
 
 ### Content delivery
 

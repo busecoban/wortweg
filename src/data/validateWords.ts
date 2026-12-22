@@ -5,6 +5,8 @@ const MIN_WORDS_PER_SET = 15
 const MAX_WORDS_PER_SET = 25
 /** Also finds a gap at the start of a second sentence or of an answer after a dash. */
 const STARTS_WITH_GAP = /(^|[.!?–]\s+)___/
+/** An ending next to the gap would give away which option fits. */
+const ATTACHED_TO_GAP = /\p{L}___|___\p{L}/u
 /** The answer and two distractors. */
 const MIN_WORDS_PER_PART_OF_SPEECH = 3
 
@@ -40,6 +42,10 @@ function validateWord(word: Word, setIds: string[]): string[] {
   const gaps = word.sentence.match(/_+/g) ?? []
   if (gaps.length !== 1 || gaps[0] !== '___') {
     errors.push(`Word "${word.id}" needs a sentence with exactly one ___ gap`)
+  }
+
+  if (ATTACHED_TO_GAP.test(word.sentence)) {
+    errors.push(`Word "${word.id}" must not have letters attached to the gap`)
   }
 
   if (word.pos !== 'noun' && STARTS_WITH_GAP.test(word.sentence)) {

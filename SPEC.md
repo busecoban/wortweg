@@ -70,7 +70,7 @@ Content rules:
 - A `version` field allows migrations later.
 
 ### Data validation (runs in CI)
-A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___`, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
+A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___` with no letters attached to it, only nouns start a sentence with the gap, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
 
 ## Content pipeline (one-off, before the build starts)
 1. The A2 words are collected locally, outside the repo: headword, article, plural, part of speech.

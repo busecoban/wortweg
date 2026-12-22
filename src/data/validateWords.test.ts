@@ -116,6 +116,14 @@ describe('sentence start', () => {
   })
 })
 
+describe('gap', () => {
+  test.each(['Er ist ein ___r.', 'Ich habe ein Haus___.'])('reports letters in "%s"', (sentence) => {
+    expect(validateWords(withFirstWord({ sentence }))).toEqual([
+      'Word "noun-1" must not have letters attached to the gap',
+    ])
+  })
+})
+
 describe('sets', () => {
   test('reports a word in an unknown set', () => {
     const vocabulary = makeVocabulary()
