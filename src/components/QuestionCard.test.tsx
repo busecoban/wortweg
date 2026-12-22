@@ -102,7 +102,7 @@ describe('answer', () => {
       expect(wrongOption).toHaveClass('option-wrong')
       expect(screen.getByRole('button', { name: /Doğru cevap$/ })).toHaveClass('option-correct')
       expect(screen.getAllByRole('img', { name: 'Doğru cevap' })).toHaveLength(1)
-      expect(screen.getByText(/Yarın aynı soru tipiyle/)).toBeInTheDocument()
+      expect(screen.getByText(/Yarın tekrar gelecek/)).toBeInTheDocument()
     },
   )
 

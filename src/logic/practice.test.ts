@@ -1,10 +1,16 @@
 import { describe, expect, test } from 'vitest'
 import type { Word } from '../types'
-import { getPracticeWords, pickPracticeRound, PRACTICE_ROUND_SIZE } from './practice'
+import {
+  getPracticeWords,
+  pickPracticeRound,
+  PRACTICE_ROUND_SIZE,
+  type PracticeCard,
+} from './practice'
 import type { ProgressById } from './session'
 import { makeProgress, makeRandom, makeVocabulary, makeWord } from './testData'
 
 const getIds = (words: Word[]) => words.map((word) => word.id)
+const getCardIds = (cards: PracticeCard[]) => cards.map(({ word }) => word.id)
 
 describe('getPracticeWords', () => {
   const vocabulary = {
@@ -39,6 +45,51 @@ describe('getPracticeWords', () => {
   })
 })
 
+describe('hard words and sets', () => {
+  const vocabulary = makeVocabulary({ a: 3, b: 2 })
+  const progress = {
+    a1: makeProgress({ wrongCount: 2 }),
+    a2: makeProgress({ wrongCount: 1, box: 5, learned: true }),
+    a3: makeProgress(),
+    b1: makeProgress({ wrongCount: 1 }),
+  }
+
+  test('hard words are the ones with mistakes that are not learned', () => {
+    expect(getIds(getPracticeWords('hard', vocabulary, progress))).toEqual(['a1', 'b1'])
+  })
+
+  test('a set id limits the words to that set', () => {
+    expect(getIds(getPracticeWords('mixed', vocabulary, progress, 'a'))).toEqual(['a1', 'a2', 'a3'])
+  })
+})
+
+describe('question types of a round', () => {
+  const vocabulary = {
+    sets: [],
+    words: Array.from({ length: 10 }, (_, index) =>
+      makeWord(`w${index}`, index < 5 ? { pos: 'noun', article: 'das' } : {}),
+    ),
+  }
+  const progress: ProgressById = Object.fromEntries(
+    vocabulary.words.map((word) => [word.id, makeProgress({ wrongCount: 1 })]),
+  )
+
+  test.each(['mixed', 'hard'] as const)('a %s round mixes them, articles for nouns only', (mode) => {
+    const cards = pickPracticeRound(mode, vocabulary, progress, makeRandom())
+
+    expect(new Set(cards.map(({ type }) => type))).toEqual(
+      new Set(['meaning', 'article', 'sentence']),
+    )
+    expect(cards.filter(({ word, type }) => type === 'article' && word.pos !== 'noun')).toEqual([])
+  })
+
+  test('other rounds ask their own type', () => {
+    const cards = pickPracticeRound('sentence', vocabulary, progress, makeRandom())
+
+    expect(new Set(cards.map(({ type }) => type))).toEqual(new Set(['sentence']))
+  })
+})
+
 describe('pickPracticeRound', () => {
   const vocabulary = makeVocabulary({ a: 15 })
   const seenAll: ProgressById = Object.fromEntries(
@@ -46,7 +97,7 @@ describe('pickPracticeRound', () => {
   )
 
   test('has a fixed number of different words', () => {
-    const ids = getIds(pickPracticeRound('meaning', vocabulary, seenAll, makeRandom()))
+    const ids = getCardIds(pickPracticeRound('meaning', vocabulary, seenAll, makeRandom()))
 
     expect(ids).toHaveLength(PRACTICE_ROUND_SIZE)
     expect(new Set(ids).size).toBe(PRACTICE_ROUND_SIZE)
@@ -55,7 +106,7 @@ describe('pickPracticeRound', () => {
   test('is shorter when fewer words were asked before', () => {
     const progress = { a1: makeProgress(), a2: makeProgress() }
 
-    const ids = getIds(pickPracticeRound('meaning', vocabulary, progress, makeRandom()))
+    const ids = getCardIds(pickPracticeRound('meaning', vocabulary, progress, makeRandom()))
 
     expect(ids.sort()).toEqual(['a1', 'a2'])
   })
@@ -66,7 +117,7 @@ describe('pickPracticeRound', () => {
 
   test('depends on the random numbers', () => {
     const pick = (seed: number) =>
-      getIds(pickPracticeRound('meaning', vocabulary, seenAll, makeRandom(seed)))
+      getCardIds(pickPracticeRound('meaning', vocabulary, seenAll, makeRandom(seed)))
 
     expect(pick(1)).toEqual(pick(1))
     expect(pick(1)).not.toEqual(pick(2))

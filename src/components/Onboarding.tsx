@@ -1,6 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
 import { INTERVALS } from '../logic/scheduler'
-import { UNLOCK_PERCENT } from '../logic/session'
 import { fillSegments, Segments } from './Segments'
 
 interface OnboardingProps {
@@ -17,15 +16,15 @@ export function Onboarding({ newPerDay, onDone }: OnboardingProps) {
   const pages = [
     {
       title: `Her gün ${newPerDay} yeni kelime gelir`,
-      text: 'Sayıyı Ayarlar’dan değiştirebilirsin. Tekrar zamanı gelen kelimeler buna ek olarak sorulur.',
+      text: 'Sayıyı Ayarlar’dan değiştirebilirsin. Zaten bildiğin kelimeyi atlayabilirsin. Tekrar zamanı gelen kelimeler buna ek olarak sorulur.',
       picture: <p className="big-number">{newPerDay}</p>,
     },
     {
       title: 'Doğru bildikçe aralıklar uzar',
-      text: 'Doğru bildiğin kelime giderek daha seyrek sorulur. Bilemediğin kelime ertesi gün tekrar gelir.',
+      text: 'Kelimeler beş Leitner kutusunda ilerler: doğru bildiğin giderek daha seyrek sorulur, bilemediğin ertesi gün tekrar gelir.',
       picture: (
         <ul className="intervals" aria-label="Tekrar aralıkları">
-          {[INTERVALS[1], INTERVALS[2], INTERVALS[3], INTERVALS[4]].map((days) => (
+          {Object.values(INTERVALS).map((days) => (
             <li key={days} className="panel">
               {days} gün
             </li>
@@ -34,9 +33,9 @@ export function Onboarding({ newPerDay, onDone }: OnboardingProps) {
       ),
     },
     {
-      title: 'Yeni setler açılır',
-      text: `Kelimeler konulara göre setlerde. Bir setin en az %${UNLOCK_PERCENT}’ini iyi bilince sıradaki set açılır.`,
-      picture: <Segments large segments={fillSegments(8, 10)} label="10 kelimeden 8 tanesi iyi biliniyor" />,
+      title: 'Konular sırayla gelir',
+      text: 'Kelimeler konulara göre setlerde ve yeni kelimeler bu sırayla gelir. Bütün setler açık; hepsine Rota’dan bakabilirsin.',
+      picture: <Segments large segments={fillSegments(10, 10)} label="Bir setteki bütün kelimeler" />,
     },
   ]
   const { title, text, picture } = pages[index]

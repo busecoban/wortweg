@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, PartOfSpeech, QuestionType, WordProgress } from '../types'
-import { questionType, schedule } from './scheduler'
+import { questionType, schedule, skip } from './scheduler'
 import { makeProgress } from './testData'
 
 const TODAY = '2026-05-10'
@@ -27,8 +27,13 @@ describe('questionType', () => {
 
 describe('correct answer', () => {
   test('moves a new word to box 2', () => {
-    expect(answer(null, true)).toEqual(
-      makeProgress({ box: 2, dueDate: TOMORROW, lastSeen: TODAY }),
+    expect(answer(null, true, 'verb')).toEqual(
+      makeProgress({
+        box: 2,
+        dueDate: TOMORROW,
+        lastSeen: TODAY,
+        firstDay: { types: ['sentence'] },
+      }),
     )
   })
 
@@ -139,6 +144,100 @@ test('a word without mistakes is learned 14 days after its first answer', () => 
   }
 
   expect(answerDates).toEqual([TODAY, '2026-05-11', '2026-05-13', '2026-05-17', '2026-05-24'])
+})
+
+describe('first day of a new word', () => {
+  test.each<[PartOfSpeech, QuestionType[]]>([
+    ['noun', ['article', 'sentence']],
+    ['verb', ['sentence']],
+  ])('asks a %s with its other question types', (pos, types) => {
+    expect(answer(null, true, pos).firstDay).toEqual({ types })
+  })
+
+  test('moves the word to box 3 when all of them are correct', () => {
+    const afterArticle = answer(answer(null, true), true)
+    expect(afterArticle).toMatchObject({ box: 2, firstDay: { types: ['sentence'] } })
+
+    const done = answer(afterArticle, true)
+
+    expect(done).toEqual(makeProgress({ box: 3, dueDate: '2026-05-12', lastSeen: TODAY }))
+  })
+
+  test('ends with a wrong answer, which is counted for the type that was asked', () => {
+    const result = answer(answer(null, true), false)
+
+    expect(result).toEqual(
+      makeProgress({
+        box: 2,
+        dueDate: TOMORROW,
+        lapsed: true,
+        wrongCount: 1,
+        wrongByType: { meaning: 0, article: 1, sentence: 0 },
+        lastSeen: TODAY,
+      }),
+    )
+  })
+
+  test('is over on the next day', () => {
+    const result = schedule(answer(null, true), { pos: 'noun', correct: true, today: TOMORROW })
+
+    expect(result).toEqual(makeProgress({ box: 3, dueDate: '2026-05-13', lastSeen: TOMORROW }))
+  })
+
+  test('counts a mistake for the type that was asked when the day changed meanwhile', () => {
+    const first = answer(null, true)
+
+    const result = schedule(first, {
+      pos: 'noun',
+      correct: false,
+      today: TOMORROW,
+      type: 'article',
+    })
+
+    expect(result.wrongByType).toEqual({ meaning: 0, article: 1, sentence: 0 })
+  })
+
+  test('does not start after a wrong first answer', () => {
+    expect(answer(null, false).firstDay).toBeUndefined()
+  })
+
+  test('remembers that the word was learned from a set', () => {
+    const result = schedule(null, { pos: 'verb', correct: true, today: TODAY, extra: true })
+
+    expect(result.firstDay).toEqual({ types: ['sentence'], extra: true })
+  })
+})
+
+describe('skipped word', () => {
+  const skipped = () => skip(answer(null, true), TODAY)
+
+  test('is in box 4 and checked after a week, without further questions today', () => {
+    expect(skipped()).toEqual(
+      makeProgress({ box: 4, dueDate: '2026-05-17', lastSeen: TODAY, skipCheck: true }),
+    )
+  })
+
+  test('continues normally when the check is correct', () => {
+    const result = schedule(skipped(), { pos: 'noun', correct: true, today: '2026-05-17' })
+
+    expect(result).toEqual(
+      makeProgress({ box: 5, dueDate: '2026-05-24', lastSeen: '2026-05-17' }),
+    )
+  })
+
+  test('goes back to box 1 when the check is wrong', () => {
+    const result = schedule(skipped(), { pos: 'noun', correct: false, today: '2026-05-17' })
+
+    expect(result).toEqual(
+      makeProgress({
+        box: 1,
+        dueDate: '2026-05-18',
+        wrongCount: 1,
+        wrongByType: { meaning: 0, article: 0, sentence: 1 },
+        lastSeen: '2026-05-17',
+      }),
+    )
+  })
 })
 
 test('does not change the given progress', () => {

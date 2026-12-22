@@ -9,31 +9,34 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
-- [ ] **Practice modes:** besides the mixed daily session, each question type has its own practice mode that can be played at any time (see rules below).
-- [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word on the **same question type** and brings it back **tomorrow**; once answered correctly it returns to the box it was in. Every wrong answer is counted per word and per question type.
-- [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come only from open sets; the next set opens when 80% of the current set's words reach box 3. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
+- [ ] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
+- [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
+- [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come in route order, set after set; no set is locked. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
 - [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device.
-- [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the growing intervals and how sets open; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the same rules. The help page names the stages of a word (new, being learned, known well, learned). Neither shows box numbers.
+- [ ] **Word list:** all words asked so far, the last seen first, with a search and filters by stage and for the hard words.
+- [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
 
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
-- "Hard words" set built from the wrong-answer counters (v2: the counters are collected from day 1 so the data is there)
 - B1 vocabulary (v2, once A2 works in daily use)
 - Typing answers, audio / pronunciation, speech recognition
-- Streaks, points, badges, statistics charts
+- Streaks, points, badges, statistics charts (the box bars on the Bugün tab are the only chart)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed
 
 ## User flow
-1. The user opens Wortweg on the phone (installed to the home screen). The home screen shows today's work: "12 reviews + 10 new words" and a Start button.
-2. Due reviews come first, then new words from the open set(s).
-3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
+The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button for the settings in its header.
+
+1. The user opens Wortweg on the phone (installed to the home screen). The Bugün tab shows today's work with a Start button, and below it the five Leitner boxes with their intervals and word counts. Once the work is done it says so, with the number of reviews due the next day.
+2. Due reviews come first, then new words in route order, then the other question types of those new words.
+3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next. A new word that was answered correctly can also be skipped as already known.
 4. At the end a short summary: how many correct, how many come back tomorrow.
-5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
-6. On the Practice screen the user picks one question type and plays rounds of up to 10 questions, as often as they like.
-7. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
+5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
+6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
+7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
+8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export or import their progress and read the help page.
 
 ## Spaced repetition rules
 
@@ -46,20 +49,26 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 | 5 | 14 days | sentence | sentence |
 
 - A new word enters box 1 the first time it is asked.
+- **First day:** a new word that was answered correctly is asked again the same day with its other question types (nouns: article, then sentence; other words: sentence). If all are correct it moves to box 3, due in 2 days. A wrong one ends this and counts like any wrong answer. What is not answered by the end of the day is dropped.
+- **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days; this can be undone at once. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
-- Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow. Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
+- Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow (the check of a skipped word is the exception, see below). Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
-- A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order. When these are done, the user can ask for N more new words from open sets, as often as they like.
+- A day's session: all due reviews (oldest due first), then up to N new words in route order, then the open first-day questions.
+- Backlog: if more than 30 reviews are overdue (due before today), the day brings no new words.
+- Words from a set: the set page offers all of its new words, at any time. They do not count towards the daily goal and their open questions do not reopen the day. They are reviewed like any other word.
+- A session that runs past midnight keeps counting for the day it started, until 04:00.
 - Wrong options (distractors): two other words from the same set with the same part of speech; fall back to the whole list if the set has too few.
 
 ### Practice
 
-- There are three modes: meaning, article (nouns only) and sentence. A mode asks only its own question type, whatever box a word is in.
-- Practice uses words that were asked at least once in a daily session, including learned words. New words are introduced only by the daily session.
-- A round has 10 different words in random order, or fewer if fewer were asked so far.
-- Practice never changes stored data: not the box, the due date, the wrong-answer counters or the daily counters.
+- Modes: mixed, meaning, article (nouns only), sentence and hard words. A set page starts a mixed round with the words of that set. Mixed and hard rounds choose a question type for each word.
+- A hard word has at least one wrong answer and is not learned yet.
+- Practice uses words that were asked at least once, including learned words.
+- A round has 10 different words in random order, or fewer if fewer qualify.
+- Practice never changes the progress of a word or the daily counters. Only the result of the last finished round is stored.
 
-All of these rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`, `isSetUnlocked`) so they can be unit tested without the UI.
+All of these rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`) so they can be unit tested without the UI.
 
 ## Data model
 
@@ -73,9 +82,10 @@ Content rules:
 - Reference material is never committed. Only the words themselves (headword, article, plural) go into the repo; the grouping into sets is our own.
 
 ### Progress in `localStorage` (key `wortweg:v1`)
-- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`).
+- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped).
 - **Settings:** `newPerDay` (default 10).
-- **Daily state:** `date`, `newIntroducedToday`, `extraNewToday` (optional, new words allowed on top of the daily goal).
+- **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
+- **Daily state:** `date`, `newIntroducedToday`, `newPaused` (optional, the day brings no new words because of a backlog).
 - A `version` field allows migrations later.
 
 ### Data validation (runs in CI)
@@ -89,7 +99,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 ## Tech stack and rationale
 
 ### Option A: Vite + React + TypeScript, Cloudflare Workers (chosen)
-- **Framework:** React + TypeScript on Vite. No router library: four screens (Home/Session, Practice, Route, Settings) switched by state.
+- **Framework:** React + TypeScript on Vite. No router library: four tabs (Home, Practice, Words, Route), the settings and the sessions, switched by state.
 - **PWA:** `vite-plugin-pwa` (Workbox service worker, precaches the app and `words.json`).
 - **Storage:** `localStorage` behind a small `storage.ts` module (progress for ~1,000 words is well under 1 MB).
 - **Tests:** Vitest for the scheduler and data validation; React Testing Library for one session flow test.
@@ -98,7 +108,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 - **CD:** on merge to `main`, a GitHub Actions job deploys `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the Cloudflare API token lives in GitHub Actions secrets. Pull requests get a preview URL with `wrangler preview`.
 - **Repo:** one public GitHub repo `busecoban/wortweg` with an MIT licence for the code.
 - **Pros:** React has a mature ecosystem and strong testing support; Cloudflare Workers provides preview deployments for pull requests; static hosting is free and offline-friendly.
-- **Cons:** React is heavier than needed for four screens; `localStorage` is lost if the browser data is cleared, so progress can be exported as a backup.
+- **Cons:** React is heavier than needed for a few screens; `localStorage` is lost if the browser data is cleared, so progress can be exported as a backup.
 
 ### Option B: Vite + React + TypeScript, GitHub Pages
 - Same app, deployed with the official `actions/deploy-pages` workflow.
@@ -120,7 +130,7 @@ Development uses Claude Code with two subagents, defined in `.claude/agents/`: `
 - `main` is protected: a pull request cannot be merged unless CI (lint, typecheck, test, build) is green.
 - Merging to `main` deploys to `wortweg.busecoban.workers.dev` automatically; pull requests get a preview URL.
 - All collected A2 words are in `words.json` in themed sets, and the data validation test passes.
-- Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, set unlock at 80%, daily new word limit.
+- Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, new words in route order, daily new word limit.
 - On a phone, the app installs to the home screen and a full session works in airplane mode.
 - Article colours appear everywhere an article is shown.
 - README explains what it is, how to run it, how the pipeline works, with a screenshot.

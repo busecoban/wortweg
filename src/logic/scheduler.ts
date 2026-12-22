@@ -9,6 +9,24 @@ export interface Answer {
   pos: PartOfSpeech
   correct: boolean
   today: LocalDate
+  /** The answer belongs to words learned from a set, not to the daily task. */
+  extra?: boolean
+  /** The type that was asked; needed if the day changed while the question was open. */
+  type?: QuestionType
+}
+
+/** A skipped word is checked once in this box. */
+const SKIP_BOX: Box = 4
+const SKIP_CHECK_DAYS = 7
+
+/** The question types a new word is asked with on its first day, after its meaning. */
+export function firstDayTypes(pos: PartOfSpeech): QuestionType[] {
+  return pos === 'noun' ? ['article', 'sentence'] : ['sentence']
+}
+
+/** The question types of a first day that are still open. They end with the day. */
+export function getOpenTypes(entry: WordProgress, today: LocalDate): QuestionType[] {
+  return entry.lastSeen === today ? (entry.firstDay?.types ?? []) : []
 }
 
 /** Selects the question type; only nouns have article questions. */
@@ -19,23 +37,32 @@ export function questionType(box: Box, pos: PartOfSpeech): QuestionType {
 }
 
 /** Returns the progress after an answer. `null` means the word is asked for the first time. */
-export function schedule(
-  progress: WordProgress | null,
-  { pos, correct, today }: Answer,
-): WordProgress {
-  const current = progress ?? createProgress(today)
+export function schedule(progress: WordProgress | null, answer: Answer): WordProgress {
+  const { pos, correct, today, extra } = answer
+  const previous = progress ?? createProgress(today)
+  const openTypes = progress ? getOpenTypes(progress, today) : []
+  const { firstDay, skipCheck, ...current } = previous
   const { box, lapsed } = current
 
   if (!correct) {
-    const type = questionType(box, pos)
+    const type = answer.type ?? openTypes[0] ?? questionType(box, pos)
     return {
       ...current,
+      // Only the check of a skipped word moves a word down.
+      box: skipCheck ? 1 : box,
       dueDate: addDays(today, 1),
-      lapsed: true,
+      lapsed: !skipCheck,
       wrongCount: current.wrongCount + 1,
       wrongByType: { ...current.wrongByType, [type]: current.wrongByType[type] + 1 },
       lastSeen: today,
     }
+  }
+
+  // A later question of the first day. The last one moves the word to the next box.
+  if (openTypes.length > 0) {
+    const types = openTypes.slice(1)
+    if (types.length > 0) return { ...current, firstDay: { ...firstDay, types } }
+    return { ...current, box: (box + 1) as Box, dueDate: addDays(today, INTERVALS[box]) }
   }
 
   const isLearned = box === LAST_BOX && !lapsed
@@ -47,6 +74,21 @@ export function schedule(
     lapsed: false,
     learned: isLearned,
     lastSeen: today,
+    ...(!progress && { firstDay: { types: firstDayTypes(pos), ...(extra && { extra }) } }),
+  }
+}
+
+/** The progress of a new word that the user already knows. It is checked after a week. */
+export function skip(progress: WordProgress, today: LocalDate): WordProgress {
+  return {
+    box: SKIP_BOX,
+    dueDate: addDays(today, SKIP_CHECK_DAYS),
+    lapsed: false,
+    learned: false,
+    wrongCount: progress.wrongCount,
+    wrongByType: progress.wrongByType,
+    lastSeen: today,
+    skipCheck: true,
   }
 }
 

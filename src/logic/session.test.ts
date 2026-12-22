@@ -1,15 +1,16 @@
 import { describe, expect, test } from 'vitest'
-import type { Box, Word } from '../types'
-import { schedule } from './scheduler'
+import type { Box, Word, WordProgress } from '../types'
 import {
-  allowMoreNewWords,
+  countDueReviews,
+  countQuestions,
+  getFollowUps,
   getSetState,
-  isSetUnlocked,
+  isNewWordsPaused,
   pickSession,
   type ProgressById,
   type SessionInput,
 } from './session'
-import { makeProgress, makeVocabulary } from './testData'
+import { makeProgress, makeVocabulary, makeWord } from './testData'
 
 const TODAY = '2026-05-10'
 const YESTERDAY = '2026-05-09'
@@ -38,46 +39,6 @@ function pick(changes: Partial<SessionInput> = {}) {
   return { reviews: ids(reviews), newWords: ids(newWords) }
 }
 
-describe('isSetUnlocked', () => {
-  const vocabulary = makeVocabulary({ a: 20, b: 5, c: 5 })
-
-  test('opens only the first set at the start', () => {
-    expect(vocabulary.sets.map((set) => isSetUnlocked(set.id, vocabulary, {}))).toEqual([
-      true,
-      false,
-      false,
-    ])
-  })
-
-  test.each([
-    [15, false],
-    [16, true],
-    [17, true],
-  ])('with %i of 20 words in box 3 the next set is open: %s', (count, expected) => {
-    expect(isSetUnlocked('b', vocabulary, advance('a', count))).toBe(expected)
-  })
-
-  test('counts words above box 3 but not words in box 2', () => {
-    expect(isSetUnlocked('b', vocabulary, advance('a', 20, 2))).toBe(false)
-    expect(isSetUnlocked('b', vocabulary, advance('a', 16, 5))).toBe(true)
-  })
-
-  test('depends only on the previous set', () => {
-    expect(isSetUnlocked('c', vocabulary, advance('a', 20))).toBe(false)
-  })
-
-  test('follows the order field, not the position in the list', () => {
-    const reversed = { ...vocabulary, sets: [...vocabulary.sets].reverse() }
-
-    expect(isSetUnlocked('a', reversed, {})).toBe(true)
-    expect(isSetUnlocked('c', reversed, {})).toBe(false)
-  })
-
-  test('is false for an unknown set', () => {
-    expect(isSetUnlocked('unknown', vocabulary, {})).toBe(false)
-  })
-})
-
 describe('reviews', () => {
   test('are due today or earlier, oldest first', () => {
     const progress = {
@@ -104,15 +65,17 @@ describe('reviews', () => {
 })
 
 describe('new words', () => {
-  test('come from open sets in route order', () => {
+  test('come in route order', () => {
     const vocabulary = makeVocabulary({ a: 5, b: 5, c: 5 })
     vocabulary.sets.reverse()
 
     expect(pick({ vocabulary, progress: advance('a', 4) }).newWords).toEqual(['a5', 'b1', 'b2'])
   })
 
-  test('never come from a locked set', () => {
-    expect(pick({ newPerDay: 20 }).newWords).toEqual(['a1', 'a2', 'a3', 'a4', 'a5'])
+  test('continue with the next set when one runs out, whatever its boxes', () => {
+    const progress = advance('a', 4, 1)
+
+    expect(pick({ progress }).newWords).toEqual(['a5', 'b1', 'b2'])
   })
 
   test.each([
@@ -132,42 +95,6 @@ describe('new words', () => {
 
     expect(pick({ daily }).newWords).toHaveLength(3)
   })
-
-  test('are available again when more are allowed', () => {
-    const vocabulary = makeVocabulary({ a: 20 })
-    const first = allowMoreNewWords({ date: TODAY, newIntroducedToday: 3 }, TODAY)
-    expect(pick({ vocabulary, daily: first }).newWords).toHaveLength(3)
-
-    const second = allowMoreNewWords({ ...first, newIntroducedToday: 6 }, TODAY)
-    expect(pick({ vocabulary, daily: { ...first, newIntroducedToday: 6 } }).newWords).toEqual([])
-    expect(pick({ vocabulary, daily: second }).newWords).toHaveLength(3)
-  })
-
-  test('are limited to the daily goal again on the next day', () => {
-    const daily = { date: YESTERDAY, newIntroducedToday: 6, extraNewToday: 3 }
-
-    expect(pick({ daily }).newWords).toHaveLength(3)
-    expect(allowMoreNewWords(daily, TODAY)).toEqual({
-      date: TODAY,
-      newIntroducedToday: 0,
-      extraNewToday: 0,
-    })
-  })
-
-  test("include a set that was unlocked by the same day's reviews", () => {
-    const progress: ProgressById = {
-      ...advance('a', 5),
-      a4: makeProgress({ box: 2 }),
-      a5: makeProgress({ box: 2 }),
-    }
-    const before = pick({ progress })
-    for (const id of before.reviews) {
-      progress[id] = schedule(progress[id], { pos: 'verb', correct: true, today: TODAY })
-    }
-
-    expect(before).toEqual({ reviews: ['a4', 'a5'], newWords: [] })
-    expect(pick({ progress })).toEqual({ reviews: [], newWords: ['b1', 'b2', 'b3'] })
-  })
 })
 
 test('the session is empty when nothing is due and the limit is reached', () => {
@@ -177,12 +104,96 @@ test('the session is empty when nothing is due and the limit is reached', () => 
 })
 
 test.each([
-  [0, ['open', 'locked', 'locked']],
-  [4, ['open', 'open', 'locked']],
-  [5, ['finished', 'open', 'locked']],
-])('getSetState with %i of 5 words in box 3 of the first set', (count, expected) => {
-  const vocabulary = makeVocabulary({ a: 5, b: 5, c: 5 })
-  const progress = advance('a', count)
+  [1, 1, ['started', 'new']],
+  [4, 3, ['started', 'new']],
+  [5, 3, ['finished', 'new']],
+] as const)('getSetState with %i of 5 words of the first set in box %i', (count, box, expected) => {
+  const vocabulary = makeVocabulary({ a: 5, b: 5 })
+  const progress = advance('a', count, box)
 
   expect(vocabulary.sets.map((set) => getSetState(set.id, vocabulary, progress))).toEqual(expected)
+})
+
+describe('follow-ups of the first day', () => {
+  const firstDay = (changes: Partial<WordProgress> = {}) =>
+    makeProgress({ box: 2, dueDate: '2026-05-11', lastSeen: TODAY, ...changes })
+  const vocabulary = makeVocabulary({ a: 3 })
+
+  test('come with the most open question types first', () => {
+    const progress = {
+      a1: firstDay({ firstDay: { types: ['sentence'] } }),
+      a2: firstDay({ firstDay: { types: ['article', 'sentence'] } }),
+      a3: firstDay({ firstDay: { types: [] } }),
+    }
+
+    expect(ids(getFollowUps(vocabulary.words, progress, TODAY))).toEqual(['a2', 'a1'])
+  })
+
+  test('end with the day', () => {
+    const progress = { a1: firstDay({ lastSeen: YESTERDAY, firstDay: { types: ['sentence'] } }) }
+
+    expect(getFollowUps(vocabulary.words, progress, TODAY)).toEqual([])
+  })
+
+  test('of words learned from a set are not part of the daily task', () => {
+    const progress = { a1: firstDay({ firstDay: { types: ['sentence'], extra: true } }) }
+    const daily = { date: TODAY, newIntroducedToday: 3 }
+    const session = pickSession({ vocabulary, progress, daily, newPerDay: 3, today: TODAY })
+
+    expect(session.followUps).toEqual([])
+  })
+
+  test('count as one question for each open type, a new word as one per type it has', () => {
+    const noun = makeWord('n', { pos: 'noun', article: 'das' })
+    const verb = makeWord('v')
+    const seen = makeWord('s')
+    const open = makeWord('o')
+    const progress = {
+      s: makeProgress(),
+      o: firstDay({ firstDay: { types: ['article', 'sentence'] } }),
+    }
+
+    expect(countQuestions([noun, verb, seen, open], progress, TODAY)).toBe(3 + 2 + 1 + 2)
+    // An unfinished first day of yesterday is an ordinary review.
+    expect(countQuestions([open], progress, '2026-05-11')).toBe(1)
+  })
+})
+
+describe('backlog', () => {
+  const daily = { date: TODAY, newIntroducedToday: 0 }
+
+  /** Progress of this many words that were all due on the same day. */
+  const due = (count: number, dueDate: string): ProgressById =>
+    Object.fromEntries(
+      Array.from({ length: count }, (_, index) => [`x${index}`, makeProgress({ dueDate })]),
+    )
+
+  test.each([
+    [30, false],
+    [31, true],
+  ])('with %i overdue reviews the new words are paused: %s', (count, expected) => {
+    expect(isNewWordsPaused(due(count, YESTERDAY), daily, TODAY)).toBe(expected)
+    expect(pick({ progress: due(count, YESTERDAY) }).newWords).toHaveLength(expected ? 0 : 3)
+  })
+
+  test('ignores reviews that are due today', () => {
+    expect(isNewWordsPaused(due(50, TODAY), daily, TODAY)).toBe(false)
+  })
+
+  test('keeps the day without new words after the reviews were answered', () => {
+    expect(isNewWordsPaused({}, { ...daily, newPaused: true }, TODAY)).toBe(true)
+    expect(isNewWordsPaused({}, { date: YESTERDAY, newIntroducedToday: 0, newPaused: true }, TODAY))
+      .toBe(false)
+  })
+
+  test('counts the reviews that are due by a day, without learned words', () => {
+    const progress = {
+      a1: makeProgress({ dueDate: YESTERDAY }),
+      a2: makeProgress({ dueDate: '2026-05-11' }),
+      a3: makeProgress({ dueDate: '2026-05-12' }),
+      a4: makeProgress({ dueDate: YESTERDAY, learned: true }),
+    }
+
+    expect(countDueReviews(progress, '2026-05-11')).toBe(2)
+  })
 })

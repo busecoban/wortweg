@@ -3,6 +3,7 @@ import { NEW_PER_DAY_OPTIONS, type StoredData } from '../storage'
 import type { Article, LocalDate } from '../types'
 import { Backup } from './Backup'
 import { HowItWorks } from './HowItWorks'
+import { BackIcon } from './icons'
 import { ArticleLabel } from './WordLabel'
 
 const ARTICLE_COLOURS: [Article, string][] = [
@@ -16,12 +17,17 @@ interface SettingsScreenProps {
   today: LocalDate
   /** Returns whether the new data was saved. */
   onChange: (data: StoredData) => boolean
+  onClose: () => void
 }
 
-export function SettingsScreen({ data, today, onChange }: SettingsScreenProps) {
+export function SettingsScreen({ data, today, onChange, onClose }: SettingsScreenProps) {
   const [isHelpOpen, setIsHelpOpen] = useState(false)
   const helpButton = useRef<HTMLButtonElement>(null)
   const wasHelpOpen = useRef(false)
+  const heading = useRef<HTMLHeadingElement>(null)
+
+  // The button that opened the settings is gone.
+  useEffect(() => heading.current?.focus(), [])
 
   // The button that opened the help page gets the focus back.
   useEffect(() => {
@@ -35,8 +41,13 @@ export function SettingsScreen({ data, today, onChange }: SettingsScreenProps) {
 
   return (
     <main>
-      <header className="screen-header">
-        <h1>Ayarlar</h1>
+      <header className="screen-header screen-header-back">
+        <button type="button" className="icon-button" aria-label="Geri" onClick={onClose}>
+          <BackIcon />
+        </button>
+        <h1 ref={heading} tabIndex={-1}>
+          Ayarlar
+        </h1>
       </header>
 
       <button

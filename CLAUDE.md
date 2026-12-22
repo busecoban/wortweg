@@ -9,7 +9,7 @@ Wortweg ("word path") is a mobile-first, offline PWA for learning German A2 voca
 PLAN.md lists the implementation steps; the first unchecked step is the current one.
 
 ### Planned stack (from SPEC.md)
-- Vite + React + TypeScript; no router library (four screens switched by state)
+- Vite + React + TypeScript; no router library (four tabs, settings and sessions switched by state)
 - `vite-plugin-pwa` for the service worker, offline precache and installability
 - Progress and settings in `localStorage` (key `wortweg:v1`) behind `src/storage.ts`; call `navigator.storage.persist()`
 - Word data: `src/data/words.json`, generated once and committed
@@ -18,8 +18,8 @@ PLAN.md lists the implementation steps; the first unchecked step is the current 
 - CD: on merge to `main`, deploy `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the API token lives in GitHub Actions secrets
 
 ### Key constraints
-- Scheduling rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`, `isSetUnlocked`) with unit tests. Dates are local calendar days (`YYYY-MM-DD`), never 24-hour periods.
-- A wrong answer never moves a word down a box: same box, same question type, due tomorrow, `lapsed = true`, counters go up.
+- Scheduling rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`) with unit tests. Dates are local calendar days (`YYYY-MM-DD`), never 24-hour periods.
+- A wrong answer does not move a word down a box: same box, due tomorrow, `lapsed = true`, counters go up. The one exception is the check of a skipped word, which goes back to box 1.
 - Article questions are for nouns only; other words go from meaning straight to sentence questions.
 - Sentence gaps take the word in its dictionary form (noun without article, verb in the infinitive) so the options never give the answer away.
 - Never commit anything from `source/` (local reference material and tools). Only the words themselves (headword, article, plural) go into the repo. Example sentences, Turkish meanings and the grouping into sets are our own.
