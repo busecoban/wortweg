@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react'
+import { type ReactNode, useEffect, useRef } from 'react'
 import type { Word } from '../types'
 import { Segments } from './Segments'
 import { WordLabel } from './WordLabel'
@@ -15,6 +15,8 @@ interface SummaryProps {
   listTitle: string
   listWords: Word[]
   onClose: () => void
+  /** Shown above the summary. */
+  notice?: ReactNode
   /** Adds a button that starts another round. */
   onRestart?: () => void
 }
@@ -25,6 +27,7 @@ export function Summary({
   listTitle,
   listWords,
   onClose,
+  notice,
   onRestart,
 }: SummaryProps) {
   const heading = useRef<HTMLHeadingElement>(null)
@@ -35,6 +38,7 @@ export function Summary({
 
   return (
     <main>
+      {notice}
       <div className="summary-result">
         <h1 ref={heading} className="overline" tabIndex={-1}>
           {title}

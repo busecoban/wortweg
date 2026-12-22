@@ -566,15 +566,22 @@ main:has(+ .navigation) {
   gap: 10px;
 }
 
-.skipped-note {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
+/* Takes back the gap of the column while there is nothing to say. */
+.skip-notice-region:empty {
+  margin-bottom: -20px;
 }
 
-.skipped-note p {
-  color: var(--text-secondary);
-  font-size: 15px;
+.skip-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding-block: 4px;
+  font-size: 14px;
+}
+
+.skip-notice p {
+  padding-block: 8px;
 }
 
 /* Practice screen */

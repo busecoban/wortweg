@@ -390,16 +390,58 @@ describe('session', () => {
     answer(true)
 
     click('Bunu zaten biliyorum')
-    expect(screen.getByRole('heading', { name: 'Kutu 4’e geçti' })).toBeInTheDocument()
+    // No page in between: the last word leads straight to the summary.
+    expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+    expect(screen.getByText(/Kutu 4’e geçti/)).toBeInTheDocument()
     expect(loadData(today).progress.a1).toMatchObject({ box: 4, dueDate: '2026-05-17' })
 
-    click('Geri al, normal öğreneyim')
+    click('Geri al')
     expect(loadData(today).progress.a1).toMatchObject({ box: 2, dueDate: '2026-05-11' })
+    // The word is asked again.
+    expect(screen.getByRole('region', { name: 'Soru' })).toBeInTheDocument()
+    expect(screen.getByText(/geri alındı/)).toBeInTheDocument()
 
-    click('Bunu zaten biliyorum')
+    answerSentence('a1')
     click('Devam')
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
     expect(screen.queryByText(/Yarın tekrar gelecek/)).not.toBeInTheDocument()
+  })
+
+  test('shows the next card at once after a skip', () => {
+    store({ daily: { date: today, newIntroducedToday: 8 } })
+    renderApp()
+    click('Başla')
+    const first = answer(true)
+
+    click('Bunu zaten biliyorum')
+
+    expect(screen.getByRole('heading').textContent).not.toContain(`de-${first}`)
+    expect(screen.getByText(/Kutu 4’e geçti/)).toBeInTheDocument()
+
+    answer(true)
+    click('Devam')
+
+    expect(screen.queryByText(/Kutu 4’e geçti/)).not.toBeInTheDocument()
+  })
+
+  test('takes a skip back while the next card is open and asks the word again', () => {
+    store({ daily: { date: today, newIntroducedToday: 8 } })
+    renderApp()
+    click('Başla')
+    const first = answer(true)
+    click('Bunu zaten biliyorum')
+    const next = screen.getByRole('heading').textContent
+
+    click('Geri al')
+
+    expect(screen.getByRole('heading').textContent).toBe(next)
+    expect(loadData(today).progress[first]).toMatchObject({ box: 2, dueDate: '2026-05-11' })
+
+    answer(true)
+    click('Devam')
+    // The other new word is done; its second question and the skipped word's are still open.
+    answerSentence(first)
+    expect(loadData(today).progress[first].box).toBe(3)
   })
 
   test('offers no skip after a wrong answer or for a review', () => {
