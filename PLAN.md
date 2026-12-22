@@ -33,6 +33,17 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 16: New app structure](#step-16-new-app-structure)
 - [x] [Step 17: Reset progress](#step-17-reset-progress)
 
+**More vocabulary**
+- [ ] [Step 18: A1 words](#step-18-a1-words)
+- [ ] [Step 19: B1 word collection](#step-19-b1-word-collection)
+- [ ] [Step 20: Levels in the route](#step-20-levels-in-the-route)
+- [ ] [Step 21: B1 content](#step-21-b1-content)
+
+**Design follow-ups**
+- [ ] [Step 22: Bottom bar](#step-22-bottom-bar)
+- [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
+- [ ] [Step 24: Placement test](#step-24-placement-test)
+
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
 ## Development workflow
@@ -418,6 +429,117 @@ Start over without clearing the browser data.
 
 **Acceptance criteria**
 - Nothing is deleted without the confirmation.
+
+### Step 18: A1 words
+
+A1 and A2 are one level. The app already has most A1 words; add the missing ones to the matching sets.
+
+**Scope**
+- About 45 content words with Turkish meanings, original sentences and translations
+- A set that would pass 25 words is split
+- Pronouns, articles and possessives are left out, because a three-option card does not teach them
+
+**Acceptance criteria**
+- `words.json` passes validation, and ids and stored progress of existing words are unchanged.
+
+### Step 19: B1 word collection
+
+Collect the B1 words that the app does not have yet, with their articles, plurals and parts of speech. As in step 3, the working list and its tools stay on the local machine.
+
+**Scope**
+- A local working list in the ignored `source/` directory, without the words already in `words.json`
+- A report of the entries that need a manual decision, such as a second meaning of an A2 word
+
+**Acceptance criteria**
+- The working list is complete, and a random sample has been checked.
+- Nothing from `source/` is committed.
+
+### Step 20: Levels in the route
+
+Let the app tell A1–A2 and B1 sets apart, before any B1 content exists.
+
+**Scope**
+- `level` on every set, checked by the data validation test
+- The route shows a heading for each level that has sets
+- The set catalogue gets the B1 sets after the A1–A2 sets
+
+**Tests**
+- Validation of `level`, route headings, new words cross from the last A1–A2 set into the first B1 set
+
+**Acceptance criteria**
+- Ids and stored progress of A2 words are unchanged.
+
+### Step 21: B1 content
+
+Write the B1 sets in batches, in route order. Every merged batch holds complete sets only, so the app can ship after each one.
+
+**Scope**
+- About 80 sets with Turkish meanings, original sentences and translations
+- A size check of the offline cache after the first batch and at the end
+
+**Acceptance criteria**
+- `words.json` passes validation after every batch.
+- A sample of each batch has been reviewed manually.
+
+### Step 22: Bottom bar
+
+The approved redesign of the four tabs. It does not depend on the B1 steps and can be done first.
+
+**Scope**
+- A calendar with a tick as the Bugün icon
+- A thin line above the active tab and a bold label, so the state does not rely on colour
+- A badge on Bugün with the cards left today, gone when the day is done; not red, which is the colour of *die*
+- 24 px icons, 58 px touch targets, space for the home indicator
+
+**Tests**
+- The badge shows the open cards and disappears when none are left
+
+**Acceptance criteria**
+- The badge count matches the count on the Bugün screen.
+
+### Step 23: Reading words aloud
+
+A setting that pronounces the German word when its question opens.
+
+**Scope**
+- The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
+- A switch in the settings, stored with the other settings and in the backup file
+- A question must not give its answer away: the article and sentence questions speak only after the answer
+
+**Tests**
+- Speaks only when the setting is on, and not the answer of an open question
+
+**Acceptance criteria**
+- Stored data from earlier versions loads unchanged.
+
+### Step 24: Placement test
+
+Start where the user already is, instead of at the first set. It needs the B1 content of step 21.
+
+**Scope**
+- The last introduction page offers to start at A1–A2, take the test or start at B1; the test can be repeated from the settings
+- 30 meaning questions, one per set from easy to hard, with a "Bilmiyorum" button
+- The result starts new words at B1 if most A1–A2 answers are right, else at the first A1–A2 set with mistakes
+- Only words answered correctly go to box 4; the others are not added in bulk, which would flood the reviews
+
+**Tests**
+- Choice of the test words and of the starting point
+
+**Acceptance criteria**
+- Progress of words that were not asked does not change.
+
+## Open decisions
+
+Drawn in the design file, not approved yet. Nothing here is planned work.
+
+- **B1 screens:** A1–A2 and B1 tabs on the route, opening on the current level, with the number of words a B1 set takes over from A1–A2; those words listed apart on a B1 set page; a level tag on each row of the word list, without a level filter; the current level and a progress bar per level on Bugün; a one-time screen when A1–A2 is finished. Practice does not change. Step 20 plans level headings; tabs would replace them.
+- **Grouped settings:** learning, questions, data and help groups, including a level setting.
+
+## Later
+
+Ideas that are not scheduled and are not to be built yet.
+
+- **Daily reminder:** a setting that reminds the user once a day. A web app cannot schedule a notification while it is closed; it needs web push sent by a server part, which the app does not have yet. On iOS it works only for the installed app.
 
 ## Out of scope
 

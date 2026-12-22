@@ -1,7 +1,7 @@
 # Wortweg
 
 ## Goal
-A mobile-first, offline PWA for learning German A2 vocabulary (word, article, plural and meaning) through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
+A mobile-first, offline PWA for learning German vocabulary (word, article, plural and meaning), first at A1–A2 and then at B1, through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
 - [ ] **Three question types:** every card is a 3-option multiple choice question, and the app checks the answer:
@@ -19,12 +19,26 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
-- B1 vocabulary (v2, once A2 works in daily use)
-- Typing answers, audio / pronunciation, speech recognition
+- Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
 - Streaks, points, badges, statistics charts (the box bars on the Bugün tab are the only chart)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed
+
+## More vocabulary (planned)
+A1 and A2 are one level, called A1–A2. The A1 words that the app does not have yet go into the matching sets; pronouns, articles and possessives are left out.
+
+B1 is the next level. It continues the route; it is not a separate mode.
+
+- **Only new words:** the B1 list repeats most of A2. A word that is already in the app is not added again, so it keeps its id and its progress.
+- **Route:** B1 sets come after the last A1–A2 set, under their own heading. New words follow the route order, so the daily task reaches B1 when A1–A2 is finished. Every set is open, so a B1 set can be learned earlier from its page.
+- **Sets:** each set gets a `level` (`A1–A2` or `B1`). Set size and validation rules stay the same.
+- **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
+- **Size:** roughly 1,500-1,700 new words (an automatic estimate), or about 80 sets, on top of 1,384 A2 words in 63 sets.
+- **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
+- **Not decided:** how the route and the word list show the two levels (see the open decisions in [PLAN.md](PLAN.md#open-decisions)).
+
+Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## User flow
 The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button for the settings in its header.
