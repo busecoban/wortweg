@@ -615,10 +615,10 @@ Keep progress across devices with Firebase, without requiring an account.
 - A signed-in user can sign out and can delete the account together with the stored data
 - A privacy text says what is stored and where
 - The content security policy allows only the hosts that sign-in and sync need
-- To decide before coding: what happens when a device and the account both have progress
+- When a device and the account both have progress at sign-in, the app asks which one to keep, showing the number of words and the last day studied of each; the two are not merged. If only one has progress, it is used without a question
 
 **Tests**
-- Merging of local and stored progress, use without an account, account deletion
+- Choosing the device or the account when both have progress, no question when only one has, use without an account, account deletion
 - Security rules: a user can read and write only their own data
 
 **Acceptance criteria**
