@@ -1,4 +1,4 @@
-// Checks that the build in `dist/` can be installed and works offline.
+// Checks that the build in `dist/` can be installed, works offline and has its security headers.
 import assert from 'node:assert/strict'
 import { existsSync, readdirSync, readFileSync } from 'node:fs'
 import { join } from 'node:path'
@@ -19,6 +19,24 @@ for (const size of ['192x192', '512x512']) {
   )
 }
 for (const { src } of manifest.icons) assert.ok(existsSync(join(DIST, src)), `${src} is missing`)
+
+// Cloudflare applies the headers in this file to every response.
+const headers = read('_headers')
+assert.match(headers, /^\/\*$/m, 'The security headers do not apply to every path')
+const policy = headers.match(/^ {2}Content-Security-Policy: (.+)$/m)?.[1]
+assert.ok(policy, 'The content security policy is missing')
+for (const directive of ["default-src 'none'", "script-src 'self'", "frame-ancestors 'none'"]) {
+  assert.ok(policy.split('; ').includes(directive), `The policy does not contain ${directive}`)
+}
+assert.doesNotMatch(policy, /unsafe-/, 'The policy allows inline or evaluated code')
+for (const header of [
+  'X-Content-Type-Options: nosniff',
+  'X-Frame-Options: DENY',
+  'Referrer-Policy: no-referrer',
+  'Permissions-Policy: camera=(), microphone=(), geolocation=()',
+]) {
+  assert.ok(headers.split('\n').includes(`  ${header}`), `The header "${header}" is missing`)
+}
 
 const serviceWorker = read('sw.js')
 const assets = readdirSync(join(DIST, 'assets')).map((file) => `assets/${file}`)

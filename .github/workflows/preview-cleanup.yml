@@ -1,0 +1,40 @@
+name: Preview cleanup
+
+# Deletes the preview site of a pull request when it is merged or closed.
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+
+jobs:
+  delete-preview:
+    # The same pull requests that get a preview in ci.yml.
+    if: >-
+      github.event.pull_request.head.repo.full_name == github.repository &&
+      github.event.pull_request.user.login != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # The same group as the deploy job, so that a deploy that has started finishes first.
+    # Closing a pull request while its CI still runs can leave a preview behind.
+    concurrency: deploy-${{ github.event.pull_request.number }}
+    environment:
+      name: preview
+      deployment: false
+    steps:
+      # This job can read the Cloudflare token, so it uses the reviewed code from main.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+      - run: npm ci --ignore-scripts
+      - name: Delete the preview
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+        run: npx wrangler preview delete --name "pr-$PR_NUMBER" --skip-confirmation
