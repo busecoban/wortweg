@@ -20,7 +20,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 ## Out of scope
 - Sync between devices, accounts, login (v2: progress stays on the device)
 - Typing answers, recorded audio, speech recognition (reading words aloud with the voice of the device is planned, see [PLAN.md](PLAN.md#step-23-reading-words-aloud))
-- Streaks, points, badges, statistics charts (the box bars on the Bugün tab are the only chart)
+- Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). A weekly goal and word milestones are planned, see [PLAN.md](PLAN.md#step-26-studied-days-and-weekly-goal)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no backend)
 - Calling an AI API at runtime: all content is generated once and committed
@@ -34,11 +34,16 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Route:** B1 sets come after the last A1–A2 set, under their own heading. New words follow the route order, so the daily task reaches B1 when A1–A2 is finished. Every set is open, so a B1 set can be learned earlier from its page.
 - **Sets:** each set gets a `level` (`A1–A2` or `B1`). Set size and validation rules stay the same.
 - **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
-- **Size:** roughly 1,500-1,700 new words (an automatic estimate), or about 80 sets, on top of 1,384 A2 words in 63 sets.
+- **Size:** roughly 1,500-1,700 new words (an automatic estimate), or about 80 sets, on top of 1,427 A1–A2 words in 63 sets.
 - **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
 - **Not decided:** how the route and the word list show the two levels (see the open decisions in [PLAN.md](PLAN.md#open-decisions)).
 
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
+
+## More ways to learn (planned)
+- **Reverse question:** the Turkish meaning is shown and the German word is chosen from three options.
+- **Weekly goal:** 5 studied days a week; a missed day resets nothing.
+- **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
 
 ## User flow
 The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button for the settings in its header.

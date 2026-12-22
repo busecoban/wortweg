@@ -45,7 +45,8 @@ export function RepeatIcon() {
 export function TodayIcon() {
   return (
     <Icon>
-      <path d="M4 7h16M4 12h16M4 17h10" />
+      <rect x="4" y="5" width="16" height="15" rx="3" />
+      <path d="M8 3v4M16 3v4M4 10h16M9 15l2 2 4-4" />
     </Icon>
   )
 }

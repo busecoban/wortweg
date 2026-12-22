@@ -51,7 +51,10 @@
       { "id": "umziehen", "de": "umziehen", "article": null, "plural": null, "pos": "verb" },
       { "id": "gross", "de": "groß", "article": null, "plural": null, "pos": "adj" },
       { "id": "klein", "de": "klein", "article": null, "plural": null, "pos": "adj" },
-      { "id": "hell", "de": "hell", "article": null, "plural": null, "pos": "adj" }
+      { "id": "hell", "de": "hell", "article": null, "plural": null, "pos": "adj" },
+      { "id": "apartment", "de": "Apartment", "article": "das", "plural": "Apartments", "pos": "noun" },
+      { "id": "blick", "de": "Blick", "article": "der", "plural": "Blicke", "pos": "noun" },
+      { "id": "einzelzimmer", "de": "Einzelzimmer", "article": "das", "plural": "Einzelzimmer", "pos": "noun" }
     ]
   },
   {
@@ -78,7 +81,9 @@
       { "id": "schmecken", "de": "schmecken", "article": null, "plural": null, "pos": "verb" },
       { "id": "frisch", "de": "frisch", "article": null, "plural": null, "pos": "adj" },
       { "id": "suess", "de": "süß", "article": null, "plural": null, "pos": "adj" },
-      { "id": "scharf", "de": "scharf", "article": null, "plural": null, "pos": "adj" }
+      { "id": "scharf", "de": "scharf", "article": null, "plural": null, "pos": "adj" },
+      { "id": "appetit", "de": "Appetit", "article": "der", "plural": null, "pos": "noun" },
+      { "id": "schinken", "de": "Schinken", "article": "der", "plural": "Schinken", "pos": "noun" }
     ]
   },
   {
@@ -195,7 +200,10 @@
       { "id": "anmelden", "de": "anmelden", "article": null, "plural": null, "pos": "verb" },
       { "id": "geboren", "de": "geboren", "article": null, "plural": null, "pos": "adj" },
       { "id": "maennlich", "de": "männlich", "article": null, "plural": null, "pos": "adj" },
-      { "id": "weiblich", "de": "weiblich", "article": null, "plural": null, "pos": "adj" }
+      { "id": "weiblich", "de": "weiblich", "article": null, "plural": null, "pos": "adj" },
+      { "id": "familienstand", "de": "Familienstand", "article": "der", "plural": null, "pos": "noun" },
+      { "id": "gestorben", "de": "gestorben", "article": null, "plural": null, "pos": "adj" },
+      { "id": "vorwahl", "de": "Vorwahl", "article": "die", "plural": "Vorwahlen", "pos": "noun" }
     ]
   },
   {
@@ -369,7 +377,9 @@
       { "id": "kosten", "de": "kosten", "article": null, "plural": null, "pos": "verb" },
       { "id": "billig", "de": "billig", "article": null, "plural": null, "pos": "adj" },
       { "id": "teuer", "de": "teuer", "article": null, "plural": null, "pos": "adj" },
-      { "id": "kostenlos", "de": "kostenlos", "article": null, "plural": null, "pos": "adj" }
+      { "id": "kostenlos", "de": "kostenlos", "article": null, "plural": null, "pos": "adj" },
+      { "id": "geschlossen", "de": "geschlossen", "article": null, "plural": null, "pos": "adj" },
+      { "id": "geoeffnet", "de": "geöffnet", "article": null, "plural": null, "pos": "adj" }
     ]
   },
   {
@@ -397,7 +407,10 @@
       { "id": "enden", "de": "enden", "article": null, "plural": null, "pos": "verb" },
       { "id": "wach", "de": "wach", "article": null, "plural": null, "pos": "adj" },
       { "id": "eilig", "de": "eilig", "article": null, "plural": null, "pos": "adj" },
-      { "id": "besetzt", "de": "besetzt", "article": null, "plural": null, "pos": "adj" }
+      { "id": "besetzt", "de": "besetzt", "article": null, "plural": null, "pos": "adj" },
+      { "id": "mitkommen", "de": "mitkommen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "mitmachen", "de": "mitmachen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "mitnehmen", "de": "mitnehmen", "article": null, "plural": null, "pos": "verb" }
     ]
   },
   {
@@ -480,7 +493,8 @@
       { "id": "riechen", "de": "riechen", "article": null, "plural": null, "pos": "verb" },
       { "id": "stark", "de": "stark", "article": null, "plural": null, "pos": "adj" },
       { "id": "schwach", "de": "schwach", "article": null, "plural": null, "pos": "adj" },
-      { "id": "blond", "de": "blond", "article": null, "plural": null, "pos": "adj" }
+      { "id": "blond", "de": "blond", "article": null, "plural": null, "pos": "adj" },
+      { "id": "gewicht", "de": "Gewicht", "article": "das", "plural": "Gewichte", "pos": "noun" }
     ]
   },
   {
@@ -598,7 +612,8 @@
       { "id": "halten", "de": "halten", "article": null, "plural": null, "pos": "verb" },
       { "id": "schnell", "de": "schnell", "article": null, "plural": null, "pos": "adj" },
       { "id": "langsam", "de": "langsam", "article": null, "plural": null, "pos": "adj" },
-      { "id": "gefaehrlich", "de": "gefährlich", "article": null, "plural": null, "pos": "adj" }
+      { "id": "gefaehrlich", "de": "gefährlich", "article": null, "plural": null, "pos": "adj" },
+      { "id": "s-bahn", "de": "S-Bahn", "article": "die", "plural": "S-Bahnen", "pos": "noun" }
     ]
   },
   {
@@ -628,7 +643,8 @@
       { "id": "kennenlernen", "de": "kennenlernen", "article": null, "plural": null, "pos": "verb" },
       { "id": "verlieben", "de": "verlieben", "article": null, "plural": null, "pos": "verb" },
       { "id": "streiten", "de": "streiten", "article": null, "plural": null, "pos": "verb" },
-      { "id": "treffen", "de": "treffen", "article": null, "plural": null, "pos": "verb" }
+      { "id": "treffen", "de": "treffen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "partnerin", "de": "Partnerin", "article": "die", "plural": "Partnerinnen", "pos": "noun" }
     ]
   },
   {
@@ -715,7 +731,8 @@
       { "id": "hunger", "de": "Hunger", "article": "der", "plural": null, "pos": "noun" },
       { "id": "fruehstuecken", "de": "frühstücken", "article": null, "plural": null, "pos": "verb" },
       { "id": "empfehlen", "de": "empfehlen", "article": null, "plural": null, "pos": "verb" },
-      { "id": "probieren", "de": "probieren", "article": null, "plural": null, "pos": "verb" }
+      { "id": "probieren", "de": "probieren", "article": null, "plural": null, "pos": "verb" },
+      { "id": "halbpension", "de": "Halbpension", "article": "die", "plural": null, "pos": "noun" }
     ]
   },
   {
@@ -744,7 +761,8 @@
       { "id": "kuendigen", "de": "kündigen", "article": null, "plural": null, "pos": "verb" },
       { "id": "arbeitslos", "de": "arbeitslos", "article": null, "plural": null, "pos": "adj" },
       { "id": "fleissig", "de": "fleißig", "article": null, "plural": null, "pos": "adj" },
-      { "id": "faul", "de": "faul", "article": null, "plural": null, "pos": "adj" }
+      { "id": "faul", "de": "faul", "article": null, "plural": null, "pos": "adj" },
+      { "id": "selbststaendig", "de": "selbstständig", "article": null, "plural": null, "pos": "adj" }
     ]
   },
   {
@@ -771,7 +789,8 @@
       { "id": "schauspieler", "de": "Schauspieler", "article": "der", "plural": "Schauspieler", "pos": "noun" },
       { "id": "techniker", "de": "Techniker", "article": "der", "plural": "Techniker", "pos": "noun" },
       { "id": "autor", "de": "Autor", "article": "der", "plural": "Autoren", "pos": "noun" },
-      { "id": "rentner", "de": "Rentner", "article": "der", "plural": "Rentner", "pos": "noun" }
+      { "id": "rentner", "de": "Rentner", "article": "der", "plural": "Rentner", "pos": "noun" },
+      { "id": "beamte", "de": "Beamte", "article": "der", "plural": "Beamten", "pos": "noun" }
     ]
   },
   {
@@ -796,7 +815,8 @@
       { "id": "einmal", "de": "einmal", "article": null, "plural": null, "pos": "other" },
       { "id": "lange", "de": "lange", "article": null, "plural": null, "pos": "other" },
       { "id": "erst", "de": "erst", "article": null, "plural": null, "pos": "other" },
-      { "id": "ploetzlich", "de": "plötzlich", "article": null, "plural": null, "pos": "other" }
+      { "id": "ploetzlich", "de": "plötzlich", "article": null, "plural": null, "pos": "other" },
+      { "id": "zurzeit", "de": "zurzeit", "article": null, "plural": null, "pos": "other" }
     ]
   },
   {
@@ -974,7 +994,8 @@
       { "id": "lernen", "de": "lernen", "article": null, "plural": null, "pos": "verb" },
       { "id": "erklaeren", "de": "erklären", "article": null, "plural": null, "pos": "verb" },
       { "id": "rechnen", "de": "rechnen", "article": null, "plural": null, "pos": "verb" },
-      { "id": "ueben", "de": "üben", "article": null, "plural": null, "pos": "verb" }
+      { "id": "ueben", "de": "üben", "article": null, "plural": null, "pos": "verb" },
+      { "id": "kugelschreiber", "de": "Kugelschreiber", "article": "der", "plural": "Kugelschreiber", "pos": "noun" }
     ]
   },
   {
@@ -1005,7 +1026,8 @@
       { "id": "surfen", "de": "surfen", "article": null, "plural": null, "pos": "verb" },
       { "id": "drucken", "de": "drucken", "article": null, "plural": null, "pos": "verb" },
       { "id": "speichern", "de": "speichern", "article": null, "plural": null, "pos": "verb" },
-      { "id": "herunterladen", "de": "herunterladen", "article": null, "plural": null, "pos": "verb" }
+      { "id": "herunterladen", "de": "herunterladen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "anklicken", "de": "anklicken", "article": null, "plural": null, "pos": "verb" }
     ]
   },
   {
@@ -1033,7 +1055,8 @@
       { "id": "einsteigen", "de": "einsteigen", "article": null, "plural": null, "pos": "verb" },
       { "id": "aussteigen", "de": "aussteigen", "article": null, "plural": null, "pos": "verb" },
       { "id": "umsteigen", "de": "umsteigen", "article": null, "plural": null, "pos": "verb" },
-      { "id": "verpassen", "de": "verpassen", "article": null, "plural": null, "pos": "verb" }
+      { "id": "verpassen", "de": "verpassen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "ansage", "de": "Ansage", "article": "die", "plural": "Ansagen", "pos": "noun" }
     ]
   },
   {
@@ -1186,7 +1209,8 @@
       { "id": "besuchen", "de": "besuchen", "article": null, "plural": null, "pos": "verb" },
       { "id": "herzlich", "de": "herzlich", "article": null, "plural": null, "pos": "adj" },
       { "id": "lieb", "de": "lieb", "article": null, "plural": null, "pos": "adj" },
-      { "id": "geehrt", "de": "geehrt", "article": null, "plural": null, "pos": "adj" }
+      { "id": "geehrt", "de": "geehrt", "article": null, "plural": null, "pos": "adj" },
+      { "id": "kulturell", "de": "kulturell", "article": null, "plural": null, "pos": "adj" }
     ]
   },
   {
@@ -1245,7 +1269,8 @@
       { "id": "spazieren-gehen", "de": "spazieren gehen", "article": null, "plural": null, "pos": "verb" },
       { "id": "sportlich", "de": "sportlich", "article": null, "plural": null, "pos": "adj" },
       { "id": "aktiv", "de": "aktiv", "article": null, "plural": null, "pos": "adj" },
-      { "id": "muede", "de": "müde", "article": null, "plural": null, "pos": "adj" }
+      { "id": "muede", "de": "müde", "article": null, "plural": null, "pos": "adj" },
+      { "id": "rad-fahren", "de": "Rad fahren", "article": null, "plural": null, "pos": "verb" }
     ]
   },
   {
@@ -1276,7 +1301,8 @@
       { "id": "buchen", "de": "buchen", "article": null, "plural": null, "pos": "verb" },
       { "id": "unterwegs", "de": "unterwegs", "article": null, "plural": null, "pos": "other" },
       { "id": "zurueck", "de": "zurück", "article": null, "plural": null, "pos": "other" },
-      { "id": "weg-other", "de": "weg", "article": null, "plural": null, "pos": "other" }
+      { "id": "weg-other", "de": "weg", "article": null, "plural": null, "pos": "other" },
+      { "id": "abflug", "de": "Abflug", "article": "der", "plural": "Abflüge", "pos": "noun" }
     ]
   },
   {
@@ -1334,7 +1360,8 @@
       { "id": "leihen", "de": "leihen", "article": null, "plural": null, "pos": "verb" },
       { "id": "arm-adj", "de": "arm", "article": null, "plural": null, "pos": "adj" },
       { "id": "reich", "de": "reich", "article": null, "plural": null, "pos": "adj" },
-      { "id": "bar", "de": "bar", "article": null, "plural": null, "pos": "adj" }
+      { "id": "bar", "de": "bar", "article": null, "plural": null, "pos": "adj" },
+      { "id": "kreditkarte", "de": "Kreditkarte", "article": "die", "plural": "Kreditkarten", "pos": "noun" }
     ]
   },
   {
@@ -1364,7 +1391,8 @@
       { "id": "tauschen", "de": "tauschen", "article": null, "plural": null, "pos": "verb" },
       { "id": "guenstig", "de": "günstig", "article": null, "plural": null, "pos": "adj" },
       { "id": "fertig", "de": "fertig", "article": null, "plural": null, "pos": "adj" },
-      { "id": "gueltig", "de": "gültig", "article": null, "plural": null, "pos": "adj" }
+      { "id": "gueltig", "de": "gültig", "article": null, "plural": null, "pos": "adj" },
+      { "id": "zigarette", "de": "Zigarette", "article": "die", "plural": "Zigaretten", "pos": "noun" }
     ]
   },
   {
@@ -1391,7 +1419,9 @@
       { "id": "automatisch", "de": "automatisch", "article": null, "plural": null, "pos": "adj" },
       { "id": "total", "de": "total", "article": null, "plural": null, "pos": "adj" },
       { "id": "getrennt", "de": "getrennt", "article": null, "plural": null, "pos": "adj" },
-      { "id": "fit", "de": "fit", "article": null, "plural": null, "pos": "adj" }
+      { "id": "fit", "de": "fit", "article": null, "plural": null, "pos": "adj" },
+      { "id": "breit", "de": "breit", "article": null, "plural": null, "pos": "adj" },
+      { "id": "verboten", "de": "verboten", "article": null, "plural": null, "pos": "adj" }
     ]
   },
   {
@@ -1421,7 +1451,8 @@
       { "id": "schwein", "de": "Schwein", "article": "das", "plural": "Schweine", "pos": "noun" },
       { "id": "reiten", "de": "reiten", "article": null, "plural": null, "pos": "verb" },
       { "id": "wandern", "de": "wandern", "article": null, "plural": null, "pos": "verb" },
-      { "id": "fallen", "de": "fallen", "article": null, "plural": null, "pos": "verb" }
+      { "id": "fallen", "de": "fallen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "feuer", "de": "Feuer", "article": "das", "plural": "Feuer", "pos": "noun" }
     ]
   },
   {
@@ -1541,7 +1572,8 @@
       { "id": "leidtun", "de": "leidtun", "article": null, "plural": null, "pos": "verb" },
       { "id": "gut", "de": "gut", "article": null, "plural": null, "pos": "adj" },
       { "id": "schlecht", "de": "schlecht", "article": null, "plural": null, "pos": "adj" },
-      { "id": "schlimm", "de": "schlimm", "article": null, "plural": null, "pos": "adj" }
+      { "id": "schlimm", "de": "schlimm", "article": null, "plural": null, "pos": "adj" },
+      { "id": "vorsicht", "de": "Vorsicht", "article": "die", "plural": null, "pos": "noun" }
     ]
   },
   {
@@ -1603,7 +1635,9 @@
       { "id": "pruefen", "de": "prüfen", "article": null, "plural": null, "pos": "verb" },
       { "id": "richtig", "de": "richtig", "article": null, "plural": null, "pos": "adj" },
       { "id": "falsch", "de": "falsch", "article": null, "plural": null, "pos": "adj" },
-      { "id": "leicht", "de": "leicht", "article": null, "plural": null, "pos": "adj" }
+      { "id": "leicht", "de": "leicht", "article": null, "plural": null, "pos": "adj" },
+      { "id": "ankreuzen", "de": "ankreuzen", "article": null, "plural": null, "pos": "verb" },
+      { "id": "bogen", "de": "Bogen", "article": "der", "plural": "Bögen", "pos": "noun" }
     ]
   },
   {
@@ -1631,7 +1665,8 @@
       { "id": "vorbereiten", "de": "vorbereiten", "article": null, "plural": null, "pos": "verb" },
       { "id": "schriftlich", "de": "schriftlich", "article": null, "plural": null, "pos": "adj" },
       { "id": "wichtig", "de": "wichtig", "article": null, "plural": null, "pos": "adj" },
-      { "id": "nuetzlich", "de": "nützlich", "article": null, "plural": null, "pos": "adj" }
+      { "id": "nuetzlich", "de": "nützlich", "article": null, "plural": null, "pos": "adj" },
+      { "id": "ergebnis", "de": "Ergebnis", "article": "das", "plural": "Ergebnisse", "pos": "noun" }
     ]
   },
   {
@@ -1687,7 +1722,11 @@
       { "id": "warten", "de": "warten", "article": null, "plural": null, "pos": "verb" },
       { "id": "dringend", "de": "dringend", "article": null, "plural": null, "pos": "adj" },
       { "id": "privat", "de": "privat", "article": null, "plural": null, "pos": "adj" },
-      { "id": "offen", "de": "offen", "article": null, "plural": null, "pos": "adj" }
+      { "id": "offen", "de": "offen", "article": null, "plural": null, "pos": "adj" },
+      { "id": "absender", "de": "Absender", "article": "der", "plural": "Absender", "pos": "noun" },
+      { "id": "anrede", "de": "Anrede", "article": "die", "plural": "Anreden", "pos": "noun" },
+      { "id": "fax", "de": "Fax", "article": "das", "plural": "Faxe", "pos": "noun" },
+      { "id": "zoll", "de": "Zoll", "article": "der", "plural": "Zölle", "pos": "noun" }
     ]
   },
   {
@@ -1739,7 +1778,9 @@
       { "id": "luxemburgisch", "de": "luxemburgisch", "article": null, "plural": null, "pos": "adj" },
       { "id": "europaeisch", "de": "europäisch", "article": null, "plural": null, "pos": "adj" },
       { "id": "international", "de": "international", "article": null, "plural": null, "pos": "adj" },
-      { "id": "fremd", "de": "fremd", "article": null, "plural": null, "pos": "adj" }
+      { "id": "fremd", "de": "fremd", "article": null, "plural": null, "pos": "adj" },
+      { "id": "auslaender", "de": "Ausländer", "article": "der", "plural": "Ausländer", "pos": "noun" },
+      { "id": "auslaendisch", "de": "ausländisch", "article": null, "plural": null, "pos": "adj" }
     ]
   },
   {
@@ -1792,7 +1833,8 @@
       { "id": "wahr", "de": "wahr", "article": null, "plural": null, "pos": "adj" },
       { "id": "klar", "de": "klar", "article": null, "plural": null, "pos": "adj" },
       { "id": "egal", "de": "egal", "article": null, "plural": null, "pos": "adj" },
-      { "id": "verschieden", "de": "verschieden", "article": null, "plural": null, "pos": "adj" }
+      { "id": "verschieden", "de": "verschieden", "article": null, "plural": null, "pos": "adj" },
+      { "id": "aussage", "de": "Aussage", "article": "die", "plural": "Aussagen", "pos": "noun" }
     ]
   },
   {
@@ -1821,7 +1863,8 @@
       { "id": "hart", "de": "hart", "article": null, "plural": null, "pos": "adj" },
       { "id": "weich", "de": "weich", "article": null, "plural": null, "pos": "adj" },
       { "id": "eigen", "de": "eigen", "article": null, "plural": null, "pos": "adj" },
-      { "id": "einzeln", "de": "einzeln", "article": null, "plural": null, "pos": "adj" }
+      { "id": "einzeln", "de": "einzeln", "article": null, "plural": null, "pos": "adj" },
+      { "id": "cd", "de": "CD", "article": "die", "plural": "CDs", "pos": "noun" }
     ]
   }
 ]

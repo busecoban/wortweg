@@ -1,4 +1,4 @@
-import { act, cleanup, fireEvent, render, screen, within } from '@testing-library/react'
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
@@ -59,6 +59,36 @@ describe('home screen', () => {
     expect(getCount('tekrar')).toBe('1')
     expect(getCount('yeni kelime')).toBe('2')
     expect(screen.getByText('10 Mayıs Pazar')).toBeInTheDocument()
+  })
+
+  test('shows the cards left on the Bugün tab until the day is done', () => {
+    store({
+      progress: { a1: makeProgress() },
+      daily: { date: today, newIntroducedToday: 10 },
+    })
+    renderApp()
+    const tab = () => screen.getByRole('button', { name: 'Bugün' })
+
+    expect(tab()).toHaveTextContent(/^1Bugün$/)
+    expect(tab()).toHaveAccessibleDescription('1 kart kaldı')
+
+    click('Başla')
+    answer(true)
+    click('Devam')
+    click('Tamam')
+
+    expect(tab()).toHaveTextContent(/^Bugün$/)
+    expect(tab()).not.toHaveAccessibleDescription()
+  })
+
+  test('shows the same count on the tab as on the screen', () => {
+    store({})
+    renderApp()
+
+    const count = document.querySelector('.big-number')!.textContent!.replace(/\D/g, '')
+
+    expect(Number(count)).toBeGreaterThan(1)
+    expect(screen.getByRole('button', { name: 'Bugün' })).toHaveTextContent(`${count}Bugün`)
   })
 
   test('counts the questions of the new words with all their types', () => {
@@ -232,7 +262,8 @@ describe('settings', () => {
       expect(await screen.findByRole('alert')).toHaveTextContent(
         'Dosyada 2 kelimenin ilerlemesi var. Bu cihazdaki 1 kelimenin ilerlemesi',
       )
-      expect(screen.getByRole('alert')).toHaveFocus()
+      // The focus moves in an effect, which can run after the alert is found.
+      await waitFor(() => expect(screen.getByRole('alert')).toHaveFocus())
       expect(Object.keys(loadData(today).progress)).toEqual(['a3'])
 
       click('Değiştir')

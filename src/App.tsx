@@ -12,6 +12,7 @@ import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
 import { getSessionDay } from './logic/dates'
+import { countOpenCards } from './logic/session'
 import {
   createData,
   loadData,
@@ -215,7 +216,17 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
       ) : (
         <>
           {renderTab()}
-          <Navigation screen={screen} onChange={changeScreen} />
+          <Navigation
+            screen={screen}
+            onChange={changeScreen}
+            openCards={countOpenCards({
+              vocabulary,
+              progress: data.progress,
+              daily: data.daily,
+              newPerDay: data.settings.newPerDay,
+              today,
+            })}
+          />
         </>
       )}
     </div>

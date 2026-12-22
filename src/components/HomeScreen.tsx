@@ -2,7 +2,7 @@ import { addDays } from '../logic/dates'
 import { INTERVALS } from '../logic/scheduler'
 import {
   countDueReviews,
-  countQuestions,
+  countOpenCards,
   isNewWordsPaused,
   pickSession,
   type ProgressById,
@@ -30,14 +30,15 @@ export function HomeScreen({
   onStart,
   onSettings,
 }: HomeScreenProps) {
-  const { reviews, newWords, followUps } = pickSession({
+  const input = {
     vocabulary,
     progress: data.progress,
     daily: data.daily,
     newPerDay: data.settings.newPerDay,
     today,
-  })
-  const cardCount = countQuestions([...reviews, ...newWords, ...followUps], data.progress, today)
+  }
+  const { reviews, newWords, followUps } = pickSession(input)
+  const cardCount = countOpenCards(input)
   const tomorrowCount = countDueReviews(data.progress, addDays(today, 1))
 
   return (
