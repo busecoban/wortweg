@@ -561,9 +561,16 @@ main:has(+ .navigation) {
   font-weight: 600;
 }
 
+/* Stays at the bottom of the screen while a long answer card scrolls behind it. */
 .question-buttons {
+  position: sticky;
+  bottom: 0;
   display: grid;
   gap: 10px;
+  /* Takes over the side and bottom space of the page, so that nothing shows around it. */
+  margin: 0 -24px calc(-28px - env(safe-area-inset-bottom));
+  padding: 12px 24px calc(16px + env(safe-area-inset-bottom));
+  background: var(--background);
 }
 
 /* Takes back the gap of the column while there is nothing to say. */
