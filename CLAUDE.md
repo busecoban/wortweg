@@ -4,11 +4,11 @@ This file gives Claude Code guidance for working in this repository.
 
 ## Project overview
 
-Wortweg ("word path") is a mobile-first, offline PWA for learning German A2 vocabulary: word, article, plural and meaning. Words come in a route of themed sets (~20 words each). Every card is a 3-option question of one of three types (meaning, article, sentence), scheduled with five Leitner boxes. Articles are colour-coded: der = blue, die = red, das = green. See SPEC.md for the full specification, including the spaced repetition rules.
+Wortweg ("word path") is a mobile-first, offline PWA for learning German vocabulary (A1–A2 now, B1 planned): word, article, plural and meaning. Words come in a route of themed sets (~20 words each). Every card is a 3-option question of one of three types (meaning, article, sentence), scheduled with five Leitner boxes. Articles are colour-coded: der = blue, die = red, das = green. See SPEC.md for the full specification, including the spaced repetition rules.
 
-PLAN.md lists the implementation steps; the first unchecked step is the current one.
+PLAN.md lists the implementation steps. Its checklist shows which are done, and the table below it which open steps depend on others. Ask which open step comes next instead of taking the first one.
 
-### Planned stack (from SPEC.md)
+### Stack
 - Vite + React + TypeScript; no router library (four tabs, settings and sessions switched by state)
 - `vite-plugin-pwa` for the service worker, offline precache and installability
 - Progress and settings in `localStorage` (key `wortweg:v1`) behind `src/storage.ts`; call `navigator.storage.persist()`
@@ -41,6 +41,8 @@ CI (`.github/workflows/ci.yml`) runs lint, typecheck, test, build and the build 
 - Read SPEC.md first.
 - Every feature: plan → code → test-runner → reviewer.
 - Code without tests is not done.
-- Ask me before any push, deploy or delete.
+- Small changes: commit and push them to the shared working branch, without a pull request for each one.
+- Ask me before any merge, deploy or delete. A merge into `main` is a release: collect changes on the branch and merge when they add up to one.
+- When the UI changes, update the design file and the screenshots in `docs/` too.
 - Use English for code, comments, commit messages, file names, agent names and technical terms.
 - Explain things to me in Turkish, keeping technical terms in English.

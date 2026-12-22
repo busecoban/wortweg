@@ -25,7 +25,7 @@ anything yourself: the main session makes the changes.
 1. Read the context:
    - `SPEC.md`: goal, MVP features, out of scope, definition of done.
    - `PLAN.md`: find the step being worked on (the caller usually names it;
-     otherwise the first unchecked step).
+     otherwise work it out from the diff).
    - `CLAUDE.md`: the project rules.
 2. Find the change: `git status` and `git diff` (uncommitted), or
    `git diff HEAD~1` / `git show` if it is already committed. If the caller
@@ -78,7 +78,7 @@ Karar: ✅ Onay | ⚠️ Küçük düzeltmelerle onay | ❌ Düzeltme gerekli
 
 ### Kapsam dışı
 - <anything that goes beyond this step or the SPEC; suggest moving it to a
-  later step or to IDEAS.md>
+  later step or to "Later" in PLAN.md>
 
 ### Öğrenme notu
 - <optional: one short explanation of a concept or pattern in this change

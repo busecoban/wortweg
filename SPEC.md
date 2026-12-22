@@ -4,18 +4,18 @@
 A mobile-first, offline PWA for learning German vocabulary (word, article, plural and meaning), first at A1–A2 and then at B1, through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
-- [ ] **Three question types:** every card is a 3-option multiple choice question, and the app checks the answer:
+- [x] **Three question types:** every card is a 3-option multiple choice question, and the app checks the answer:
   - *Meaning:* `das Haus` is shown, pick the Turkish meaning (ev / araba / okul).
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
-- [ ] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
-- [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
-- [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come in route order, set after set; no set is locked. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
-- [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
-- [ ] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device. The settings can also reset all progress after a confirmation, which starts the app as on the first launch.
-- [ ] **Word list:** all words asked so far, the last seen first, with a search and filters by stage and for the hard words.
-- [ ] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
+- [x] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
+- [x] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
+- [x] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come in route order, set after set; no set is locked. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
+- [x] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
+- [x] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device. The settings can also reset all progress after a confirmation, which starts the app as on the first launch.
+- [x] **Word list:** all words asked so far, the last seen first, with a search and filters by stage and for the hard words.
+- [x] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
 
 ## Out of scope
 - Required accounts, and logins other than Google (optional Google sign-in with sync is planned, see [PLAN.md](PLAN.md#step-29-optional-google-sign-in))
@@ -26,7 +26,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 - Calling an AI API at runtime: all content is generated once and committed
 
 ## More vocabulary (planned)
-A1 and A2 are one level, called A1–A2. The A1 words that the app does not have yet go into the matching sets; pronouns, articles and possessives are left out.
+A1 and A2 are one level, called A1–A2. The A1 words that were missing are in the matching sets; pronouns, articles and possessives are left out.
 
 B1 is the next level. It continues the route; it is not a separate mode.
 
@@ -111,7 +111,7 @@ Content rules:
 A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___` with no letters attached to it, only nouns start a sentence with the gap, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).
 
 ## Content pipeline (one-off, before the build starts)
-1. The A2 words are collected locally, outside the repo: headword, article, plural, part of speech.
+1. The words are collected locally, outside the repo: headword, article, plural, part of speech.
 2. For each word, the Turkish meaning, a topic, an original example sentence with a gap and its Turkish translation are generated with AI assistance and written to `src/data/words.json`.
 3. The validation test must pass. A sample of 2-3 sets is reviewed manually, and wrong meanings are corrected as they are found.
 
@@ -120,7 +120,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 ### Option A: Vite + React + TypeScript, Cloudflare Workers (chosen)
 - **Framework:** React + TypeScript on Vite. No router library: four tabs (Home, Practice, Words, Route), the settings and the sessions, switched by state.
 - **PWA:** `vite-plugin-pwa` (Workbox service worker, precaches the app and `words.json`).
-- **Storage:** `localStorage` behind a small `storage.ts` module (progress for ~1,000 words is well under 1 MB).
+- **Storage:** `localStorage` behind a small `storage.ts` module (progress for all words is well under 1 MB).
 - **Tests:** Vitest for the scheduler and data validation; React Testing Library for one session flow test.
 - **Quality:** ESLint + `tsc --noEmit`.
 - **CI (set up first, step 1 of PLAN.md):** GitHub Actions on every push and pull request: install, lint, typecheck, test, build.
@@ -146,9 +146,11 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 Development uses Claude Code with two subagents, defined in `.claude/agents/`: `test-runner` runs the checks and `reviewer` reviews each change.
 
 ## Definition of done
+This covers the first release (steps 1–13 of [PLAN.md](PLAN.md)). The two weeks of daily use are the last open item.
+
 - `main` is protected: a pull request cannot be merged unless CI (lint, typecheck, test, build) is green.
 - Merging to `main` deploys to `wortweg.busecoban.workers.dev` automatically; pull requests get a preview URL.
-- All collected A2 words are in `words.json` in themed sets, and the data validation test passes.
+- All collected A1–A2 words are in `words.json` in themed sets, and the data validation test passes.
 - Scheduler tests cover: correct answer promotion, wrong answer (same type, tomorrow, counters), return after a lapse, box 5 → learned, noun vs. non-noun question types, new words in route order, daily new word limit.
 - On a phone, the app installs to the home screen and a full session works in airplane mode.
 - Article colours appear everywhere an article is shown.

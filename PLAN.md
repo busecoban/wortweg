@@ -25,7 +25,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Release**
 - [x] [Step 11: Offline support](#step-11-offline-support)
 - [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
-- [x] [Step 13: Documentation and release](#step-13-documentation-and-release)
+- [x] [Step 13: Introduction, documentation and release](#step-13-introduction-documentation-and-release)
 
 **Extensions**
 - [x] [Step 14: Practice modes](#step-14-practice-modes)
@@ -49,7 +49,13 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
 
-Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
+Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
+
+| Step | Needs |
+| --- | --- |
+| 21 | 19 and 20 |
+| 24 | 21 |
+| 28 | 20, 23 and 24, because it groups their settings |
 
 ## Development workflow
 
@@ -69,6 +75,9 @@ Related steps share a branch and are merged together in one pull request:
 | `ui` | 8–10 |
 | `release` | 11–13 |
 | `practice` | 14 |
+| `today-screen` | 15–16 |
+| `reset-progress` | 17 |
+| `bottom-bar-a1-words` | 18, 22 |
 
 CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
 
@@ -455,7 +464,7 @@ Collect the B1 words that the app does not have yet, with their articles, plural
 
 **Scope**
 - A local working list in the ignored `source/` directory, without the words already in `words.json`
-- A report of the entries that need a manual decision, such as a second meaning of an A2 word
+- A report of the entries that need a manual decision, such as a second meaning of an A1–A2 word
 
 **Acceptance criteria**
 - The working list is complete, and a random sample has been checked.
@@ -479,7 +488,7 @@ Let the app tell A1–A2 and B1 sets apart, before any B1 content exists.
 - Validation of `level`, route tabs, the one-time screen, new words cross from the last A1–A2 set into the first B1 set
 
 **Acceptance criteria**
-- Ids and stored progress of A2 words are unchanged.
+- Ids and stored progress of A1–A2 words are unchanged.
 
 ### Step 21: B1 content
 
