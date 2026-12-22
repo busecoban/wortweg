@@ -9,6 +9,7 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
+- [ ] **Practice modes:** besides the mixed daily session, each question type has its own practice mode that can be played at any time (see rules below).
 - [ ] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word on the **same question type** and brings it back **tomorrow**; once answered correctly it returns to the box it was in. Every wrong answer is counted per word and per question type.
 - [ ] **Route of themed sets:** about 60 sets of ~20 words grouped by topic (Essen, Wohnen, Reisen, Arbeit...), ordered from the most everyday topics. New words come only from open sets; the next set opens when 80% of the current set's words reach box 3. A route screen shows every set and its progress. Default 10 new words a day, changeable in settings.
 - [ ] **Article colours:** der = blue, die = red, das = green, everywhere an article is shown (word, answer buttons, card back). The plural is shown in a neutral colour, since it is always *die*.
@@ -31,7 +32,8 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next.
 4. At the end a short summary: how many correct, how many come back tomorrow.
 5. On the Route screen the user sees the sets as a path: finished, open (with the words seen so far, e.g. 14/20, and how many are at box 3+), locked.
-6. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
+6. On the Practice screen the user picks one question type and plays rounds of up to 10 questions, as often as they like.
+7. In Settings the user can change the daily new word count (5 / 10 / 15 / 20) and export or import their progress.
 
 ## Spaced repetition rules
 
@@ -44,13 +46,20 @@ A mobile-first, offline PWA for learning German A2 vocabulary (word, article, pl
 | 5 | 14 days | sentence | sentence |
 
 - A new word enters box 1 the first time it is asked.
-- Correct in box 5 → the word is **learned** and is not asked again in the MVP.
+- Correct in box 5 → the word is **learned** and is asked again only in practice.
 - Wrong → `wrongCount` and `wrongByType[type]` go up, the box stays the same, `lapsed = true`, due tomorrow. Next correct answer while `lapsed` → box stays, `lapsed = false`, due after that box's interval. Next correct answer without a lapse → normal promotion.
 - Dates are local calendar days, not 24-hour periods: "tomorrow" means any time tomorrow.
 - A day's session: all due reviews (oldest due first), then up to N new words from open sets in set order. When these are done, the user can ask for N more new words from open sets, as often as they like.
 - Wrong options (distractors): two other words from the same set with the same part of speech; fall back to the whole list if the set has too few.
 
-All of these rules live in pure functions (`schedule`, `pickSession`, `pickDistractors`, `isSetUnlocked`) so they can be unit tested without the UI.
+### Practice
+
+- There are three modes: meaning, article (nouns only) and sentence. A mode asks only its own question type, whatever box a word is in.
+- Practice uses words that were asked at least once in a daily session, including learned words. New words are introduced only by the daily session.
+- A round has 10 different words in random order, or fewer if fewer were asked so far.
+- Practice never changes stored data: not the box, the due date, the wrong-answer counters or the daily counters.
+
+All of these rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`, `isSetUnlocked`) so they can be unit tested without the UI.
 
 ## Data model
 
@@ -80,7 +89,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 ## Tech stack and rationale
 
 ### Option A: Vite + React + TypeScript, Cloudflare Workers (chosen)
-- **Framework:** React + TypeScript on Vite. No router library: three screens (Home/Session, Route, Settings) switched by state.
+- **Framework:** React + TypeScript on Vite. No router library: four screens (Home/Session, Practice, Route, Settings) switched by state.
 - **PWA:** `vite-plugin-pwa` (Workbox service worker, precaches the app and `words.json`).
 - **Storage:** `localStorage` behind a small `storage.ts` module (progress for ~1,000 words is well under 1 MB).
 - **Tests:** Vitest for the scheduler and data validation; React Testing Library for one session flow test.
@@ -89,7 +98,7 @@ A Vitest test checks `words.json`: ids are unique, every noun has an article and
 - **CD:** on merge to `main`, a GitHub Actions job deploys `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the Cloudflare API token lives in GitHub Actions secrets. Pull requests get a preview URL with `wrangler preview`.
 - **Repo:** one public GitHub repo `busecoban/wortweg` with an MIT licence for the code.
 - **Pros:** React has a mature ecosystem and strong testing support; Cloudflare Workers provides preview deployments for pull requests; static hosting is free and offline-friendly.
-- **Cons:** React is heavier than needed for three screens; `localStorage` is lost if the browser data is cleared, so progress can be exported as a backup.
+- **Cons:** React is heavier than needed for four screens; `localStorage` is lost if the browser data is cleared, so progress can be exported as a backup.
 
 ### Option B: Vite + React + TypeScript, GitHub Pages
 - Same app, deployed with the official `actions/deploy-pages` workflow.

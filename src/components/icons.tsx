@@ -50,6 +50,14 @@ export function TodayIcon() {
   )
 }
 
+export function PracticeIcon() {
+  return (
+    <Icon>
+      <path d="M7 6v12M17 6v12M3.5 9.5v5M20.5 9.5v5M7 12h10" />
+    </Icon>
+  )
+}
+
 export function RouteIcon() {
   return (
     <Icon>

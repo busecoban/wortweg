@@ -9,7 +9,7 @@ Wortweg ("word path") is a mobile-first, offline PWA for learning German A2 voca
 PLAN.md lists the implementation steps; the first unchecked step is the current one.
 
 ### Planned stack (from SPEC.md)
-- Vite + React + TypeScript; no router library (three screens switched by state)
+- Vite + React + TypeScript; no router library (four screens switched by state)
 - `vite-plugin-pwa` for the service worker, offline precache and installability
 - Progress and settings in `localStorage` (key `wortweg:v1`) behind `src/storage.ts`; call `navigator.storage.persist()`
 - Word data: `src/data/words.json`, generated once and committed
@@ -18,7 +18,7 @@ PLAN.md lists the implementation steps; the first unchecked step is the current 
 - CD: on merge to `main`, deploy `dist/` as static assets to Cloudflare Workers with `wrangler deploy`; the API token lives in GitHub Actions secrets
 
 ### Key constraints
-- Scheduling rules live in pure functions (`schedule`, `pickSession`, `pickDistractors`, `isSetUnlocked`) with unit tests. Dates are local calendar days (`YYYY-MM-DD`), never 24-hour periods.
+- Scheduling rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`, `isSetUnlocked`) with unit tests. Dates are local calendar days (`YYYY-MM-DD`), never 24-hour periods.
 - A wrong answer never moves a word down a box: same box, same question type, due tomorrow, `lapsed = true`, counters go up.
 - Article questions are for nouns only; other words go from meaning straight to sentence questions.
 - Sentence gaps take the word in its dictionary form (noun without article, verb in the infinitive) so the options never give the answer away.

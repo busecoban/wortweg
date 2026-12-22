@@ -1,12 +1,12 @@
 import { useState } from 'react'
+import { addDays } from '../logic/dates'
 import { createQuestion, type Question } from '../logic/question'
 import { questionType } from '../logic/scheduler'
-import { pickSession } from '../logic/session'
+import { pickSession, type ProgressById } from '../logic/session'
 import type { StoredData } from '../storage'
 import type { LocalDate, Vocabulary, Word } from '../types'
-import { CrossIcon } from './icons'
 import { QuestionCard } from './QuestionCard'
-import { fillSegments, Segments } from './Segments'
+import { SessionHeader } from './SessionHeader'
 import { Summary, type Result } from './Summary'
 
 interface SessionScreenProps {
@@ -41,27 +41,30 @@ export function SessionScreen({ vocabulary, data, today, onAnswer, onClose }: Se
     return createQuestion(word, type, vocabulary.words, Math.random)
   }
 
-  if (!question) return <Summary results={results} progress={data.progress} onClose={onClose} />
+  if (!question) {
+    const wordsForTomorrow = getWordsForTomorrow(results, data.progress)
+    return (
+      <Summary
+        title="Bugün bitti"
+        results={results}
+        listTitle={`Yarın tekrar gelecek ${wordsForTomorrow.length} kelime`}
+        listWords={wordsForTomorrow}
+        onClose={onClose}
+      />
+    )
+  }
 
   const answered = results.length
   const total = answered + openWords.length
 
   return (
     <main>
-      <header className="session-header">
-        <button
-          type="button"
-          className="icon-button"
-          aria-label="Oturumu kapat"
-          onClick={onClose}
-        >
-          <CrossIcon />
-        </button>
-        <Segments
-          segments={fillSegments(answered, total)}
-          label={`${total} karttan ${answered} tanesi cevaplandı`}
-        />
-      </header>
+      <SessionHeader
+        answered={answered}
+        total={total}
+        closeLabel="Oturumu kapat"
+        onClose={onClose}
+      />
       <QuestionCard
         key={questionNumber}
         question={question}
@@ -76,4 +79,13 @@ export function SessionScreen({ vocabulary, data, today, onAnswer, onClose }: Se
       />
     </main>
   )
+}
+
+/** The words of this session that are due the next day. */
+function getWordsForTomorrow(results: Result[], progress: ProgressById): Word[] {
+  return [...new Set(results.map((result) => result.word))].filter((word) => {
+    // There is no entry if other progress was imported in another tab.
+    const entry = progress[word.id]
+    return entry !== undefined && entry.dueDate === addDays(entry.lastSeen, 1)
+  })
 }

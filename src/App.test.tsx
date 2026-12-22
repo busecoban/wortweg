@@ -33,7 +33,7 @@ const getCount = (label: string) => screen.getByText(label).nextSibling?.textCon
 
 /** Answers the meaning question on the screen and returns the id of its word. */
 function answer(correct: boolean): string {
-  const id = screen.getByRole('heading').textContent.replace('de-', '')
+  const id = screen.getByRole('heading').textContent.replace(/^.*de-/, '')
   const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
   const option = options.find((button) => (button.textContent.trim() === `tr-${id}`) === correct)
   fireEvent.click(option!)
@@ -103,8 +103,11 @@ test('opens with the vocabulary of the app', () => {
   expect(screen.getByRole('button', { name: 'Başla' })).toBeInTheDocument()
 })
 
-test('navigates between the three screens', () => {
+test('navigates between the four screens', () => {
   renderApp()
+
+  click('Pratik')
+  expect(screen.getByRole('heading', { name: 'Pratik' })).toBeInTheDocument()
 
   click('Rota')
   expect(screen.getByRole('heading', { name: 'Rota' })).toBeInTheDocument()
@@ -396,6 +399,110 @@ describe('session', () => {
 
     expect(asked).toEqual(['a4', 'a5', 'b1', 'b2', 'b3'])
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
+  })
+})
+
+describe('practice', () => {
+  // Three nouns, so that questions about a noun have two wrong options.
+  const mixedVocabulary = {
+    ...vocabulary,
+    words: vocabulary.words.map((word) =>
+      ['a1', 'a3', 'a4'].includes(word.id)
+        ? { ...word, pos: 'noun' as const, article: 'das' as const }
+        : word,
+    ),
+  }
+  const startMode = (name: RegExp) => fireEvent.click(screen.getByRole('button', { name }))
+  const getQuestion = () => within(screen.getByRole('region', { name: 'Soru' }))
+
+  /** Opens the practice screen of a user who has seen the noun a1 and the verb a2. */
+  function openPractice() {
+    store({ progress: { a1: makeProgress(), a2: makeProgress({ box: 5, learned: true }) } })
+    render(<App vocabulary={mixedVocabulary} />)
+    click('Pratik')
+  }
+
+  test('shows how many words each mode has', () => {
+    openPractice()
+
+    expect(screen.getByRole('button', { name: /^Anlam 2 kelime/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /^der \/ die \/ das 1 kelime/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /^Cümle 2 kelime/ })).toBeEnabled()
+    expect(screen.getByText('das')).toHaveClass('article-das')
+  })
+
+  test('is not available before the first words were asked', () => {
+    renderApp()
+    click('Pratik')
+
+    for (const name of [/^Anlam/, /^der/, /^Cümle/]) {
+      expect(screen.getByRole('button', { name })).toBeDisabled()
+    }
+    expect(screen.getAllByText(/Önce Bugün ekranında/)).toHaveLength(3)
+  })
+
+  test.each([
+    [/^Anlam/, 'Anlamını seç', 2],
+    [/^der/, 'Artikeli seç', 1],
+    [/^Cümle/, 'Eksik kelimeyi seç', 2],
+  ])('mode %s asks only its own question type', (name, instruction, count) => {
+    openPractice()
+    startMode(name)
+
+    for (let asked = 0; asked < count; asked++) {
+      expect(screen.getByText(instruction)).toBeInTheDocument()
+      fireEvent.click(getQuestion().getAllByRole('button')[0])
+      click('Devam')
+    }
+
+    expect(screen.getByRole('heading', { name: 'Tur bitti' })).toHaveFocus()
+  })
+
+  test('runs a round to the summary without changing the stored data', () => {
+    openPractice()
+    const stored = localStorage.getItem('wortweg:v1')
+    startMode(/^Anlam/)
+    expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+
+    const wrongId = answer(false)
+    expect(screen.getByRole('status')).toHaveTextContent('Yanlış')
+    expect(screen.queryByText(/Yarın/)).not.toBeInTheDocument()
+    click('Devam')
+    expect(answer(true)).not.toBe(wrongId)
+    click('Devam')
+
+    expect(screen.getByText('/ 2 doğru').parentElement).toHaveTextContent('1 / 2 doğru')
+    expect(screen.getByRole('heading', { name: 'Yanlış bildiğin kelimeler' })).toBeInTheDocument()
+    expect(screen.getAllByRole('listitem')).toHaveLength(1)
+    expect(screen.getByRole('listitem')).toHaveTextContent(`tr-${wrongId}`)
+    expect(localStorage.getItem('wortweg:v1')).toBe(stored)
+
+    click('Tamam')
+    expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
+  })
+
+  test('can start another round of the same mode', () => {
+    openPractice()
+    startMode(/^der/)
+    click('das')
+    click('Devam')
+    expect(screen.queryByText('Yanlış bildiğin kelimeler')).not.toBeInTheDocument()
+
+    click('Bir tur daha')
+
+    expect(screen.getByRole('region', { name: 'Soru' })).toHaveFocus()
+    expect(screen.getByText('Artikeli seç')).toBeInTheDocument()
+    expect(screen.getByRole('img', { name: '1 karttan 0 tanesi cevaplandı' })).toBeInTheDocument()
+  })
+
+  test('returns to the practice screen when it is closed', () => {
+    openPractice()
+    startMode(/^Cümle/)
+
+    click('Pratiği kapat')
+
+    expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
+    expect(vi.mocked(useAppUpdate)).toHaveBeenLastCalledWith(false)
   })
 })
 

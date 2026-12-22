@@ -14,6 +14,7 @@ Wortweg ("word path") is a mobile-first web app for learning German vocabulary w
 
 - 1,384 words in 63 themed sets, each with article, plural, Turkish meaning and an example sentence
 - Three question types with three options each: meaning, article and gap sentence
+- A practice mode for each question type, independent of the daily reviews
 - Five Leitner boxes: a word answered correctly is reviewed after 1, 2, 4 and 7 days and is then learned
 - Sets open one after another, when 80% of the previous set is well known
 - Articles are colour-coded: *der* blue, *die* red, *das* green

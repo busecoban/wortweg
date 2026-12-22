@@ -27,6 +27,9 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
 - [x] [Step 13: Documentation and release](#step-13-documentation-and-release)
 
+**Extensions**
+- [x] [Step 14: Practice modes](#step-14-practice-modes)
+
 Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
 
 ## Development workflow
@@ -46,6 +49,7 @@ Related steps share a branch and are merged together in one pull request:
 | `logic` | 5–7 |
 | `ui` | 8–10 |
 | `release` | 11–13 |
+| `practice` | 14 |
 
 CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
 
@@ -72,6 +76,10 @@ A word needs at least two days to reach box 3. A bar that counts only these word
 ### More new words
 
 When the work of the day is done, the home screen offers another batch of new words, as large as the daily goal. The words still come only from open sets, and the daily goal applies again on the next day.
+
+### Practice modes
+
+The daily session chooses the question type from the box of a word, so new users see only meaning questions at first. The practice modes let the user train one question type directly. Their answers are not stored, because extra correct answers would move words up without the waiting time that spaced repetition depends on. They use only words the user has already seen, so new words still arrive at the daily pace.
 
 ### Exporting from an installed application
 
@@ -258,7 +266,7 @@ Connect the scheduler, storage and question card into a complete session.
 - New words from a set unlocked during the reviews are added to the same session
 - Session with progress saved after every answer
 - Summary with the number of correct answers and the words from the session that are due the next day
-- Navigation between the three screens without a router library
+- Navigation between the screens without a router library
 - Message when progress cannot be saved, such as when storage is full or blocked
 
 **Tests**
@@ -332,6 +340,25 @@ Prepare the project for daily use and public presentation.
 
 **Acceptance criteria**
 - All release criteria in the definition of done are met, and the two-week daily use period can begin.
+
+### Step 14: Practice modes
+
+Let the user practise one question type at a time, separately from the daily session.
+
+**Scope**
+- Practice screen in the main menu with a mode for meaning, article and sentence questions
+- `pickPracticeRound`: up to 10 random words that were asked before, only nouns for article questions
+- Rounds with a summary of the wrong answers and a button for another round
+- Modes without any words are disabled and explain why
+
+**Tests**
+- Word selection: words asked before, nouns only for articles, round size
+- Each mode asks only its own question type
+- A complete round, another round, and closing a round early
+- Stored data is unchanged after a round
+
+**Acceptance criteria**
+- The daily session and its counters behave exactly as before.
 
 ## Out of scope
 

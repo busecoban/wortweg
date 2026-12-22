@@ -490,13 +490,65 @@ main:has(+ .navigation) {
   text-align: right;
 }
 
+.summary-buttons {
+  display: grid;
+  gap: 10px;
+}
+
+/* Practice screen */
+
+.practice-note {
+  color: var(--text-secondary);
+  font-size: 15px;
+}
+
+.practice-modes {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.practice-mode {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 18px 20px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.practice-mode:disabled {
+  background: none;
+  cursor: default;
+}
+
+.practice-mode-title {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.practice-mode-count,
+.practice-mode-description {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.practice-mode-description {
+  grid-column: 1 / -1;
+}
+
 /* Navigation */
 
 .navigation {
   position: sticky;
   bottom: 0;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   padding: 8px 8px calc(8px + env(safe-area-inset-bottom));
   border-top: 1px solid var(--border);
   background: #0c0f12;
