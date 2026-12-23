@@ -109,6 +109,8 @@ function isStoredData(value: unknown): value is StoredData {
     (value.settings.onboardingSeen === undefined ||
       typeof value.settings.onboardingSeen === 'boolean') &&
     (value.settings.readAloud === undefined || typeof value.settings.readAloud === 'boolean') &&
+    (value.settings.levelDoneShown === undefined ||
+      typeof value.settings.levelDoneShown === 'boolean') &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&

@@ -23,7 +23,7 @@ function makeWords(pos: PartOfSpeech, count: number): Word[] {
 /** One set with 15 words: 9 nouns, 3 verbs and 3 adjectives. */
 function makeVocabulary(): Vocabulary {
   return {
-    sets: [{ id: 'home', title: 'Wohnen', titleTr: 'Ev', order: 1 }],
+    sets: [{ id: 'home', title: 'Wohnen', titleTr: 'Ev', order: 1, level: 'A1–A2' }],
     words: [...makeWords('noun', 9), ...makeWords('verb', 3), ...makeWords('adj', 3)],
   }
 }
@@ -154,7 +154,7 @@ describe('sets', () => {
 
     expect(
       validateWords({
-        sets: [...sets, { id: 'travel', title: 'Reisen', titleTr: 'Seyahat', order: 2 }],
+        sets: [...sets, { id: 'travel', title: 'Reisen', titleTr: 'Seyahat', order: 2, level: 'A1–A2' }],
         words: [...words, ...travelWords],
       }),
     ).toEqual(['Set "travel" has 14 words, but needs 15 to 25'])
@@ -173,4 +173,30 @@ test('reports every problem, not only the first one', () => {
   const vocabulary = withFirstWord({ article: null, sentence: 'Kein Platz.' })
 
   expect(validateWords(vocabulary)).toHaveLength(2)
+})
+
+describe('levels', () => {
+  const withSet = (changes: object) => {
+    const { sets, words } = makeVocabulary()
+    return { sets: [{ ...sets[0], ...changes }], words } as Vocabulary
+  }
+
+  test('reports a set without a level', () => {
+    expect(validateWords(withSet({ level: undefined }))).toEqual(['Set "home" needs a level'])
+  })
+
+  test('reports an A1–A2 set after a B1 set', () => {
+    const { sets, words } = makeVocabulary()
+    const b1 = { ...sets[0], id: 'later', order: 0, level: 'B1' as const }
+
+    expect(validateWords({ sets: [...sets, b1], words })).toContain(
+      'Set "home" is A1–A2 and must come before the B1 sets',
+    )
+  })
+
+  test('reports a reference to a word that is not from an earlier level', () => {
+    expect(validateWords(withSet({ level: 'B1', earlier: ['noun-1'] }))).toEqual([
+      'Set "home" refers to "noun-1", which is not an earlier word',
+    ])
+  })
 })

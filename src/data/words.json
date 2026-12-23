@@ -4,378 +4,441 @@
       "id": "familie",
       "title": "Familie",
       "titleTr": "Aile",
+      "level": "A1–A2",
       "order": 1
     },
     {
       "id": "wohnung",
       "title": "Die Wohnung",
       "titleTr": "Ev",
+      "level": "A1–A2",
       "order": 2
     },
     {
       "id": "essen",
       "title": "Essen",
       "titleTr": "Yemek",
+      "level": "A1–A2",
       "order": 3
     },
     {
       "id": "begruessung",
       "title": "Im Gespräch",
       "titleTr": "Sohbet ederken",
+      "level": "A1–A2",
       "order": 4
     },
     {
       "id": "zahlen",
       "title": "Zahlen",
       "titleTr": "Sayılar",
+      "level": "A1–A2",
       "order": 5
     },
     {
       "id": "tag",
       "title": "Der Tag",
       "titleTr": "Gün",
+      "level": "A1–A2",
       "order": 6
     },
     {
       "id": "personalien",
       "title": "Persönliche Daten",
       "titleTr": "Kişisel bilgiler",
+      "level": "A1–A2",
       "order": 7
     },
     {
       "id": "getraenke-obst",
       "title": "Getränke, Obst und Gemüse",
       "titleTr": "İçecekler, meyveler ve sebzeler",
+      "level": "A1–A2",
       "order": 8
     },
     {
       "id": "wichtige-verben",
       "title": "Wichtige Verben",
       "titleTr": "Temel fiiller",
+      "level": "A1–A2",
       "order": 9
     },
     {
       "id": "woche",
       "title": "Die Woche",
       "titleTr": "Hafta",
+      "level": "A1–A2",
       "order": 10
     },
     {
       "id": "fragewoerter",
       "title": "Fragewörter und Konjunktionen",
       "titleTr": "Soru sözcükleri ve bağlaçlar",
+      "level": "A1–A2",
       "order": 11
     },
     {
       "id": "kleidung",
       "title": "Kleidung",
       "titleTr": "Giysiler",
+      "level": "A1–A2",
       "order": 12
     },
     {
       "id": "einkaufen",
       "title": "Einkaufen",
       "titleTr": "Alışveriş",
+      "level": "A1–A2",
       "order": 13
     },
     {
       "id": "alltag",
       "title": "Der Alltag",
       "titleTr": "Günlük yaşam",
+      "level": "A1–A2",
       "order": 14
     },
     {
       "id": "monate",
       "title": "Monate und Jahreszeiten",
       "titleTr": "Aylar ve mevsimler",
+      "level": "A1–A2",
       "order": 15
     },
     {
       "id": "praepositionen",
       "title": "Präpositionen",
       "titleTr": "Edatlar",
+      "level": "A1–A2",
       "order": 16
     },
     {
       "id": "koerper",
       "title": "Der Körper",
       "titleTr": "Vücut",
+      "level": "A1–A2",
       "order": 17
     },
     {
       "id": "farben",
       "title": "Farben und Formen",
       "titleTr": "Renkler ve biçimler",
+      "level": "A1–A2",
       "order": 18
     },
     {
       "id": "weg",
       "title": "Nach dem Weg fragen",
       "titleTr": "Yol tarifi",
+      "level": "A1–A2",
       "order": 19
     },
     {
       "id": "stadt",
       "title": "In der Stadt",
       "titleTr": "Şehirde",
+      "level": "A1–A2",
       "order": 20
     },
     {
       "id": "verkehr",
       "title": "Verkehr",
       "titleTr": "Ulaşım",
+      "level": "A1–A2",
       "order": 21
     },
     {
       "id": "verwandte",
       "title": "Freunde und Verwandte",
       "titleTr": "Arkadaşlar ve akrabalar",
+      "level": "A1–A2",
       "order": 22
     },
     {
       "id": "mengen",
       "title": "Mengen und Personen",
       "titleTr": "Miktarlar ve kişiler",
+      "level": "A1–A2",
       "order": 23
     },
     {
       "id": "kueche",
       "title": "In der Küche",
       "titleTr": "Mutfakta",
+      "level": "A1–A2",
       "order": 24
     },
     {
       "id": "restaurant",
       "title": "Im Restaurant",
       "titleTr": "Restoranda",
+      "level": "A1–A2",
       "order": 25
     },
     {
       "id": "arbeit",
       "title": "Arbeit",
       "titleTr": "İş",
+      "level": "A1–A2",
       "order": 26
     },
     {
       "id": "berufe",
       "title": "Berufe",
       "titleTr": "Meslekler",
+      "level": "A1–A2",
       "order": 27
     },
     {
       "id": "zeitadverbien",
       "title": "Zeitangaben",
       "titleTr": "Zaman ifadeleri",
+      "level": "A1–A2",
       "order": 28
     },
     {
       "id": "freizeit",
       "title": "Freizeit",
       "titleTr": "Boş zaman",
+      "level": "A1–A2",
       "order": 29
     },
     {
       "id": "gesundheit",
       "title": "Gesundheit",
       "titleTr": "Sağlık",
+      "level": "A1–A2",
       "order": 30
     },
     {
       "id": "moebel",
       "title": "Möbel und Einrichtung",
       "titleTr": "Mobilya ve eşyalar",
+      "level": "A1–A2",
       "order": 31
     },
     {
       "id": "haushalt",
       "title": "Haushalt",
       "titleTr": "Ev işleri",
+      "level": "A1–A2",
       "order": 32
     },
     {
       "id": "wetter",
       "title": "Das Wetter",
       "titleTr": "Hava durumu",
+      "level": "A1–A2",
       "order": 33
     },
     {
       "id": "schule",
       "title": "In der Schule",
       "titleTr": "Okulda",
+      "level": "A1–A2",
       "order": 34
     },
     {
       "id": "telefon-internet",
       "title": "Telefon und Internet",
       "titleTr": "Telefon ve internet",
+      "level": "A1–A2",
       "order": 35
     },
     {
       "id": "bahnhof",
       "title": "Am Bahnhof",
       "titleTr": "Garda",
+      "level": "A1–A2",
       "order": 36
     },
     {
       "id": "menschen",
       "title": "Menschen beschreiben",
       "titleTr": "İnsanları tanımlama",
+      "level": "A1–A2",
       "order": 37
     },
     {
       "id": "adverbien",
       "title": "Kleine Wörter",
       "titleTr": "Küçük sözcükler",
+      "level": "A1–A2",
       "order": 38
     },
     {
       "id": "zahlen-2",
       "title": "Mehr Zahlen",
       "titleTr": "Daha fazla sayı",
+      "level": "A1–A2",
       "order": 39
     },
     {
       "id": "gefuehle",
       "title": "Gefühle",
       "titleTr": "Duygular",
+      "level": "A1–A2",
       "order": 40
     },
     {
       "id": "feste",
       "title": "Feste und Einladungen",
       "titleTr": "Kutlamalar ve davetler",
+      "level": "A1–A2",
       "order": 41
     },
     {
       "id": "mieten",
       "title": "Mieten und Wohnen",
       "titleTr": "Kiralama ve ev hayatı",
+      "level": "A1–A2",
       "order": 42
     },
     {
       "id": "sport",
       "title": "Sport",
       "titleTr": "Spor",
+      "level": "A1–A2",
       "order": 43
     },
     {
       "id": "reisen",
       "title": "Reisen",
       "titleTr": "Seyahat",
+      "level": "A1–A2",
       "order": 44
     },
     {
       "id": "hotel",
       "title": "Hotel und Ausflüge",
       "titleTr": "Otel ve geziler",
+      "level": "A1–A2",
       "order": 45
     },
     {
       "id": "geld-bank",
       "title": "Geld und Bank",
       "titleTr": "Para ve banka",
+      "level": "A1–A2",
       "order": 46
     },
     {
       "id": "kaufen-2",
       "title": "Im Laden",
       "titleTr": "Mağazada",
+      "level": "A1–A2",
       "order": 47
     },
     {
       "id": "eigenschaften",
       "title": "Eigenschaften",
       "titleTr": "Özellikler",
+      "level": "A1–A2",
       "order": 48
     },
     {
       "id": "natur",
       "title": "Natur und Tiere",
       "titleTr": "Doğa ve hayvanlar",
+      "level": "A1–A2",
       "order": 49
     },
     {
       "id": "medien",
       "title": "Medien",
       "titleTr": "Medya",
+      "level": "A1–A2",
       "order": 50
     },
     {
       "id": "sprache",
       "title": "Sprache und Kommunikation",
       "titleTr": "Dil ve iletişim",
+      "level": "A1–A2",
       "order": 51
     },
     {
       "id": "praepositionen-2",
       "title": "Mehr Präpositionen und Adverbien",
       "titleTr": "Daha fazla edat ve zarf",
+      "level": "A1–A2",
       "order": 52
     },
     {
       "id": "probleme",
       "title": "Probleme und Hilfe",
       "titleTr": "Sorunlar ve yardım",
+      "level": "A1–A2",
       "order": 53
     },
     {
       "id": "termine",
       "title": "Termine und Veranstaltungen",
       "titleTr": "Randevular ve etkinlikler",
+      "level": "A1–A2",
       "order": 54
     },
     {
       "id": "pruefung",
       "title": "Die Prüfung",
       "titleTr": "Sınav",
+      "level": "A1–A2",
       "order": 55
     },
     {
       "id": "ausbildung",
       "title": "Ausbildung und Studium",
       "titleTr": "Meslek eğitimi ve üniversite",
+      "level": "A1–A2",
       "order": 56
     },
     {
       "id": "schulfaecher",
       "title": "Schulfächer",
       "titleTr": "Okul dersleri",
+      "level": "A1–A2",
       "order": 57
     },
     {
       "id": "post",
       "title": "Post und Papiere",
       "titleTr": "Posta ve belgeler",
+      "level": "A1–A2",
       "order": 58
     },
     {
       "id": "gewohnheiten",
       "title": "Gewohnheiten",
       "titleTr": "Alışkanlıklar",
+      "level": "A1–A2",
       "order": 59
     },
     {
       "id": "laender",
       "title": "Länder",
       "titleTr": "Ülkeler",
+      "level": "A1–A2",
       "order": 60
     },
     {
       "id": "handlungen",
       "title": "Was man tut",
       "titleTr": "Yapılan işler",
+      "level": "A1–A2",
       "order": 61
     },
     {
       "id": "meinung",
       "title": "Meinungen und Diskussionen",
       "titleTr": "Görüşler ve tartışmalar",
+      "level": "A1–A2",
       "order": 62
     },
     {
       "id": "dinge",
       "title": "Dinge",
       "titleTr": "Nesneler",
+      "level": "A1–A2",
       "order": 63
     }
   ],

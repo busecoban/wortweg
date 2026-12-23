@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
-import { makeProgress, makeVocabulary } from './logic/testData'
+import { makeLevels, makeProgress, makeVocabulary } from './logic/testData'
 import { useAppUpdate } from './useAppUpdate'
 import { stubSpeech } from './speechStub'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
@@ -283,6 +283,23 @@ describe('settings', () => {
     fireEvent.click(screen.getByRole('button', { name: /^Anlam/ }))
 
     expect(speech.spoken()).toEqual(['de-a1'])
+  })
+
+  test('says once that A1–A2 is finished', () => {
+    const progress = Object.fromEntries(
+      ['a1', 'a2', 'a3'].map((id) => [id, makeProgress({ dueDate: '2026-05-11' })]),
+    )
+    store({ progress })
+    render(<App vocabulary={makeLevels()} />)
+
+    expect(screen.getByRole('heading', { name: 'A1–A2 bitti ✓' })).toHaveFocus()
+    click('Devam')
+
+    expect(screen.getByText(/B1 · Yeni kelimeler/)).toBeInTheDocument()
+    expect(loadData(today).settings.levelDoneShown).toBe(true)
+    const levels = screen.getByRole('heading', { name: 'Seviyeler' }).closest('section')!
+    expect(levels).toHaveTextContent('3 / 3')
+    expect(levels).toHaveTextContent('0 / 3')
   })
 
   describe('import', () => {

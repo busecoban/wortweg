@@ -1,7 +1,7 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, test } from 'vitest'
 import type { ProgressById } from '../logic/session'
-import { makeProgress, makeVocabulary } from '../logic/testData'
+import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
 import { PAGE_SIZE, WordsScreen } from './WordsScreen'
 
 const today = '2026-05-10'
@@ -81,4 +81,24 @@ test('says where to start before the first word', () => {
   renderWords({})
 
   expect(screen.getByText(/Henüz kelime yok/)).toBeInTheDocument()
+})
+
+test('tags each word with its level once there are two levels', () => {
+  render(
+    <WordsScreen
+      vocabulary={makeLevels()}
+      progress={{ a1: makeProgress() }}
+      today={today}
+      focusHeading={false}
+      onSettings={() => {}}
+    />,
+  )
+
+  expect(screen.getByRole('listitem')).toHaveTextContent('A1–A2')
+})
+
+test('has no level tag while there is one level', () => {
+  renderWords({ a1: makeProgress() })
+
+  expect(screen.getByRole('listitem')).not.toHaveTextContent('A1–A2')
 })

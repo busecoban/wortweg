@@ -1,7 +1,8 @@
 import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import type { ProgressById } from '../logic/session'
-import { makeProgress, makeVocabulary } from '../logic/testData'
+import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
+import { createData } from '../storage'
 import type { DailyState } from '../types'
 import { SetScreen } from './SetScreen'
 
@@ -96,4 +97,24 @@ test('offers to continue words of the set whose first day was interrupted', () =
   fireEvent.click(screen.getByRole('button', { name: 'Yeni kelimelerine devam et (2)' }))
 
   expect(onLearn.mock.calls[0][0].map((word: { id: string }) => word.id)).toEqual(['a1', 'a2'])
+})
+
+test('lists the words of an earlier level that were seen, apart from the others', () => {
+  const levels = makeLevels()
+  render(
+    <SetScreen
+      set={{ ...levels.sets[1], earlier: ['a2', 'a3'] }}
+      vocabulary={levels}
+      data={{ ...createData(today), progress: { a2: makeProgress() } }}
+      today={today}
+      onLearn={() => {}}
+      onPractise={() => {}}
+      onClose={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+
+  const panel = screen.getByRole('heading', { name: 'A1–A2’de gördüklerin · 1 kelime' })
+  expect(panel.closest('section')).toHaveTextContent('de-a2')
+  expect(panel.closest('section')).not.toHaveTextContent('de-a3')
 })

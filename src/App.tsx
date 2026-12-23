@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react'
 import { HomeScreen } from './components/HomeScreen'
+import { LevelDone } from './components/LevelDone'
 import { Navigation, type Screen } from './components/Navigation'
 import { Onboarding } from './components/Onboarding'
 import { PracticeScreen } from './components/PracticeScreen'
@@ -12,6 +13,7 @@ import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
 import { getSessionDay } from './logic/dates'
+import { getLevelProgress, getLevels } from './logic/levels'
 import { countOpenCards } from './logic/session'
 import { addStudiedDay } from './logic/week'
 import {
@@ -58,6 +60,13 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
 
   // Someone who already has progress knows the app, for example after an update or an import.
   const isFirstLaunch = !data.settings.onboardingSeen && Object.keys(data.progress).length === 0
+
+  // Once, after the session or the import that finished A1–A2.
+  const firstLevel = getLevelProgress('A1–A2', vocabulary, data.progress)
+  const isFirstLevelDone =
+    !data.settings.levelDoneShown &&
+    getLevels(vocabulary).length > 1 &&
+    firstLevel.seen === firstLevel.total
 
   function finishOnboarding() {
     changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })
@@ -220,6 +229,13 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           onChange={changeData}
           onReset={resetProgress}
           onClose={closeSettings}
+        />
+      ) : isFirstLevelDone ? (
+        <LevelDone
+          onClose={() => {
+            changeData({ ...data, settings: { ...data.settings, levelDoneShown: true } })
+            setFocusHeading(true)
+          }}
         />
       ) : (
         <>

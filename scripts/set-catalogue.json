@@ -3,6 +3,7 @@
     "id": "familie",
     "title": "Familie",
     "titleTr": "Aile",
+    "level": "A1–A2",
     "words": [
       { "id": "vater", "de": "Vater", "article": "der", "plural": "Väter", "pos": "noun" },
       { "id": "mutter", "de": "Mutter", "article": "die", "plural": "Mütter", "pos": "noun" },
@@ -31,6 +32,7 @@
     "id": "wohnung",
     "title": "Die Wohnung",
     "titleTr": "Ev",
+    "level": "A1–A2",
     "words": [
       { "id": "wohnung", "de": "Wohnung", "article": "die", "plural": "Wohnungen", "pos": "noun" },
       { "id": "haus", "de": "Haus", "article": "das", "plural": "Häuser", "pos": "noun" },
@@ -61,6 +63,7 @@
     "id": "essen",
     "title": "Essen",
     "titleTr": "Yemek",
+    "level": "A1–A2",
     "words": [
       { "id": "essen-das", "de": "Essen", "article": "das", "plural": "Essen", "pos": "noun" },
       { "id": "brot", "de": "Brot", "article": "das", "plural": "Brote", "pos": "noun" },
@@ -90,6 +93,7 @@
     "id": "begruessung",
     "title": "Im Gespräch",
     "titleTr": "Sohbet ederken",
+    "level": "A1–A2",
     "words": [
       { "id": "hallo", "de": "hallo", "article": null, "plural": null, "pos": "other" },
       { "id": "tschues", "de": "tschüs", "article": null, "plural": null, "pos": "other" },
@@ -122,6 +126,7 @@
     "id": "zahlen",
     "title": "Zahlen",
     "titleTr": "Sayılar",
+    "level": "A1–A2",
     "words": [
       { "id": "eins", "de": "eins", "article": null, "plural": null, "pos": "other" },
       { "id": "zwei", "de": "zwei", "article": null, "plural": null, "pos": "other" },
@@ -151,6 +156,7 @@
     "id": "tag",
     "title": "Der Tag",
     "titleTr": "Gün",
+    "level": "A1–A2",
     "words": [
       { "id": "tag", "de": "Tag", "article": "der", "plural": "Tage", "pos": "noun" },
       { "id": "morgen-der", "de": "Morgen", "article": "der", "plural": "Morgen", "pos": "noun" },
@@ -179,6 +185,7 @@
     "id": "personalien",
     "title": "Persönliche Daten",
     "titleTr": "Kişisel bilgiler",
+    "level": "A1–A2",
     "words": [
       { "id": "name", "de": "Name", "article": "der", "plural": "Namen", "pos": "noun" },
       { "id": "vorname", "de": "Vorname", "article": "der", "plural": "Vornamen", "pos": "noun" },
@@ -210,6 +217,7 @@
     "id": "getraenke-obst",
     "title": "Getränke, Obst und Gemüse",
     "titleTr": "İçecekler, meyveler ve sebzeler",
+    "level": "A1–A2",
     "words": [
       { "id": "getraenk", "de": "Getränk", "article": "das", "plural": "Getränke", "pos": "noun" },
       { "id": "wasser", "de": "Wasser", "article": "das", "plural": null, "pos": "noun" },
@@ -241,6 +249,7 @@
     "id": "wichtige-verben",
     "title": "Wichtige Verben",
     "titleTr": "Temel fiiller",
+    "level": "A1–A2",
     "words": [
       { "id": "sein", "de": "sein", "article": null, "plural": null, "pos": "verb" },
       { "id": "haben", "de": "haben", "article": null, "plural": null, "pos": "verb" },
@@ -269,6 +278,7 @@
     "id": "woche",
     "title": "Die Woche",
     "titleTr": "Hafta",
+    "level": "A1–A2",
     "words": [
       { "id": "montag", "de": "Montag", "article": "der", "plural": "Montage", "pos": "noun" },
       { "id": "dienstag", "de": "Dienstag", "article": "der", "plural": "Dienstage", "pos": "noun" },
@@ -298,6 +308,7 @@
     "id": "fragewoerter",
     "title": "Fragewörter und Konjunktionen",
     "titleTr": "Soru sözcükleri ve bağlaçlar",
+    "level": "A1–A2",
     "words": [
       { "id": "wer", "de": "wer", "article": null, "plural": null, "pos": "other" },
       { "id": "was", "de": "was", "article": null, "plural": null, "pos": "other" },
@@ -325,6 +336,7 @@
     "id": "kleidung",
     "title": "Kleidung",
     "titleTr": "Giysiler",
+    "level": "A1–A2",
     "words": [
       { "id": "kleidung", "de": "Kleidung", "article": "die", "plural": null, "pos": "noun" },
       { "id": "hose", "de": "Hose", "article": "die", "plural": "Hosen", "pos": "noun" },
@@ -355,6 +367,7 @@
     "id": "einkaufen",
     "title": "Einkaufen",
     "titleTr": "Alışveriş",
+    "level": "A1–A2",
     "words": [
       { "id": "geschaeft", "de": "Geschäft", "article": "das", "plural": "Geschäfte", "pos": "noun" },
       { "id": "supermarkt", "de": "Supermarkt", "article": "der", "plural": "Supermärkte", "pos": "noun" },
@@ -386,6 +399,7 @@
     "id": "alltag",
     "title": "Der Alltag",
     "titleTr": "Günlük yaşam",
+    "level": "A1–A2",
     "words": [
       { "id": "aufstehen", "de": "aufstehen", "article": null, "plural": null, "pos": "verb" },
       { "id": "wecken", "de": "wecken", "article": null, "plural": null, "pos": "verb" },
@@ -417,6 +431,7 @@
     "id": "monate",
     "title": "Monate und Jahreszeiten",
     "titleTr": "Aylar ve mevsimler",
+    "level": "A1–A2",
     "words": [
       { "id": "januar", "de": "Januar", "article": "der", "plural": null, "pos": "noun" },
       { "id": "februar", "de": "Februar", "article": "der", "plural": null, "pos": "noun" },
@@ -442,6 +457,7 @@
     "id": "praepositionen",
     "title": "Präpositionen",
     "titleTr": "Edatlar",
+    "level": "A1–A2",
     "words": [
       { "id": "an", "de": "an", "article": null, "plural": null, "pos": "other" },
       { "id": "auf", "de": "auf", "article": null, "plural": null, "pos": "other" },
@@ -471,6 +487,7 @@
     "id": "koerper",
     "title": "Der Körper",
     "titleTr": "Vücut",
+    "level": "A1–A2",
     "words": [
       { "id": "koerper", "de": "Körper", "article": "der", "plural": "Körper", "pos": "noun" },
       { "id": "kopf", "de": "Kopf", "article": "der", "plural": "Köpfe", "pos": "noun" },
@@ -501,6 +518,7 @@
     "id": "farben",
     "title": "Farben und Formen",
     "titleTr": "Renkler ve biçimler",
+    "level": "A1–A2",
     "words": [
       { "id": "farbe", "de": "Farbe", "article": "die", "plural": "Farben", "pos": "noun" },
       { "id": "stift", "de": "Stift", "article": "der", "plural": "Stifte", "pos": "noun" },
@@ -528,6 +546,7 @@
     "id": "weg",
     "title": "Nach dem Weg fragen",
     "titleTr": "Yol tarifi",
+    "level": "A1–A2",
     "words": [
       { "id": "weg-der", "de": "Weg", "article": "der", "plural": "Wege", "pos": "noun" },
       { "id": "ecke", "de": "Ecke", "article": "die", "plural": "Ecken", "pos": "noun" },
@@ -558,6 +577,7 @@
     "id": "stadt",
     "title": "In der Stadt",
     "titleTr": "Şehirde",
+    "level": "A1–A2",
     "words": [
       { "id": "stadt", "de": "Stadt", "article": "die", "plural": "Städte", "pos": "noun" },
       { "id": "dorf", "de": "Dorf", "article": "das", "plural": "Dörfer", "pos": "noun" },
@@ -588,6 +608,7 @@
     "id": "verkehr",
     "title": "Verkehr",
     "titleTr": "Ulaşım",
+    "level": "A1–A2",
     "words": [
       { "id": "verkehr", "de": "Verkehr", "article": "der", "plural": null, "pos": "noun" },
       { "id": "verkehrsmittel", "de": "Verkehrsmittel", "article": "das", "plural": "Verkehrsmittel", "pos": "noun" },
@@ -620,6 +641,7 @@
     "id": "verwandte",
     "title": "Freunde und Verwandte",
     "titleTr": "Arkadaşlar ve akrabalar",
+    "level": "A1–A2",
     "words": [
       { "id": "oma", "de": "Oma", "article": "die", "plural": "Omas", "pos": "noun" },
       { "id": "opa", "de": "Opa", "article": "der", "plural": "Opas", "pos": "noun" },
@@ -651,6 +673,7 @@
     "id": "mengen",
     "title": "Mengen und Personen",
     "titleTr": "Miktarlar ve kişiler",
+    "level": "A1–A2",
     "words": [
       { "id": "alle", "de": "alle", "article": null, "plural": null, "pos": "other" },
       { "id": "andere", "de": "andere", "article": null, "plural": null, "pos": "other" },
@@ -679,6 +702,7 @@
     "id": "kueche",
     "title": "In der Küche",
     "titleTr": "Mutfakta",
+    "level": "A1–A2",
     "words": [
       { "id": "geschirr", "de": "Geschirr", "article": "das", "plural": null, "pos": "noun" },
       { "id": "teller", "de": "Teller", "article": "der", "plural": "Teller", "pos": "noun" },
@@ -708,6 +732,7 @@
     "id": "restaurant",
     "title": "Im Restaurant",
     "titleTr": "Restoranda",
+    "level": "A1–A2",
     "words": [
       { "id": "restaurant", "de": "Restaurant", "article": "das", "plural": "Restaurants", "pos": "noun" },
       { "id": "caf-", "de": "Café", "article": "das", "plural": "Cafés", "pos": "noun" },
@@ -739,6 +764,7 @@
     "id": "arbeit",
     "title": "Arbeit",
     "titleTr": "İş",
+    "level": "A1–A2",
     "words": [
       { "id": "arbeit", "de": "Arbeit", "article": "die", "plural": "Arbeiten", "pos": "noun" },
       { "id": "job", "de": "Job", "article": "der", "plural": "Jobs", "pos": "noun" },
@@ -769,6 +795,7 @@
     "id": "berufe",
     "title": "Berufe",
     "titleTr": "Meslekler",
+    "level": "A1–A2",
     "words": [
       { "id": "baecker", "de": "Bäcker", "article": "der", "plural": "Bäcker", "pos": "noun" },
       { "id": "fahrer", "de": "Fahrer", "article": "der", "plural": "Fahrer", "pos": "noun" },
@@ -797,6 +824,7 @@
     "id": "zeitadverbien",
     "title": "Zeitangaben",
     "titleTr": "Zaman ifadeleri",
+    "level": "A1–A2",
     "words": [
       { "id": "dann", "de": "dann", "article": null, "plural": null, "pos": "other" },
       { "id": "zuerst", "de": "zuerst", "article": null, "plural": null, "pos": "other" },
@@ -823,6 +851,7 @@
     "id": "freizeit",
     "title": "Freizeit",
     "titleTr": "Boş zaman",
+    "level": "A1–A2",
     "words": [
       { "id": "freizeit", "de": "Freizeit", "article": "die", "plural": null, "pos": "noun" },
       { "id": "hobby", "de": "Hobby", "article": "das", "plural": "Hobbys", "pos": "noun" },
@@ -855,6 +884,7 @@
     "id": "gesundheit",
     "title": "Gesundheit",
     "titleTr": "Sağlık",
+    "level": "A1–A2",
     "words": [
       { "id": "arzt", "de": "Arzt", "article": "der", "plural": "Ärzte", "pos": "noun" },
       { "id": "krankenschwester", "de": "Krankenschwester", "article": "die", "plural": "Krankenschwestern", "pos": "noun" },
@@ -886,6 +916,7 @@
     "id": "moebel",
     "title": "Möbel und Einrichtung",
     "titleTr": "Mobilya ve eşyalar",
+    "level": "A1–A2",
     "words": [
       { "id": "moebel", "de": "Möbel", "article": "die", "plural": "Möbel", "pos": "noun" },
       { "id": "tisch", "de": "Tisch", "article": "der", "plural": "Tische", "pos": "noun" },
@@ -915,6 +946,7 @@
     "id": "haushalt",
     "title": "Haushalt",
     "titleTr": "Ev işleri",
+    "level": "A1–A2",
     "words": [
       { "id": "haushalt", "de": "Haushalt", "article": "der", "plural": "Haushalte", "pos": "noun" },
       { "id": "waesche", "de": "Wäsche", "article": "die", "plural": null, "pos": "noun" },
@@ -944,6 +976,7 @@
     "id": "wetter",
     "title": "Das Wetter",
     "titleTr": "Hava durumu",
+    "level": "A1–A2",
     "words": [
       { "id": "wetter", "de": "Wetter", "article": "das", "plural": null, "pos": "noun" },
       { "id": "sonne", "de": "Sonne", "article": "die", "plural": "Sonnen", "pos": "noun" },
@@ -971,6 +1004,7 @@
     "id": "schule",
     "title": "In der Schule",
     "titleTr": "Okulda",
+    "level": "A1–A2",
     "words": [
       { "id": "schule", "de": "Schule", "article": "die", "plural": "Schulen", "pos": "noun" },
       { "id": "schueler", "de": "Schüler", "article": "der", "plural": "Schüler", "pos": "noun" },
@@ -1002,6 +1036,7 @@
     "id": "telefon-internet",
     "title": "Telefon und Internet",
     "titleTr": "Telefon ve internet",
+    "level": "A1–A2",
     "words": [
       { "id": "telefon", "de": "Telefon", "article": "das", "plural": "Telefone", "pos": "noun" },
       { "id": "handy", "de": "Handy", "article": "das", "plural": "Handys", "pos": "noun" },
@@ -1034,6 +1069,7 @@
     "id": "bahnhof",
     "title": "Am Bahnhof",
     "titleTr": "Garda",
+    "level": "A1–A2",
     "words": [
       { "id": "bahnhof", "de": "Bahnhof", "article": "der", "plural": "Bahnhöfe", "pos": "noun" },
       { "id": "bahnsteig", "de": "Bahnsteig", "article": "der", "plural": "Bahnsteige", "pos": "noun" },
@@ -1063,6 +1099,7 @@
     "id": "menschen",
     "title": "Menschen beschreiben",
     "titleTr": "İnsanları tanımlama",
+    "level": "A1–A2",
     "words": [
       { "id": "mensch", "de": "Mensch", "article": "der", "plural": "Menschen", "pos": "noun" },
       { "id": "person", "de": "Person", "article": "die", "plural": "Personen", "pos": "noun" },
@@ -1095,6 +1132,7 @@
     "id": "adverbien",
     "title": "Kleine Wörter",
     "titleTr": "Küçük sözcükler",
+    "level": "A1–A2",
     "words": [
       { "id": "sehr", "de": "sehr", "article": null, "plural": null, "pos": "other" },
       { "id": "nur", "de": "nur", "article": null, "plural": null, "pos": "other" },
@@ -1124,6 +1162,7 @@
     "id": "zahlen-2",
     "title": "Mehr Zahlen",
     "titleTr": "Daha fazla sayı",
+    "level": "A1–A2",
     "words": [
       { "id": "dreizehn", "de": "dreizehn", "article": null, "plural": null, "pos": "other" },
       { "id": "vierzehn", "de": "vierzehn", "article": null, "plural": null, "pos": "other" },
@@ -1155,6 +1194,7 @@
     "id": "gefuehle",
     "title": "Gefühle",
     "titleTr": "Duygular",
+    "level": "A1–A2",
     "words": [
       { "id": "angst", "de": "Angst", "article": "die", "plural": "Ängste", "pos": "noun" },
       { "id": "glueck", "de": "Glück", "article": "das", "plural": null, "pos": "noun" },
@@ -1185,6 +1225,7 @@
     "id": "feste",
     "title": "Feste und Einladungen",
     "titleTr": "Kutlamalar ve davetler",
+    "level": "A1–A2",
     "words": [
       { "id": "fest", "de": "Fest", "article": "das", "plural": "Feste", "pos": "noun" },
       { "id": "feier", "de": "Feier", "article": "die", "plural": "Feiern", "pos": "noun" },
@@ -1217,6 +1258,7 @@
     "id": "mieten",
     "title": "Mieten und Wohnen",
     "titleTr": "Kiralama ve ev hayatı",
+    "level": "A1–A2",
     "words": [
       { "id": "miete", "de": "Miete", "article": "die", "plural": "Mieten", "pos": "noun" },
       { "id": "vermieter", "de": "Vermieter", "article": "der", "plural": "Vermieter", "pos": "noun" },
@@ -1246,6 +1288,7 @@
     "id": "sport",
     "title": "Sport",
     "titleTr": "Spor",
+    "level": "A1–A2",
     "words": [
       { "id": "sport", "de": "Sport", "article": "der", "plural": null, "pos": "noun" },
       { "id": "fussball", "de": "Fußball", "article": "der", "plural": "Fußbälle", "pos": "noun" },
@@ -1277,6 +1320,7 @@
     "id": "reisen",
     "title": "Reisen",
     "titleTr": "Seyahat",
+    "level": "A1–A2",
     "words": [
       { "id": "reise", "de": "Reise", "article": "die", "plural": "Reisen", "pos": "noun" },
       { "id": "urlaub", "de": "Urlaub", "article": "der", "plural": "Urlaube", "pos": "noun" },
@@ -1309,6 +1353,7 @@
     "id": "hotel",
     "title": "Hotel und Ausflüge",
     "titleTr": "Otel ve geziler",
+    "level": "A1–A2",
     "words": [
       { "id": "hotel", "de": "Hotel", "article": "das", "plural": "Hotels", "pos": "noun" },
       { "id": "unterkunft", "de": "Unterkunft", "article": "die", "plural": "Unterkünfte", "pos": "noun" },
@@ -1341,6 +1386,7 @@
     "id": "geld-bank",
     "title": "Geld und Bank",
     "titleTr": "Para ve banka",
+    "level": "A1–A2",
     "words": [
       { "id": "bank-banken", "de": "Bank", "article": "die", "plural": "Banken", "pos": "noun" },
       { "id": "konto", "de": "Konto", "article": "das", "plural": "Konten", "pos": "noun" },
@@ -1368,6 +1414,7 @@
     "id": "kaufen-2",
     "title": "Im Laden",
     "titleTr": "Mağazada",
+    "level": "A1–A2",
     "words": [
       { "id": "laden", "de": "Laden", "article": "der", "plural": "Läden", "pos": "noun" },
       { "id": "flohmarkt", "de": "Flohmarkt", "article": "der", "plural": "Flohmärkte", "pos": "noun" },
@@ -1399,6 +1446,7 @@
     "id": "eigenschaften",
     "title": "Eigenschaften",
     "titleTr": "Özellikler",
+    "level": "A1–A2",
     "words": [
       { "id": "einfach", "de": "einfach", "article": null, "plural": null, "pos": "adj" },
       { "id": "normal", "de": "normal", "article": null, "plural": null, "pos": "adj" },
@@ -1428,6 +1476,7 @@
     "id": "natur",
     "title": "Natur und Tiere",
     "titleTr": "Doğa ve hayvanlar",
+    "level": "A1–A2",
     "words": [
       { "id": "natur", "de": "Natur", "article": "die", "plural": null, "pos": "noun" },
       { "id": "landschaft", "de": "Landschaft", "article": "die", "plural": "Landschaften", "pos": "noun" },
@@ -1459,6 +1508,7 @@
     "id": "medien",
     "title": "Medien",
     "titleTr": "Medya",
+    "level": "A1–A2",
     "words": [
       { "id": "fernseher", "de": "Fernseher", "article": "der", "plural": "Fernseher", "pos": "noun" },
       { "id": "radio", "de": "Radio", "article": "das", "plural": "Radios", "pos": "noun" },
@@ -1491,6 +1541,7 @@
     "id": "sprache",
     "title": "Sprache und Kommunikation",
     "titleTr": "Dil ve iletişim",
+    "level": "A1–A2",
     "words": [
       { "id": "sprache", "de": "Sprache", "article": "die", "plural": "Sprachen", "pos": "noun" },
       { "id": "buchstabe", "de": "Buchstabe", "article": "der", "plural": "Buchstaben", "pos": "noun" },
@@ -1521,6 +1572,7 @@
     "id": "praepositionen-2",
     "title": "Mehr Präpositionen und Adverbien",
     "titleTr": "Daha fazla edat ve zarf",
+    "level": "A1–A2",
     "words": [
       { "id": "ab", "de": "ab", "article": null, "plural": null, "pos": "other" },
       { "id": "ausser", "de": "außer", "article": null, "plural": null, "pos": "other" },
@@ -1548,6 +1600,7 @@
     "id": "probleme",
     "title": "Probleme und Hilfe",
     "titleTr": "Sorunlar ve yardım",
+    "level": "A1–A2",
     "words": [
       { "id": "problem", "de": "Problem", "article": "das", "plural": "Probleme", "pos": "noun" },
       { "id": "hilfe", "de": "Hilfe", "article": "die", "plural": null, "pos": "noun" },
@@ -1580,6 +1633,7 @@
     "id": "termine",
     "title": "Termine und Veranstaltungen",
     "titleTr": "Randevular ve etkinlikler",
+    "level": "A1–A2",
     "words": [
       { "id": "veranstaltung", "de": "Veranstaltung", "article": "die", "plural": "Veranstaltungen", "pos": "noun" },
       { "id": "ausstellung", "de": "Ausstellung", "article": "die", "plural": "Ausstellungen", "pos": "noun" },
@@ -1612,6 +1666,7 @@
     "id": "pruefung",
     "title": "Die Prüfung",
     "titleTr": "Sınav",
+    "level": "A1–A2",
     "words": [
       { "id": "pruefung", "de": "Prüfung", "article": "die", "plural": "Prüfungen", "pos": "noun" },
       { "id": "pruefer", "de": "Prüfer", "article": "der", "plural": "Prüfer", "pos": "noun" },
@@ -1644,6 +1699,7 @@
     "id": "ausbildung",
     "title": "Ausbildung und Studium",
     "titleTr": "Meslek eğitimi ve üniversite",
+    "level": "A1–A2",
     "words": [
       { "id": "ausbildung", "de": "Ausbildung", "article": "die", "plural": "Ausbildungen", "pos": "noun" },
       { "id": "auszubildende", "de": "Auszubildende", "article": "der", "plural": "Auszubildenden", "pos": "noun" },
@@ -1673,6 +1729,7 @@
     "id": "schulfaecher",
     "title": "Schulfächer",
     "titleTr": "Okul dersleri",
+    "level": "A1–A2",
     "words": [
       { "id": "biologie", "de": "Biologie", "article": "die", "plural": null, "pos": "noun" },
       { "id": "chemie", "de": "Chemie", "article": "die", "plural": null, "pos": "noun" },
@@ -1702,6 +1759,7 @@
     "id": "post",
     "title": "Post und Papiere",
     "titleTr": "Posta ve belgeler",
+    "level": "A1–A2",
     "words": [
       { "id": "post", "de": "Post", "article": "die", "plural": null, "pos": "noun" },
       { "id": "brief", "de": "Brief", "article": "der", "plural": "Briefe", "pos": "noun" },
@@ -1733,6 +1791,7 @@
     "id": "gewohnheiten",
     "title": "Gewohnheiten",
     "titleTr": "Alışkanlıklar",
+    "level": "A1–A2",
     "words": [
       { "id": "morgens", "de": "morgens", "article": null, "plural": null, "pos": "other" },
       { "id": "vormittags", "de": "vormittags", "article": null, "plural": null, "pos": "other" },
@@ -1755,6 +1814,7 @@
     "id": "laender",
     "title": "Länder",
     "titleTr": "Ülkeler",
+    "level": "A1–A2",
     "words": [
       { "id": "deutschland", "de": "Deutschland", "article": "das", "plural": null, "pos": "noun" },
       { "id": "oesterreich", "de": "Österreich", "article": "das", "plural": null, "pos": "noun" },
@@ -1787,6 +1847,7 @@
     "id": "handlungen",
     "title": "Was man tut",
     "titleTr": "Yapılan işler",
+    "level": "A1–A2",
     "words": [
       { "id": "aendern", "de": "ändern", "article": null, "plural": null, "pos": "verb" },
       { "id": "ansehen", "de": "ansehen", "article": null, "plural": null, "pos": "verb" },
@@ -1809,6 +1870,7 @@
     "id": "meinung",
     "title": "Meinungen und Diskussionen",
     "titleTr": "Görüşler ve tartışmalar",
+    "level": "A1–A2",
     "words": [
       { "id": "meinung", "de": "Meinung", "article": "die", "plural": "Meinungen", "pos": "noun" },
       { "id": "ahnung", "de": "Ahnung", "article": "die", "plural": "Ahnungen", "pos": "noun" },
@@ -1841,6 +1903,7 @@
     "id": "dinge",
     "title": "Dinge",
     "titleTr": "Nesneler",
+    "level": "A1–A2",
     "words": [
       { "id": "ding", "de": "Ding", "article": "das", "plural": "Dinge", "pos": "noun" },
       { "id": "sache", "de": "Sache", "article": "die", "plural": "Sachen", "pos": "noun" },
