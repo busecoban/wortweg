@@ -38,6 +38,8 @@ test('signs in, shows the account and signs out', async () => {
 
   expect(await screen.findByText('ada@example.com')).toBeInTheDocument()
   expect(screen.getByText('Eşitlendi')).toBeInTheDocument()
+  expect(screen.getByRole('heading', { name: 'Yedek' })).toBeInTheDocument()
+  expect(screen.queryByRole('heading', { name: 'İlerleme bu cihazda' })).not.toBeInTheDocument()
   click('Çıkış yap')
   expect(await screen.findByRole('button', { name: 'Google ile giriş yap' })).toBeInTheDocument()
   expect(Object.keys(loadData(today).progress)).toEqual(['a1'])
