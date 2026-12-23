@@ -17,6 +17,7 @@ function renderWords(progress: ProgressById, size = 6) {
       focusHeading={false}
       onSettings={() => {}}
       onOpenSet={onOpenSet}
+      onPractiseVerb={() => {}}
     />,
   )
 }
@@ -105,6 +106,7 @@ test('tags each word with its level once there are two levels', () => {
       focusHeading={false}
       onSettings={() => {}}
       onOpenSet={onOpenSet}
+      onPractiseVerb={() => {}}
     />,
   )
 

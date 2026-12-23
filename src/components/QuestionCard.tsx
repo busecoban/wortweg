@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Question, QuestionOption } from '../logic/question'
+import { getSentence, TENSE_NAMES } from '../logic/verbs'
 import type { QuestionType } from '../types'
 import { CheckIcon, CrossIcon, RepeatIcon } from './icons'
+import { VerbLine } from './VerbSheet'
 import { ArticleLabel, WordLabel } from './WordLabel'
 
 const INSTRUCTIONS: Record<QuestionType, string> = {
@@ -10,6 +12,7 @@ const INSTRUCTIONS: Record<QuestionType, string> = {
   sentence: 'Eksik kelimeyi seç',
   reverse: 'Almancasını seç',
   plural: 'Çoğulunu seç',
+  conjugation: 'Fiili çek',
 }
 /** Longer words need a smaller font to fit on a phone. */
 const LONG_WORD_LENGTH = 11
@@ -59,7 +62,14 @@ export function QuestionCard({
     <section ref={card} className="question" aria-label="Soru" tabIndex={-1}>
       {isNew && <p className="new-word">Yeni kelime</p>}
       <div className="prompt">
-        <p className="instruction">{INSTRUCTIONS[type]}</p>
+        <p className="instruction">
+          {INSTRUCTIONS[type]}
+          {question.conjugation && (
+            <span className="tense-tag" lang="de">
+              {TENSE_NAMES[question.conjugation.tense]}
+            </span>
+          )}
+        </p>
         <Prompt question={question} />
         {hint && <p className="hint">{hint}</p>}
       </div>
@@ -91,8 +101,15 @@ export function QuestionCard({
                 <WordLabel word={word} showPlural />
               </p>
               <p className="full-card-meaning">{word.tr}</p>
-              <p lang="de">{word.sentence.replace('___', word.de)}</p>
-              <p className="full-card-translation">{word.sentenceTr}</p>
+              {question.conjugation ? (
+                <p lang="de">{getSentence(question.conjugation)}</p>
+              ) : (
+                <>
+                  <p lang="de">{word.sentence.replace('___', word.de)}</p>
+                  <p className="full-card-translation">{word.sentenceTr}</p>
+                </>
+              )}
+              <VerbLine word={word} />
             </div>
             {!selected.correct && !isPractice && (
               <p className="repeat-note">
@@ -120,7 +137,22 @@ export function QuestionCard({
   )
 }
 
-function Prompt({ question: { word, type } }: { question: Question }) {
+function Prompt({ question: { word, type, conjugation } }: { question: Question }) {
+  if (conjugation) {
+    const gap = <span className="gap" role="img" aria-label="boşluk" />
+    return (
+      <>
+        <h2 className="prompt-sentence" lang="de">
+          {conjugation.subject} {gap} {conjugation.frame}
+          {conjugation.answer.length > 1 && <> {gap}</>}.
+        </h2>
+        <p lang="de">
+          <strong>{word.de}</strong>
+        </p>
+      </>
+    )
+  }
+
   if (type === 'sentence') {
     const [before, after] = word.sentence.split('___')
     return (

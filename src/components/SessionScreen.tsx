@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
 import { hasPluralQuestion } from '../logic/plural'
+import { getTensesForBox, getVerb } from '../logic/verbs'
 import { createQuestion, type Question } from '../logic/question'
 import { getOpenTypes, reviewType } from '../logic/scheduler'
 import { countQuestions, getFollowUps, pickSession, type ProgressById } from '../logic/session'
@@ -93,10 +94,16 @@ export function SessionScreen({
         word.pos,
         Math.random,
         entry?.retryType,
-        hasPluralQuestion(word),
+        hasPluralQuestion(word) ? 'plural' : getVerb(word) ? 'conjugation' : undefined,
       )
     return {
-      question: createQuestion(word, type, vocabulary.words, Math.random),
+      question: createQuestion(
+        word,
+        type,
+        vocabulary.words,
+        Math.random,
+        getTensesForBox(entry?.box ?? 1),
+      ),
       isNew: !entry,
       // The check of a skipped word goes back to box 1, where only the meaning is asked.
       keepsType: entry !== undefined && entry.box >= 3 && !entry.skipCheck,

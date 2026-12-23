@@ -314,15 +314,20 @@ describe('a review of a noun with a plural question', () => {
     [0.5, 'reverse'],
     [0.9, 'article'],
   ])('asks by chance %s the %s question', (roll, type) => {
-    expect(reviewType(3, 'noun', () => roll, undefined, true)).toBe(type)
+    expect(reviewType(3, 'noun', () => roll, undefined, 'plural')).toBe(type)
   })
 
   test('asks the failed plural again, and drops it if the plural is gone', () => {
-    expect(reviewType(3, 'noun', () => 0.9, 'plural', true)).toBe('plural')
-    expect(reviewType(3, 'noun', () => 0.9, 'plural', false)).toBe('article')
+    expect(reviewType(3, 'noun', () => 0.9, 'plural', 'plural')).toBe('plural')
+    expect(reviewType(3, 'noun', () => 0.9, 'plural')).toBe('article')
   })
 
   test('never asks the plural in the first boxes', () => {
-    expect(reviewType(2, 'noun', () => 0, undefined, true)).toBe('meaning')
+    expect(reviewType(2, 'noun', () => 0, undefined, 'plural')).toBe('meaning')
   })
+})
+
+test('a verb can be asked for its forms from box 3 on', () => {
+  expect(reviewType(3, 'verb', () => 0.2, undefined, 'conjugation')).toBe('conjugation')
+  expect(reviewType(2, 'verb', () => 0.2, undefined, 'conjugation')).not.toBe('conjugation')
 })

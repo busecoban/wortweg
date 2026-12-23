@@ -4,7 +4,7 @@
 A mobile-first, offline PWA for learning German vocabulary (word, article, plural and meaning), first at A1–A2 and then at B1, through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
-- [x] **Five question types:** every card is a 3-option multiple choice question, and the app checks the answer:
+- [x] **Six question types:** every card is a 3-option multiple choice question, and the app checks the answer:
   - *Meaning:* `das Haus` is shown, pick the Turkish meaning (ev / araba / okul).
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
@@ -106,6 +106,14 @@ All of these rules live in pure functions (`schedule`, `pickSession`, `pickPract
 - 30 meaning questions, one word per set, from easy to hard (18 A1–A2, 12 B1), with "Bilmiyorum". No answer is shown.
 - With at least 80% of the A1–A2 answers right, new words start at B1, else at the first A1–A2 set of the test with a mistake.
 - Only new words answered correctly go to box 4 and are checked after a week. Other progress does not change. Closing the test changes nothing.
+
+### Verb forms
+
+- Every verb has all its forms offline: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I and II, Konjunktiv II and Imperativ.
+- A conjugation question is a gap sentence with its subject, the infinitive and the tense, with three options; two-part forms fill two gaps. From box 3 on, a verb review asks a form, the German word or the sentence with a chance of one third each. Box 3 asks Präsens, box 4 also Perfekt and Präteritum, box 5 also Plusquamperfekt and Futur.
+- Pratik has a "Fiil çekimi" round (every tense but the imperative, which has no gap sentence).
+- After an answer, a verb card shows its short line, which opens the table.
+- Kelimelerim has a "Fiiller" tab with search and the filters Gördüklerim, Düzensiz, Ayrılan and Hepsi. A verb page shows tags, principal parts, the table and starts a round with that verb.
 
 ### Study cards
 

@@ -68,7 +68,11 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** The running session: the day it started and, if it is not the daily task, its words. */
   const [session, setSession] = useState<{ startDay: LocalDate; extraWords?: Word[] } | null>(null)
   /** The practice round that is running. */
-  const [practice, setPractice] = useState<{ mode: PracticeMode; setId?: string } | null>(null)
+  const [practice, setPractice] = useState<{
+    mode: PracticeMode
+    setId?: string
+    verbId?: string
+  } | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
   /** The study cards that are open. */
   const [cards, setCards] = useState<Word[] | null>(null)
@@ -271,6 +275,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           {...common}
           progress={data.progress}
           today={today}
+          onPractiseVerb={(verbId) => setPractice({ mode: 'conjugation', verbId })}
           onOpenSet={(setId) => {
             changeScreen('route')
             setOpenSetId(setId)

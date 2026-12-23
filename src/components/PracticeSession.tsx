@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { pickPracticeRound } from '../logic/practice'
+import { pickPracticeRound, pickVerbRound } from '../logic/practice'
 import { createQuestion, type Question } from '../logic/question'
 import type { ProgressById } from '../logic/session'
 import type { PracticeMode, Vocabulary } from '../types'
@@ -11,6 +11,8 @@ interface PracticeSessionProps {
   mode: PracticeMode
   /** Limits the round to the words of this set. */
   setId?: string
+  /** Practises the tenses of one verb. */
+  verbId?: string
   vocabulary: Vocabulary
   progress: ProgressById
   onClose: () => void
@@ -26,6 +28,7 @@ interface PracticeSessionProps {
 export function PracticeSession({
   mode,
   setId,
+  verbId,
   vocabulary,
   progress,
   onClose,
@@ -33,8 +36,11 @@ export function PracticeSession({
   onFinish,
 }: PracticeSessionProps) {
   const [questions] = useState<Question[]>(() =>
-    pickPracticeRound(mode, vocabulary, progress, Math.random, setId).map(({ word, type }) =>
-      createQuestion(word, type, vocabulary.words, Math.random),
+    (verbId
+      ? pickVerbRound(vocabulary.words.find((word) => word.id === verbId)!, Math.random)
+      : pickPracticeRound(mode, vocabulary, progress, Math.random, setId)
+    ).map(({ word, type, tense }) =>
+      createQuestion(word, type, vocabulary.words, Math.random, tense && [tense]),
     ),
   )
   const [position, setPosition] = useState(0)

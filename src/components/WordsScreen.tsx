@@ -4,10 +4,12 @@ import { getLevels, getWordLevel } from '../logic/levels'
 import type { ProgressById } from '../logic/session'
 import { getStage, isHard, STAGE_NAMES } from '../logic/stages'
 import { searchWords } from '../logic/search'
+import { getVerb } from '../logic/verbs'
 import type { LocalDate, Vocabulary, Word, WordProgress } from '../types'
 import { SearchIcon } from './icons'
 import { ScreenHeader } from './ScreenHeader'
 import { WordLabel } from './WordLabel'
+import { VerbList } from './VerbList'
 import { WordPage } from './WordPage'
 
 /** The number of words that are shown before the button for older ones. */
@@ -38,6 +40,7 @@ interface WordsScreenProps {
   onSettings: () => void
   /** Leaves for the page of a set on the route. */
   onOpenSet: (setId: string) => void
+  onPractiseVerb: (wordId: string) => void
 }
 
 /**
@@ -51,7 +54,10 @@ export function WordsScreen({
   focusHeading,
   onSettings,
   onOpenSet,
+  onPractiseVerb,
 }: WordsScreenProps) {
+  const [tab, setTab] = useState<'words' | 'verbs'>('words')
+  const hasVerbs = vocabulary.words.some((word) => getVerb(word))
   const [filter, setFilter] = useState<Filter>('learning')
   const [query, setQuery] = useState('')
   const [pages, setPages] = useState(1)
@@ -118,6 +124,7 @@ export function WordsScreen({
         set={vocabulary.sets.find((set) => set.id === openWord.setId)!}
         entry={progress[openWord.id]}
         onOpenSet={onOpenSet}
+        onPractiseVerb={onPractiseVerb}
         onClose={() => setOpenWord(null)}
       />
     )
@@ -132,6 +139,30 @@ export function WordsScreen({
         onSettings={onSettings}
       />
 
+      {hasVerbs && (
+        <div className="tabs" role="group" aria-label="Liste">
+          <button type="button" aria-pressed={tab === 'words'} onClick={() => setTab('words')}>
+            Kelimeler
+          </button>
+          <button type="button" aria-pressed={tab === 'verbs'} onClick={() => setTab('verbs')}>
+            Fiiller
+          </button>
+        </div>
+      )}
+
+      {tab === 'verbs' ? (
+        <VerbList
+          vocabulary={vocabulary}
+          progress={progress}
+          focusedId={closedWordId}
+          focusRef={closedRow}
+          onOpen={(word) => {
+            setClosedWordId(word.id)
+            setOpenWord(word)
+          }}
+        />
+      ) : (
+        <>
       <label className="search">
         <SearchIcon />
         <input
@@ -200,6 +231,8 @@ export function WordsScreen({
         <button type="button" className="secondary-button" onClick={() => setPages(pages + 1)}>
           {isSearching ? `${moreCount} sonuç daha göster` : `Daha eski ${moreCount} kelimeyi göster`}
         </button>
+      )}
+        </>
       )}
     </main>
   )

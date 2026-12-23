@@ -1,7 +1,7 @@
 export type Article = 'der' | 'die' | 'das'
 export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'other'
 /** `reverse` shows the meaning and asks for the German word. */
-export type QuestionType = 'meaning' | 'article' | 'sentence' | 'reverse' | 'plural'
+export type QuestionType = 'meaning' | 'article' | 'sentence' | 'reverse' | 'plural' | 'conjugation'
 export type Box = 1 | 2 | 3 | 4 | 5
 
 /** A local calendar day in `YYYY-MM-DD` format. */
@@ -51,10 +51,11 @@ export interface WordProgress {
   lapsed: boolean
   learned: boolean
   wrongCount: number
-  /** Data from earlier versions has no count for reverse and plural questions. */
-  wrongByType: Record<Exclude<QuestionType, 'reverse' | 'plural'>, number> & {
+  /** Data from earlier versions has no count for reverse, plural and conjugation questions. */
+  wrongByType: Record<Exclude<QuestionType, 'reverse' | 'plural' | 'conjugation'>, number> & {
     reverse?: number
     plural?: number
+    conjugation?: number
   }
   lastSeen: LocalDate
   /** Set by a wrong answer from box 3 on: the next review asks this type again. */
