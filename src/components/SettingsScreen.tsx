@@ -118,26 +118,6 @@ export function SettingsScreen({
         </div>
       </fieldset>
 
-      <section className="panel">
-        <label className="switch-row">
-          <span>
-            <span className="settings-title">Kelimeyi sesli oku</span>
-            <span className="settings-note">Telefonun Almanca sesiyle; ses yoksa okunmaz</span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={data.settings.readAloud ?? false}
-            onChange={(event) =>
-              onChange({
-                ...data,
-                settings: { ...data.settings, readAloud: event.target.checked },
-              })
-            }
-          />
-        </label>
-      </section>
-
       {/* A signed-in user's progress is kept in the account too. */}
       {!isSynced && <Backup data={data} today={today} onImport={onChange} />}
 

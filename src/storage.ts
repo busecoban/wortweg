@@ -108,7 +108,6 @@ function isStoredData(value: unknown): value is StoredData {
     NEW_PER_DAY_OPTIONS.includes(value.settings.newPerDay as number) &&
     (value.settings.onboardingSeen === undefined ||
       typeof value.settings.onboardingSeen === 'boolean') &&
-    (value.settings.readAloud === undefined || typeof value.settings.readAloud === 'boolean') &&
     (value.settings.levelDoneShown === undefined ||
       typeof value.settings.levelDoneShown === 'boolean') &&
     isRecord(value.daily) &&

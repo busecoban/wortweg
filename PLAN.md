@@ -59,7 +59,7 @@ Steps 1–18 and 22 are done. The open steps depend on each other as follows; st
 | --- | --- |
 | 21 | 19 and 20 |
 | 24 | 21 |
-| 28 | 20, 23 and 24, because it groups their settings |
+| 28 | 20 and 24, because it groups their settings |
 | 33 | 32, because verb results open its table |
 
 ## Development workflow
@@ -527,6 +527,8 @@ The approved redesign of the four tabs. It does not depend on the B1 steps and c
 
 A setting that pronounces the German word when its question opens.
 
+**Removed:** the voice of the device was not good enough in use, so the setting and its code are gone. A stored `readAloud` value is ignored.
+
 **Scope**
 - The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
 - A switch in the settings, off at first, stored with the other settings and in the backup file
@@ -601,7 +603,7 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 ### Step 28: Grouped settings
 
 **Scope**
-- Groups for learning (level, new words per day, placement test), questions (reading words aloud), data (export, import, reset) and help (how it works)
+- Groups for learning (level, new words per day, placement test), data (export, import, reset) and help (how it works)
 - The level setting chooses where new words come from: with B1 they come from B1 at once, and A1–A2 reviews continue
 - Article colours and the sentence translation get no setting
 

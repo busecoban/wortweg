@@ -13,7 +13,6 @@ interface PracticeSessionProps {
   setId?: string
   vocabulary: Vocabulary
   progress: ProgressById
-  readAloud?: boolean
   onClose: () => void
   onRestart: () => void
   /** Called with the result when the last question is answered. */
@@ -29,7 +28,6 @@ export function PracticeSession({
   setId,
   vocabulary,
   progress,
-  readAloud,
   onClose,
   onRestart,
   onFinish,
@@ -69,7 +67,6 @@ export function PracticeSession({
         key={position}
         question={question}
         isPractice
-        readAloud={readAloud}
         onAnswer={(correct) => {
           const newResults = [...results, { word: question.word, correct }]
           setResults(newResults)
