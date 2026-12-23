@@ -59,7 +59,7 @@ Steps 1–18 and 22 are done. The open steps depend on each other as follows; st
 | --- | --- |
 | 21 | 19 and 20 |
 | 24 | 21 |
-| 28 | 20, 23 and 24, because it groups their settings |
+| 28 | 20 and 24, because it groups their settings |
 | 33 | 32, because verb results open its table |
 
 ## Development workflow
@@ -603,7 +603,7 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 ### Step 28: Grouped settings
 
 **Scope**
-- Groups for learning (level, new words per day, placement test), questions (reading words aloud), data (export, import, reset) and help (how it works)
+- Groups for learning (level, new words per day, placement test), data (export, import, reset) and help (how it works)
 - The level setting chooses where new words come from: with B1 they come from B1 at once, and A1–A2 reviews continue
 - Article colours and the sentence translation get no setting
 

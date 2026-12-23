@@ -136,7 +136,7 @@ describe('answer', () => {
 })
 
 describe('a reverse question', () => {
-  test('shows the meaning, German options with articles and the full card after the answer', () => {
+  test('shows the meaning, German options with articles and the way on after the answer', () => {
     render(
       <QuestionCard
         question={createQuestion(house, 'reverse', words, makeRandom())}
