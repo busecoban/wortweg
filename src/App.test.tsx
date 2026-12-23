@@ -3,7 +3,6 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeLevels, makeProgress, makeVocabulary } from './logic/testData'
 import { useAppUpdate } from './useAppUpdate'
-import { stubSpeech } from './speechStub'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
 
 vi.mock('./useAppUpdate', () => ({ useAppUpdate: vi.fn() }))
@@ -257,32 +256,6 @@ describe('settings', () => {
     fireEvent(window, new StorageEvent('storage'))
     click('Geri')
     expect(getCount('yeni kelime')).toBe('2')
-  })
-
-  test('switches reading aloud on and uses it in a session', () => {
-    const speech = stubSpeech()
-    renderApp()
-    click('Ayarlar')
-
-    fireEvent.click(screen.getByRole('switch', { name: /Kelimeyi sesli oku/ }))
-    expect(loadData(today).settings.readAloud).toBe(true)
-    click('Geri')
-    click('Başla')
-
-    expect(speech.spoken()).toEqual(['de-a1'])
-  })
-
-  test('reads aloud in a practice round too', () => {
-    const speech = stubSpeech()
-    store({
-      settings: { newPerDay: 10, onboardingSeen: true, readAloud: true },
-      progress: { a1: makeProgress() },
-    })
-    renderApp()
-    click('Pratik')
-    fireEvent.click(screen.getByRole('button', { name: /^Anlam/ }))
-
-    expect(speech.spoken()).toEqual(['de-a1'])
   })
 
   test('says once that A1–A2 is finished', () => {

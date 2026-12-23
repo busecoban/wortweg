@@ -12,3 +12,5 @@ coverage/
 source/
 # Personal project context for Claude: local only
 CLAUDE.local.md
+# Written by the Firebase emulator
+*-debug.log

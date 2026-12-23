@@ -496,6 +496,18 @@ main:has(+ .navigation) {
   color: var(--text-secondary);
 }
 
+.account-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 700;
+}
+
 /* Summary */
 
 .summary-result {
@@ -1057,55 +1069,6 @@ legend.settings-title {
   font-size: 14px;
 }
 
-.switch-row {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  min-height: 44px;
-}
-
-.switch-row > span {
-  display: flex;
-  flex-direction: column;
-}
-
-.switch-row input {
-  appearance: none;
-  position: relative;
-  flex: none;
-  width: 48px;
-  height: 28px;
-  margin: 0;
-  border-radius: 14px;
-  background: var(--border);
-}
-
-.switch-row input::after {
-  content: '';
-  position: absolute;
-  top: 3px;
-  left: 3px;
-  width: 22px;
-  height: 22px;
-  border-radius: 50%;
-  background: var(--text);
-}
-
-.switch-row input:checked {
-  background: var(--text);
-}
-
-.switch-row input:checked::after {
-  left: 23px;
-  background: var(--background);
-}
-
-.switch-row input:focus-visible {
-  outline: 3px solid var(--article-der);
-  outline-offset: 3px;
-}
-
 .choices,
 .button-row {
   display: grid;
@@ -1245,4 +1208,41 @@ legend.settings-title {
 
 .stages dd {
   margin: 0;
+}
+
+.account-line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.progress-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.progress-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid transparent;
+}
+
+.progress-option:has(input:checked) {
+  border-color: var(--text);
+}
+
+.progress-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--text);
+}
+
+.progress-option > span {
+  display: flex;
+  flex-direction: column;
 }

@@ -20,7 +20,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 
 ## Out of scope
 - Required accounts, and logins other than Google (optional Google sign-in with sync is planned, see [PLAN.md](PLAN.md#step-29-optional-google-sign-in))
-- Typing answers, recorded audio, speech recognition (words can be read aloud with the voice of the device)
+- Typing answers, audio (no recordings, no reading aloud), speech recognition
 - Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). The weekly goal of 5 studied days resets nothing when a day is missed. Word milestones are planned, see [PLAN.md](PLAN.md#step-27-milestones-and-finished-sets)
 - Editing words inside the app (fix them in `words.json` and push)
 - Docker (the app has no server of its own)
@@ -42,6 +42,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## More ways to learn (planned)
+- **Grammar topics:** short rules with questions, outside the Leitner boxes (see [PLAN.md](PLAN.md#step-34-grammar-topics)).
 - **Verb conjugation:** tables and questions for the forms of the verbs (see [PLAN.md](PLAN.md#step-32-verb-conjugation)).
 - **Dictionary search:** looking up any word of the app (see [PLAN.md](PLAN.md#step-33-dictionary-search)).
 - **Plural question:** choosing the plural of a noun from three forms (see [PLAN.md](PLAN.md#step-31-plural-question)).
@@ -58,7 +59,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
 6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
 7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
-8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), have the German words read aloud, export, import or reset their progress and read the help page.
+8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export, import or reset their progress and read the help page. While signed in, export and import are hidden and the settings button shows the first letter of the account.
 
 ## Spaced repetition rules
 
@@ -106,11 +107,15 @@ Content rules:
 
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped), `retryType` (optional, the type of the last wrong answer from box 3 on).
-- **Settings:** `newPerDay` (default 10), `readAloud` (optional, off), `levelDoneShown` (optional, the A1–A2 finished screen was closed).
+- **Settings:** `newPerDay` (default 10), `levelDoneShown` (optional, the A1–A2 finished screen was closed).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
 - **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.
 - **Daily state:** `date`, `newIntroducedToday`, `newPaused` (optional, the day brings no new words because of a backlog).
 - A `version` field allows migrations later.
+- **Account:** `wortweg:account` (only after "Google ile giriş yap"): user id and e-mail, the revision last seen and whether local changes wait for upload.
+
+### Account data (only for a signed-in user)
+One Firestore document per user, `users/{uid}`: `data` (the stored data above as text) and `revision` (grows with every write). `firestore.rules` lets a user read and write only their own document, with these two fields, at most 900,000 characters and a revision that grows by one. A write succeeds only if the revision is unchanged; when the device and the account both changed, the app asks which one to keep. A preview offers sign-in once its address is registered with Google. Sign-in pages are served under the app's own origin by `worker/index.ts`.
 
 ### Data validation (runs in CI)
 A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___` with no letters attached to it, only nouns start a sentence with the gap, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).

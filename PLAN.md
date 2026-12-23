@@ -52,6 +52,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 31: Plural question](#step-31-plural-question)
 - [ ] [Step 32: Verb conjugation](#step-32-verb-conjugation)
 - [ ] [Step 33: Dictionary search](#step-33-dictionary-search)
+- [ ] [Step 34: Grammar topics](#step-34-grammar-topics)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
 
@@ -59,8 +60,10 @@ Steps 1–18 and 22 are done. The open steps depend on each other as follows; st
 | --- | --- |
 | 21 | 19 and 20 |
 | 24 | 21 |
-| 28 | 20, 23 and 24, because it groups their settings |
+| 28 | 20 and 24, because it groups their settings |
 | 33 | 32, because verb results open its table |
+
+Next after the Google sign-in release: verb conjugation with its tenses (Step 32), then the grammar topics (Step 34).
 
 ## Development workflow
 
@@ -527,6 +530,8 @@ The approved redesign of the four tabs. It does not depend on the B1 steps and c
 
 A setting that pronounces the German word when its question opens.
 
+**Removed:** the voice of the device was not good enough in use, so the setting and its code are gone. A stored `readAloud` value is ignored.
+
 **Scope**
 - The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
 - A switch in the settings, off at first, stored with the other settings and in the backup file
@@ -601,7 +606,7 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 ### Step 28: Grouped settings
 
 **Scope**
-- Groups for learning (level, new words per day, placement test), questions (reading words aloud), data (export, import, reset) and help (how it works)
+- Groups for learning (level, new words per day, placement test), data (export, import, reset) and help (how it works)
 - The level setting chooses where new words come from: with B1 they come from B1 at once, and A1–A2 reviews continue
 - Article colours and the sentence translation get no setting
 
@@ -701,6 +706,26 @@ Search all the words of the app, not only the seen ones.
 
 **Tests**
 - Matching with and without umlauts and by meaning; opening a word leaves the stored data unchanged
+
+### Step 34: Grammar topics
+
+Short grammar lessons with questions, next to the vocabulary.
+
+**Scope**
+- Pratik gets a "Gramer" section that shows the next topic
+- The units screen has an A1 and an A2 tab; A1 is one list of 12 units with 33 topics, in order, with our own names and texts; nothing is locked and finished topics show the best score
+- A topic is a short rule in Turkish, a table of the forms that change, three examples and 10 multiple-choice questions with a tag naming the topic
+- A wrong answer shows the correct sentence and a one-line reason, and the question comes back at the end of the topic
+- The end of a topic shows the score, the wrong answers with their reasons, the next topic and a button that asks the wrong ones again
+- Grammar changes no Leitner boxes; scores are stored separately and are part of the backup
+
+**Tests**
+- Data validation: every topic has its rule, examples and 10 questions with one correct option
+- A wrong answer comes back; scores survive export and import
+
+**Acceptance criteria**
+- Topics work offline.
+- Stored data from earlier versions loads unchanged.
 
 ## Later
 
