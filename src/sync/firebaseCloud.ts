@@ -11,19 +11,19 @@ import {
   signOut,
 } from 'firebase/auth'
 import { deleteDoc, doc, getDoc, getFirestore, runTransaction } from 'firebase/firestore/lite'
-import { APP_HOST, type FirebaseConfig } from '../firebaseConfig'
+import { isAppHost, type FirebaseConfig } from '../firebaseConfig'
 import type { Cloud, Saved } from './cloud'
 
 /** A recent sign-in that Firebase accepts for deleting an account. */
 const RECENT_MS = 4 * 60 * 1000
 
 export function createFirebaseCloud(config: FirebaseConfig): Cloud {
-  // On the production host, sign-in redirects on the same origin: Safari and the installed app
+  // On the app's own hosts, sign-in redirects on the same origin: Safari and the installed app
   // block the storage of another one. Elsewhere, such as on localhost, a popup is used.
-  const redirects = location.hostname === APP_HOST
+  const redirects = isAppHost(location.hostname)
   const app = initializeApp({
     ...config,
-    authDomain: redirects ? APP_HOST : `${config.projectId}.firebaseapp.com`,
+    authDomain: redirects ? location.hostname : `${config.projectId}.firebaseapp.com`,
   })
   const auth = getAuth(app)
   const db = getFirestore(app)

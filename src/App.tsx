@@ -13,7 +13,7 @@ import { SettingsScreen } from './components/SettingsScreen'
 import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
-import { APP_HOST, firebaseConfig } from './firebaseConfig'
+import { firebaseConfig, isAppHost } from './firebaseConfig'
 import { getSessionDay, toLocalDate } from './logic/dates'
 import { getLevelProgress, getLevels } from './logic/levels'
 import { countOpenCards } from './logic/session'
@@ -37,10 +37,9 @@ const subscribeNothing = () => () => {}
 const SYNC_DELAY = 2000
 
 /** Firebase is loaded only when a user signs in or is signed in. */
-// Previews have no sign-in: their host is not registered with Google.
 const loadFirebase =
   firebaseConfig &&
-  [APP_HOST, 'localhost'].includes(location.hostname) &&
+  (isAppHost(location.hostname) || location.hostname === 'localhost') &&
   (async () => {
     const { createFirebaseCloud } = await import('./sync/firebaseCloud')
     return (cloud ??= createFirebaseCloud(firebaseConfig!))
