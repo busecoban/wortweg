@@ -66,7 +66,7 @@ export function PracticeScreen({
         <span>
           {seenCount === 0
             ? 'Önce Bugün ekranında birkaç kelime öğren.'
-            : `${Math.min(PRACTICE_ROUND_SIZE, seenCount)} soru · anlam, artikel ve cümle karışık`}
+            : `${Math.min(PRACTICE_ROUND_SIZE, seenCount)} soru · bütün soru türleri karışık`}
         </span>
       </button>
 

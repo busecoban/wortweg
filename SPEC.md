@@ -17,9 +17,10 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
 - [x] **Offline PWA with progress on the device:** installable to the home screen, works fully offline (all words ship with the app), progress and settings saved in `localStorage`, and the app asks the browser for persistent storage (`navigator.storage.persist()`) so iOS/Android do not wipe it. Progress can be exported to and imported from a JSON file in the settings, to keep a backup or move to another device. The settings can also reset all progress after a confirmation, which starts the app as on the first launch.
 - [x] **Word list:** all words asked so far, the last seen first, with a search and filters by stage and for the hard words.
 - [x] **Introduction and help:** on the first launch three short pages explain the daily new words, the Leitner boxes with their intervals and the order in which the sets come; they can be skipped and are not shown again. The settings screen has a "Nasıl çalışır?" page on the rules, the boxes and the stages of a word (new, being learned, known well, learned).
+- [x] **Optional Google sign-in:** keeps the progress in the user's account and syncs it between devices (see [PLAN.md](PLAN.md#step-29-optional-google-sign-in)). Without it, no data leaves the device.
 
 ## Out of scope
-- Required accounts, and logins other than Google (optional Google sign-in with sync is planned, see [PLAN.md](PLAN.md#step-29-optional-google-sign-in))
+- Required accounts, and logins other than Google
 - Typing answers, audio (no recordings, no reading aloud), speech recognition
 - Points, rankings, achievement badges, streaks that can be lost, statistics charts (the box bars on the Bugün tab are the only chart). The weekly goal of 5 studied days resets nothing when a day is missed. Word milestones are planned, see [PLAN.md](PLAN.md#step-27-milestones-and-finished-sets)
 - Editing words inside the app (fix them in `words.json` and push)
