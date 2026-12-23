@@ -1,5 +1,7 @@
 import { useEffect, useRef } from 'react'
 
+const CONTACT = 'https://github.com/busecoban/wortweg/issues'
+
 const SECTIONS = [
   ['Giriş yapmazsan', 'Hiçbir veri cihazından çıkmaz. Her şey bu cihazda saklanır.'],
   [
@@ -27,6 +29,16 @@ export function Privacy({ onClose }: { onClose: () => void }) {
           <p>{text}</p>
         </section>
       ))}
+      <section className="panel help-panel">
+        <h2 className="settings-title">İletişim</h2>
+        <p>
+          Sorun ya da verinle ilgili bir isteğin varsa{' '}
+          <a href={CONTACT} target="_blank" rel="noreferrer">
+            projenin GitHub sayfasından
+          </a>{' '}
+          yazabilirsin.
+        </p>
+      </section>
       <button type="button" className="secondary-button push-down" onClick={onClose}>
         Ayarlara dön
       </button>

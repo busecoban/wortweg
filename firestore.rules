@@ -3,7 +3,25 @@ service cloud.firestore {
   match /databases/{database}/documents {
     // A user can read and write only their own progress. Everything else is closed.
     match /users/{userId} {
-      allow read, write: if request.auth != null && request.auth.uid == userId;
+      allow get, delete: if isOwner(userId);
+      // The first write has revision 1, and every later one counts up by one.
+      allow create: if isOwner(userId) && isProgress() && request.resource.data.revision == 1;
+      allow update: if isOwner(userId) && isProgress()
+        && request.resource.data.revision == resource.data.revision + 1;
+    }
+
+    function isOwner(userId) {
+      return request.auth != null && request.auth.uid == userId;
+    }
+
+    // Nothing but the stored progress, and no more of it than the app can write.
+    function isProgress() {
+      let data = request.resource.data;
+      return data.keys().hasOnly(['data', 'revision'])
+        && data.keys().hasAll(['data', 'revision'])
+        && data.data is string
+        && data.data.size() < 900000
+        && data.revision is int;
     }
   }
 }
