@@ -18,7 +18,7 @@ export interface Question {
   type: QuestionType
   /** Three options in random order. */
   options: QuestionOption[]
-  /** The Turkish meaning, if an article question would be ambiguous without it. */
+  /** The Turkish meaning, if an article or plural question would be ambiguous without it. */
   hint: string | null
 }
 
@@ -32,7 +32,10 @@ export function createQuestion(
     word,
     type,
     options: shuffle(createOptions(word, type, words, random), random),
-    hint: type === 'article' && hasHomograph(word, words) ? word.tr : null,
+    hint:
+      (type === 'article' || type === 'plural') && getHomographs(word, words).length > 0
+        ? word.tr
+        : null,
   }
 }
 
@@ -51,7 +54,8 @@ function createOptions(
   }
 
   if (type === 'plural') {
-    return createPluralForms(word, random).map((form) => ({
+    const otherPlurals = getHomographs(word, words).map((other) => other.plural)
+    return createPluralForms(word, random, otherPlurals).map((form) => ({
       label: `die ${form}`,
       correct: form === word.plural,
     }))
@@ -64,9 +68,9 @@ function createOptions(
   }))
 }
 
-/** Whether another noun has the same form, such as "der See" and "die See". */
-function hasHomograph(word: Word, words: Word[]): boolean {
-  return words.some(
+/** The other nouns with the same form, such as "die See" for "der See". */
+function getHomographs(word: Word, words: Word[]): Word[] {
+  return words.filter(
     (other) => other.id !== word.id && other.pos === 'noun' && other.de === word.de,
   )
 }

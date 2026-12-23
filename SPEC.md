@@ -88,7 +88,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 
 ### Practice
 
-- Modes: mixed, meaning, article (nouns only), sentence and hard words. A set page starts a mixed round with the words of that set. Mixed and hard rounds choose a question type for each word.
+- Modes: mixed, meaning, article (nouns only), sentence, plural (nouns with a plural to ask for, in any box) and hard words. A set page starts a mixed round with the words of that set. Mixed and hard rounds choose a question type for each word.
 - A hard word has at least one wrong answer and is not learned yet.
 - Practice uses words that were asked at least once, including learned words.
 - A round has 10 different words in random order, or fewer if fewer qualify.
