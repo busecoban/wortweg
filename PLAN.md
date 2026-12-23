@@ -688,6 +688,9 @@ Practise and look up the forms of the verbs in the app.
 - A card shows a short line ("fahren · er fährt · fuhr · ist gefahren") that opens the table, with tense chips that scroll sideways
 - The table is a sheet as in the approved design: the verb and its Turkish meaning on top, the tense chips below, one row per subject, forms with a changed stem in bold with a note that says what changes (a → ä), and a "Kapat" button
 - Pratik gets a "Fiil çekimi" tile
+- Kelimelerim gets two tabs, "Kelimeler" (the list as it is) and "Fiiller"
+- "Fiiller" has a search box and the filters Gördüklerim, Düzensiz, Ayrılan and Hepsi (all A1–A2 verbs, unseen ones included); a row shows the infinitive, the short forms and the meaning
+- The verb detail page shows the meaning and tags (düzensiz, Perfekt with sein), the three main forms, the tense chips with the table of the chosen tense, an example sentence, the word's box and set, and "Bu fiilin çekimini pratik et"
 
 **Tests**
 - Data validation: every verb has every form; the three options of a question differ
