@@ -1095,3 +1095,41 @@ test('the settings store the level of the new words', () => {
 
   expect(loadData(today).settings.newWordsLevel).toBe('B1')
 })
+
+test('the cards of Pratik open a deck and remember the front', () => {
+  store({ progress: { a1: makeProgress({ wrongCount: 1 }), a2: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /^Kartlara bak/ }))
+
+  fireEvent.click(screen.getByRole('radio', { name: 'Türkçe' }))
+  expect(loadData(today).settings.cardFront).toBe('tr')
+  fireEvent.click(screen.getByRole('button', { name: /^Zorlandıklarım 1 kelime/ }))
+
+  expect(screen.getByText('tr-a1')).toBeInTheDocument()
+  expect(screen.getByText('1 / 1')).toBeInTheDocument()
+})
+
+test('a set can be chosen for the cards, with its unseen words', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /^Kartlara bak/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Bir set seç/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^b/ }))
+
+  expect(screen.getByText('1 / 3')).toBeInTheDocument()
+})
+
+test('looking a word up changes nothing', () => {
+  renderApp()
+  const before = loadData(today)
+  click('Kelimelerim')
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'de-b2' } })
+  fireEvent.click(screen.getByRole('button', { name: /de-b2/ }))
+
+  click('Seti aç')
+
+  expect(screen.getByRole('button', { name: 'Kartlara bak' })).toBeInTheDocument()
+  expect(loadData(today)).toEqual(before)
+})

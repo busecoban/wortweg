@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { getHardDeck, getSeenDeck, getSetDeck, getSetsInOrder } from '../logic/cards'
-import { pickSession } from '../logic/session'
+import { getHardDeck, getSeenDeck, getSetDeck } from '../logic/cards'
+import { getRoute, pickSession } from '../logic/session'
 import type { StoredData } from '../storage'
 import type { CardFront, LocalDate, Vocabulary, Word } from '../types'
 import { BackIcon } from './icons'
@@ -43,7 +43,7 @@ export function CardPicker({
   }).newWords
   const hard = getHardDeck(vocabulary, progress)
   const seenCount = vocabulary.words.filter((word) => progress[word.id]).length
-  const sets = getSetsInOrder(vocabulary)
+  const sets = getRoute(vocabulary)
 
   const decks = [
     {

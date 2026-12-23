@@ -2,11 +2,13 @@ import type { Word } from '../types'
 
 /**
  * Finds words by their German form, its plural or their meaning. Umlauts and other marks can be
- * left out, so "hauser" finds "Häuser". Words that start with the query come first.
+ * left out, so "hauser" finds "Häuser". Exact matches come first, then words that start with the
+ * query.
  */
 export function searchWords(words: Word[], query: string): Word[] {
   const wanted = fold(query.trim())
   if (wanted === '') return []
+  const exact: Word[] = []
   const starting: Word[] = []
   const containing: Word[] = []
 
@@ -19,10 +21,11 @@ export function searchWords(words: Word[], query: string): Word[] {
       plural ? `die ${plural}` : '',
       tr,
     ].map(fold)
-    if (forms.some((form) => form.startsWith(wanted))) starting.push(word)
+    if (forms.includes(wanted)) exact.push(word)
+    else if (forms.some((form) => form.startsWith(wanted))) starting.push(word)
     else if (forms.some((form) => form.includes(wanted))) containing.push(word)
   }
-  return [...starting, ...containing]
+  return [...exact, ...starting, ...containing]
 }
 
 /** Lower case without marks. German and Turkish differ only in "I", so it is folded away. */
