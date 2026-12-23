@@ -152,3 +152,12 @@ describe('plural questions in practice', () => {
     expect(new Set(getCardIds(asked))).toEqual(new Set(['house']))
   })
 })
+
+test('the verb round takes only words with verb forms', () => {
+  const words = [makeWord('gehen', { de: 'gehen' }), makeWord('unknown')]
+  const progress = { gehen: makeProgress(), unknown: makeProgress() }
+
+  const found = getPracticeWords('conjugation', { sets: [], words }, progress)
+
+  expect(getIds(found)).toEqual(['gehen'])
+})

@@ -60,3 +60,25 @@ test('tells which forms break the rules', () => {
   expect(getVowelChange(fahren, 'fahren')).toBe('a → ä')
   expect(describeVerb(fahren, 'fahren')).toBe('fahren · er fährt · fuhr · ist gefahren')
 })
+
+test('never offers the würde form as a mistake, since it is correct German', () => {
+  const random = makeRandom()
+  const offered = allVerbs.flatMap((word) => {
+    const question = createConjugation(getVerb(word)!, word.de, ['konjunktiv2'], random)
+    if (!question || question.answer[0].startsWith('würd')) return []
+    return question.choices.filter(([finite]) => finite.startsWith('würd'))
+  })
+
+  expect(offered).toEqual([])
+})
+
+test.each(['tauchen', 'joggen'])('never offers the other auxiliary of %s', (infinitive) => {
+  const word = allVerbs.find((entry) => entry.de === infinitive)!
+  const forms = conjugate(getVerb(word)!, infinitive, 'perfekt')
+  const question = createConjugation(getVerb(word)!, infinitive, ['perfekt'], () => 0)!
+  const participles = question.choices.filter(([, rest]) => rest === forms.ich![1])
+
+  expect(participles.every(([finite]) => Object.values(forms).some(([f]) => f === finite))).toBe(
+    true,
+  )
+})

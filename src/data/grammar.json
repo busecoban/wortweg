@@ -652,11 +652,11 @@
         {
          "question": "Das ___ meine Eltern.",
          "options": [
-          "haben",
-          "sind",
-          "ist"
+          "ist",
+          "seid",
+          "sind"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": "Eltern çoğul, bu yüzden sind.",
          "sentence": "Das sind meine Eltern."
         },
@@ -763,7 +763,7 @@
          "question": "___ Sie Kinder?",
          "options": [
           "Hat",
-          "Sind",
+          "Habt",
           "Haben"
          ],
          "answer": 2,
@@ -1456,7 +1456,7 @@
           "Kommen Sie bitte!"
          ],
          "answer": 2,
-         "why": "İkincisi soru, üçüncüsü düz cümle.",
+         "why": "Sie kommen … düz cümle, Kommen Sie …? ise soru. Ricada fiil başta durur ve cümle ünlemle biter.",
          "sentence": "Kommen Sie bitte!"
         },
         {
@@ -2187,7 +2187,7 @@
        "title": "Modalverben",
        "titleTr": "müssen, können, wollen",
        "rule": [
-        "**müssen** zorunda olmak, **können** yapabilmek, **wollen** istemek. Bu fiil ikinci sırada çekilir, asıl fiil **mastar olarak sona** gider: Ich **kann** gut **schwimmen**.",
+        "**müssen** zorunda olmak, **können** yapabilmek, **wollen** istemek. Bu fiiller ikinci sırada çekilir, asıl fiil **mastar olarak sona** gider: Ich **kann** gut **schwimmen**.",
         "ich ile er/sie/es aynıdır ve ek almaz."
        ],
        "table": {
@@ -3154,7 +3154,7 @@
          "question": "Sie kommt gerade ___ der Schule.",
          "options": [
           "seit",
-          "nach",
+          "bei",
           "aus"
          ],
          "answer": 2,
@@ -3639,7 +3639,7 @@
          ],
          "answer": 1,
          "why": "in das → ins, in dem → im olur.",
-         "sentence": "Ich gehe ins (in das) Kino."
+         "sentence": "Ich gehe ins Kino."
         },
         {
          "question": "Kommst du mit ___ Park?",
@@ -4379,15 +4379,15 @@
          "sentence": "Ich lese ein Buch und er sieht fern."
         },
         {
-         "question": "Fahren wir mit dem Bus ___ nehmen wir ein Taxi?",
+         "question": "Fahren wir mit dem Bus ___ mit dem Taxi?",
          "options": [
           "aber",
-          "oder",
-          "zuerst"
+          "zuerst",
+          "oder"
          ],
-         "answer": 1,
+         "answer": 2,
          "why": "İki seçenek var: oder.",
-         "sentence": "Fahren wir mit dem Bus oder nehmen wir ein Taxi?"
+         "sentence": "Fahren wir mit dem Bus oder mit dem Taxi?"
         }
        ]
       }
@@ -5165,7 +5165,7 @@
          "options": [
           "müssen",
           "dürfen",
-          "darf"
+          "darfst"
          ],
          "answer": 1,
          "why": "Yasak nicht dürfen ile söylenir, nicht müssen \"gerek yok\" demektir.",
