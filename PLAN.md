@@ -49,6 +49,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
 - [ ] [Step 30: Card study mode](#step-30-card-study-mode)
+- [ ] [Step 31: Plural question](#step-31-plural-question)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
 
@@ -645,6 +646,23 @@ Look through words on cards, without questions.
 
 **Acceptance criteria**
 - Every action of a swipe can also be done with a button.
+- Stored data from earlier versions loads unchanged.
+
+### Step 31: Plural question
+
+Ask for the plural of a noun.
+
+**Scope**
+- A question shows the noun with its article, such as "das Haus", with three options: the correct plural and two common mistakes
+- The plural stays hidden until the answer
+- Asked for nouns from box 3 on; not for nouns without a plural, plural-only nouns or nouns whose plural equals the singular
+- A wrong answer brings the same type back the next day
+- Pratik gets a "Çoğul" tile
+
+**Tests**
+- The two wrong forms differ from the correct plural and from each other; nouns without a usable plural never get the question
+
+**Acceptance criteria**
 - Stored data from earlier versions loads unchanged.
 
 ## Later
