@@ -94,6 +94,13 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 - A round has 10 different words in random order, or fewer if fewer qualify.
 - Practice never changes the progress of a word or the daily counters. Only the result of the last finished round is stored.
 
+### Study cards
+
+- Cards without questions. The front shows the German word, or the meaning if the setting says so; turning a card shows the word, its plural, the meaning and the example sentence.
+- Buttons and swipes lead to the next and the previous card. "Tekrar göster" puts a card at the end of the deck; those cards are listed at the end and can be looked through again.
+- Decks: the new words of today, hard words, all seen words, or one set (also its unseen words). Cards open from Bugün, Pratik and the set page.
+- Looking at cards changes no progress, and a card does not count as asked.
+
 All of these rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`) so they can be unit tested without the UI.
 
 ## Data model

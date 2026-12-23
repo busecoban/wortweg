@@ -9,7 +9,7 @@ import {
   type ProgressById,
 } from '../logic/session'
 import type { StoredData } from '../storage'
-import type { Box, LocalDate, Vocabulary } from '../types'
+import type { Box, LocalDate, Vocabulary, Word } from '../types'
 import { ScreenHeader } from './ScreenHeader'
 import { WeekPanel } from './WeekPanel'
 
@@ -21,6 +21,7 @@ interface HomeScreenProps {
   today: LocalDate
   focusHeading: boolean
   onStart: () => void
+  onCards: (words: Word[]) => void
   onSettings: () => void
 }
 
@@ -30,6 +31,7 @@ export function HomeScreen({
   today,
   focusHeading,
   onStart,
+  onCards,
   onSettings,
 }: HomeScreenProps) {
   const input = {
@@ -79,6 +81,11 @@ export function HomeScreen({
           <button type="button" className="primary-button" onClick={onStart}>
             Başla
           </button>
+          {newWords.length > 0 && (
+            <button type="button" className="text-button" onClick={() => onCards(newWords)}>
+              Önce yeni kelimelere kart olarak bak ({newWords.length})
+            </button>
+          )}
         </>
       ) : (
         <div className="home-done">

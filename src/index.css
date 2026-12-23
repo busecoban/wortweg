@@ -1161,6 +1161,105 @@ legend.settings-title {
   color: var(--text-secondary);
 }
 
+.text-button:disabled {
+  visibility: hidden;
+}
+
+/* Study cards */
+
+.deck-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.deck {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: baseline;
+  gap: 6px 12px;
+  padding: 16px 18px;
+  border: 2px solid var(--border);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--text);
+  text-align: left;
+}
+
+.deck:disabled {
+  opacity: 0.5;
+}
+
+.deck-title {
+  font-family: var(--font-display);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.deck-note {
+  color: var(--text-muted);
+  font-size: 14px;
+}
+
+.deck-note:last-child {
+  grid-column: 1 / -1;
+}
+
+.deck-list .deck-title + .deck-note:last-child {
+  grid-column: auto;
+}
+
+.study-card {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: center;
+  gap: 14px;
+  min-height: 360px;
+  padding: 28px 24px;
+  border: 1px solid var(--border);
+  border-radius: 24px;
+  background: var(--surface-raised);
+  text-align: center;
+  cursor: pointer;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.study-card .new-word {
+  align-self: center;
+}
+
+.study-card hr {
+  width: 100%;
+  border: 0;
+  border-top: 1px solid var(--border);
+}
+
+.study-word {
+  font-family: var(--font-display);
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.study-word-small {
+  font-family: var(--font-display);
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.card-buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.card-buttons button:disabled {
+  opacity: 0.5;
+}
+
 .onboarding-page {
   display: flex;
   flex: 1;

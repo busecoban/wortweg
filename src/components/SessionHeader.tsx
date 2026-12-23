@@ -5,11 +5,13 @@ interface SessionHeaderProps {
   answered: number
   total: number
   closeLabel: string
+  /** Read out instead of the count of answered cards. */
+  label?: string
   onClose: () => void
 }
 
 /** The close button and the progress bar above a question. */
-export function SessionHeader({ answered, total, closeLabel, onClose }: SessionHeaderProps) {
+export function SessionHeader({ answered, total, closeLabel, label, onClose }: SessionHeaderProps) {
   return (
     <header className="session-header">
       <button type="button" className="icon-button" aria-label={closeLabel} onClick={onClose}>
@@ -17,7 +19,7 @@ export function SessionHeader({ answered, total, closeLabel, onClose }: SessionH
       </button>
       <Segments
         segments={fillSegments(answered, total)}
-        label={`${total} karttan ${answered} tanesi cevaplandı`}
+        label={label ?? `${total} karttan ${answered} tanesi cevaplandı`}
       />
     </header>
   )

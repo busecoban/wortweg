@@ -91,6 +91,8 @@ export interface Settings {
   onboardingSeen?: boolean
   /** The screen for the finished A1–A2 level was closed. */
   levelDoneShown?: boolean
+  /** German if missing. */
+  cardFront?: CardFront
 }
 
 export interface DailyState {
@@ -99,3 +101,6 @@ export interface DailyState {
   /** Set when the day started with a backlog of reviews: the day then brings no new words. */
   newPaused?: boolean
 }
+
+/** The language on the front of a study card. */
+export type CardFront = 'de' | 'tr'

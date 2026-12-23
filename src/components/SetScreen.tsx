@@ -1,3 +1,4 @@
+import { getSetDeck } from '../logic/cards'
 import { getEarlierWords } from '../logic/levels'
 import { getPracticeWords } from '../logic/practice'
 import { getFollowUps, isNewWordsPaused } from '../logic/session'
@@ -16,6 +17,7 @@ interface SetScreenProps {
   today: LocalDate
   onLearn: (words: Word[]) => void
   onPractise: () => void
+  onCards: (words: Word[]) => void
   onClose: () => void
   onSettings: () => void
 }
@@ -28,6 +30,7 @@ export function SetScreen({
   today,
   onLearn,
   onPractise,
+  onCards,
   onClose,
   onSettings,
 }: SetScreenProps) {
@@ -76,6 +79,13 @@ export function SetScreen({
             </p>
           </>
         )}
+        <button
+          type="button"
+          className="secondary-button"
+          onClick={() => onCards(getSetDeck(set.id, vocabulary))}
+        >
+          Kartlara bak
+        </button>
         <button type="button" className="secondary-button set-back" onClick={onClose}>
           Rotaya dön
         </button>

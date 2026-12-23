@@ -1064,3 +1064,16 @@ test('a review from box 3 on can ask the plural of a noun', () => {
 
   expect(screen.getByText('Çoğulunu seç')).toBeInTheDocument()
 })
+
+test('the cards of the new words change nothing', () => {
+  renderApp()
+  const before = loadData(today)
+
+  click('Önce yeni kelimelere kart olarak bak (8)')
+  click('Çevir')
+  click('Sonraki')
+  click('Kartları kapat')
+
+  expect(loadData(today)).toEqual(before)
+  expect(screen.getByRole('heading', { name: 'Bugün' })).toHaveFocus()
+})

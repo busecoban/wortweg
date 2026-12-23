@@ -110,6 +110,9 @@ function isStoredData(value: unknown): value is StoredData {
       typeof value.settings.onboardingSeen === 'boolean') &&
     (value.settings.levelDoneShown === undefined ||
       typeof value.settings.levelDoneShown === 'boolean') &&
+    (value.settings.cardFront === undefined ||
+      value.settings.cardFront === 'de' ||
+      value.settings.cardFront === 'tr') &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&

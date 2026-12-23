@@ -48,7 +48,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
-- [ ] [Step 30: Card study mode](#step-30-card-study-mode)
+- [x] [Step 30: Card study mode](#step-30-card-study-mode)
 - [x] [Step 31: Plural question](#step-31-plural-question)
 - [ ] [Step 32: Verb conjugation](#step-32-verb-conjugation)
 - [x] [Step 33: Dictionary search](#step-33-dictionary-search)

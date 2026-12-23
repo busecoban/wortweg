@@ -1,8 +1,17 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
 import { addDays } from '../logic/dates'
 import { getPracticeWords, PRACTICE_ROUND_SIZE } from '../logic/practice'
 import type { StoredData } from '../storage'
-import type { LocalDate, PracticeMode, PracticeResult, Vocabulary, WordSet } from '../types'
+import type {
+  CardFront,
+  LocalDate,
+  PracticeMode,
+  PracticeResult,
+  Vocabulary,
+  Word,
+  WordSet,
+} from '../types'
+import { CardPicker } from './CardPicker'
 import { ScreenHeader } from './ScreenHeader'
 import { ArticleLabel } from './WordLabel'
 
@@ -39,6 +48,8 @@ interface PracticeScreenProps {
   focusHeading: boolean
   onStart: (mode: PracticeMode) => void
   onSettings: () => void
+  onCards: (words: Word[]) => void
+  onCardFront: (front: CardFront) => void
 }
 
 /** Every practice round starts with one tap. */
@@ -49,10 +60,27 @@ export function PracticeScreen({
   focusHeading,
   onStart,
   onSettings,
+  onCards,
+  onCardFront,
 }: PracticeScreenProps) {
+  const [isPickingCards, setPickingCards] = useState(false)
+
   const count = (mode: PracticeMode) => getPracticeWords(mode, vocabulary, data.progress).length
   const seenCount = count('mixed')
   const last = data.lastPractice
+
+  if (isPickingCards) {
+    return (
+      <CardPicker
+        vocabulary={vocabulary}
+        data={data}
+        today={today}
+        onStart={onCards}
+        onFront={onCardFront}
+        onClose={() => setPickingCards(false)}
+      />
+    )
+  }
 
   return (
     <main>
@@ -89,6 +117,13 @@ export function PracticeScreen({
           </button>
         ))}
       </div>
+
+      <h2 className="practice-heading">Kartlar</h2>
+      <button type="button" className="deck" onClick={() => setPickingCards(true)}>
+        <span className="deck-title">Kartlara bak</span>{' '}
+        <span className="deck-note">{seenCount} kelime</span>
+        <span className="deck-note">Soru yok: kelimeyi gör, çevir, sonrakine geç.</span>
+      </button>
 
       {last && (
         <p className="practice-last">

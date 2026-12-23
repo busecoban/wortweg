@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AccountEmailContext } from './accountContext'
+import { CardDeck } from './components/CardDeck'
 import { ChooseProgress } from './components/ChooseProgress'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelDone } from './components/LevelDone'
@@ -28,7 +29,7 @@ import {
   type StoredData,
 } from './storage'
 import { createAccount, type Account, type AccountOptions } from './sync/account'
-import type { LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
+import type { CardFront, LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
@@ -67,6 +68,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** The practice round that is running. */
   const [practice, setPractice] = useState<{ mode: PracticeMode; setId?: string } | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
+  /** The study cards that are open. */
+  const [cards, setCards] = useState<Word[] | null>(null)
   // The focused button is gone after a session, so the focus moves to the heading.
   const [focusHeading, setFocusHeading] = useState(false)
 
@@ -99,7 +102,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
 
   // An update reloads the page. That must not interrupt a session or an import, or delete
   // answers that could not be saved.
-  useAppUpdate(screen === 'home' && !session && !isSettingsOpen && isSaved)
+  useAppUpdate(screen === 'home' && !session && !cards && !isSettingsOpen && isSaved)
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {
@@ -121,7 +124,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     getLevels(vocabulary).length > 1 &&
     firstLevel.seen === firstLevel.total
 
-  const isBusy = session !== null || practice !== null
+  const isBusy = session !== null || practice !== null || cards !== null
   useEffect(() => {
     isIdle.current = !isBusy
     if (!account || isBusy) return
@@ -162,6 +165,15 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
 
   function closePractice() {
     setPractice(null)
+    setFocusHeading(true)
+  }
+
+  function changeCardFront(cardFront: CardFront) {
+    changeData({ ...data, settings: { ...data.settings, cardFront } })
+  }
+
+  function closeCards() {
+    setCards(null)
     setFocusHeading(true)
   }
 
@@ -216,7 +228,15 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   function renderTab() {
     const common = { vocabulary, focusHeading, onSettings: openSettings }
     if (screen === 'home') {
-      return <HomeScreen {...common} data={data} today={today} onStart={() => startSession()} />
+      return (
+        <HomeScreen
+          {...common}
+          data={data}
+          today={today}
+          onStart={() => startSession()}
+          onCards={setCards}
+        />
+      )
     }
     if (screen === 'practice') {
       return (
@@ -225,6 +245,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           data={data}
           today={today}
           onStart={(mode) => setPractice({ mode })}
+          onCards={setCards}
+          onCardFront={changeCardFront}
         />
       )
     }
@@ -251,6 +273,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           today={today}
           onLearn={startSession}
           onPractise={() => setPractice({ mode: 'mixed', setId: openSet.id })}
+          onCards={setCards}
           onClose={() => {
             setClosedSetId(openSet.id)
             setOpenSetId(null)
@@ -315,6 +338,13 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
                 ),
               )
             }
+          />
+        ) : cards ? (
+          <CardDeck
+            words={cards}
+            front={data.settings.cardFront ?? 'de'}
+            progress={data.progress}
+            onClose={closeCards}
           />
         ) : isSettingsOpen ? (
           <SettingsScreen
