@@ -82,26 +82,6 @@ export function SettingsScreen({ data, today, onChange, onReset, onClose }: Sett
         </div>
       </fieldset>
 
-      <section className="panel">
-        <label className="switch-row">
-          <span>
-            <span className="settings-title">Kelimeyi sesli oku</span>
-            <span className="settings-note">Telefonun Almanca sesiyle; ses yoksa okunmaz</span>
-          </span>
-          <input
-            type="checkbox"
-            role="switch"
-            checked={data.settings.readAloud ?? false}
-            onChange={(event) =>
-              onChange({
-                ...data,
-                settings: { ...data.settings, readAloud: event.target.checked },
-              })
-            }
-          />
-        </label>
-      </section>
-
       <Backup data={data} today={today} onImport={onChange} />
 
       <section className="panel">

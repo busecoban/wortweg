@@ -210,7 +210,6 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           {...practice}
           vocabulary={vocabulary}
           progress={data.progress}
-          readAloud={data.settings.readAloud}
           onClose={closePractice}
           onRestart={() => setPracticeRound(practiceRound + 1)}
           onFinish={(correct, total) =>

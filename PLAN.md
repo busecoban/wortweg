@@ -527,6 +527,8 @@ The approved redesign of the four tabs. It does not depend on the B1 steps and c
 
 A setting that pronounces the German word when its question opens.
 
+**Removed:** the voice of the device was not good enough in use, so the setting and its code are gone. A stored `readAloud` value is ignored.
+
 **Scope**
 - The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
 - A switch in the settings, off at first, stored with the other settings and in the backup file

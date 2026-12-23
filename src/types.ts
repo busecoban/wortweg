@@ -86,8 +86,6 @@ export interface Settings {
   newPerDay: number
   /** Missing until the introduction of the first launch was finished or skipped. */
   onboardingSeen?: boolean
-  /** The German word is pronounced with the voice of the device. */
-  readAloud?: boolean
   /** The screen for the finished A1–A2 level was closed. */
   levelDoneShown?: boolean
 }
