@@ -42,6 +42,8 @@ B1 is the next level. It continues the route; it is not a separate mode.
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## More ways to learn (planned)
+- **Verb conjugation:** tables and questions for the forms of the verbs (see [PLAN.md](PLAN.md#step-32-verb-conjugation)).
+- **Dictionary search:** looking up any word of the app (see [PLAN.md](PLAN.md#step-33-dictionary-search)).
 - **Plural question:** choosing the plural of a noun from three forms (see [PLAN.md](PLAN.md#step-31-plural-question)).
 - **Card study mode:** looking through words on cards, without questions and without changing progress (see [PLAN.md](PLAN.md#step-30-card-study-mode)).
 - **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
