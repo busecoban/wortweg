@@ -1197,3 +1197,20 @@ test('the next grammar topic opens from Pratik and changes no word progress', ()
   expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
   expect(loadData(today).progress).toEqual({ a1: makeProgress() })
 })
+
+test('saves the score of a finished grammar topic', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /Sıradaki konu/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Sorulara geç/ }))
+
+  // The first option each time: a wrong question comes back until it is answered right.
+  for (let turns = 0; !screen.queryByRole('heading', { name: 'Konu bitti' }); turns++) {
+    const options = screen.getAllByRole('button').filter((button) => button.matches('.option'))
+    fireEvent.click(options[turns % options.length])
+    click('Devam')
+  }
+
+  expect(Object.keys(loadData(today).grammarScores ?? {})).toHaveLength(1)
+})

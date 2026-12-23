@@ -89,6 +89,41 @@ describe('at sign-in', () => {
     expect(account.getState()).toMatchObject({ status: 'synced' })
   })
 
+  const withScores = (grammarScores: Record<string, number>): StoredData => ({
+    ...createData(today),
+    grammarScores,
+  })
+
+  test('does not overwrite an account that has only grammar scores', async () => {
+    const { account, cloud, device } = setup()
+    cloud.stored = { data: serializeData(withScores({ 'a1-1-1': 8 })), revision: 3 }
+
+    await account.signIn()
+
+    expect(device.data.grammarScores).toEqual({ 'a1-1-1': 8 })
+    expect(cloud.stored.revision).toBe(3)
+  })
+
+  test.each(['device', 'account'] as const)(
+    'keeps the best grammar scores of both sides when the %s is chosen',
+    async (which) => {
+      const { account, cloud, device } = setup(withScores({ 'a1-1-1': 9, 'a1-1-2': 4 }))
+      cloud.stored = {
+        data: serializeData(withScores({ 'a1-1-1': 7, 'a1-1-3': 10 })),
+        revision: 3,
+      }
+
+      await account.signIn()
+      expect(account.getState().choice).toBeDefined()
+      await account.choose(which)
+
+      const best = { 'a1-1-1': 9, 'a1-1-2': 4, 'a1-1-3': 10 }
+      expect(device.data.grammarScores).toEqual(best)
+      expect((JSON.parse(cloud.stored.data) as StoredData).grammarScores).toEqual(best)
+      expect(account.getState()).toMatchObject({ status: 'synced' })
+    },
+  )
+
   test('changes nothing when the choice is cancelled', async () => {
     const { account, cloud, device } = setup(withWords('a'))
     cloud.stored = { data: serializeData(withWords('b')), revision: 3 }
