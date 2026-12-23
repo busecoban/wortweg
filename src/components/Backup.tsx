@@ -58,10 +58,13 @@ export function Backup({ data, today, onImport, isSynced }: BackupProps) {
 
   return (
     <section className="panel settings-panel">
-      <h2 ref={heading} className="settings-title" tabIndex={-1}>İlerleme bu cihazda</h2>
+      <h2 ref={heading} className="settings-title" tabIndex={-1}>
+        {isSynced ? 'Yedek' : 'İlerleme bu cihazda'}
+      </h2>
       <p className="settings-note">
-        Tarayıcı verisini silersen ilerlemen de silinir. Yedek almak ya da başka bir cihaza taşımak
-        için dosya olarak dışa aktar.
+        {isSynced
+          ? 'İlerlemen Google hesabınla eşitleniyor. Ayrıca bir kopya saklamak istersen dosya olarak dışa aktar.'
+          : 'Tarayıcı verisini silersen ilerlemen de silinir. Yedek almak ya da başka bir cihaza taşımak için dosya olarak dışa aktar.'}
       </p>
 
       {imported ? (
