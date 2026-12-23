@@ -33,7 +33,7 @@ export default defineConfig({
   ],
   build: {
     // The vocabulary is part of the bundle, because the app needs all of it offline.
-    chunkSizeWarningLimit: 700,
+    chunkSizeWarningLimit: 1200,
   },
   test: {
     environment: 'jsdom',

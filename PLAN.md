@@ -35,9 +35,9 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **More vocabulary**
 - [x] [Step 18: A1 words](#step-18-a1-words)
-- [ ] [Step 19: B1 word collection](#step-19-b1-word-collection)
+- [x] [Step 19: B1 word collection](#step-19-b1-word-collection)
 - [x] [Step 20: Levels in the route](#step-20-levels-in-the-route)
-- [ ] [Step 21: B1 content](#step-21-b1-content)
+- [x] [Step 21: B1 content](#step-21-b1-content)
 
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)

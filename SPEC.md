@@ -35,7 +35,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Route:** B1 sets come after the last A1–A2 set, on their own route tab. New words follow the route order, so the daily task reaches B1 when A1–A2 is finished. Every set is open, so a B1 set can be learned earlier from its page.
 - **Sets:** each set gets a `level` (`A1–A2` or `B1`). Set size and validation rules stay the same.
 - **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
-- **Size:** roughly 1,500-1,700 new words (an automatic estimate), or about 80 sets, on top of 1,427 A1–A2 words in 63 sets.
+- **Size:** 1,459 new words in 72 sets, on top of 1,427 A1–A2 words in 63 sets. Regional variants, feminine job titles with the same Turkish meaning and duplicates of known words are left out.
 - **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
 - **Levels on screen:** the route has a tab for each level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
 
