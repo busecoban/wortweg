@@ -26,6 +26,8 @@ export default defineConfig({
         ],
       },
       workbox: {
+        // Sign-in pages come from the network, not from the cached app.
+        navigateFallbackDenylist: [/^\/__\//],
         // Turkish and German need only the Latin fonts.
         globPatterns: ['**/*.{html,js,css,svg}', '**/*-latin-{wght,ext-wght}-*.woff2'],
       },

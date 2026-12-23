@@ -1,9 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { NEW_PER_DAY_OPTIONS, type StoredData } from '../storage'
+import type { Account, AccountState } from '../sync/account'
 import type { Article, LocalDate } from '../types'
+import { AccountPanel, DeleteAccount } from './AccountPanel'
 import { Backup } from './Backup'
 import { HowItWorks } from './HowItWorks'
 import { BackIcon } from './icons'
+import { Privacy } from './Privacy'
 import { ResetProgress } from './ResetProgress'
 import { ArticleLabel } from './WordLabel'
 
@@ -20,25 +23,57 @@ interface SettingsScreenProps {
   onChange: (data: StoredData) => boolean
   onReset: () => void
   onClose: () => void
+  /** `null` while the app offers no sign-in. */
+  account: Account | null
+  accountState: AccountState | null
 }
 
-export function SettingsScreen({ data, today, onChange, onReset, onClose }: SettingsScreenProps) {
-  const [isHelpOpen, setIsHelpOpen] = useState(false)
+type Page = 'help' | 'privacy' | 'delete'
+
+export function SettingsScreen({
+  data,
+  today,
+  onChange,
+  onReset,
+  onClose,
+  account,
+  accountState,
+}: SettingsScreenProps) {
+  const [page, setPage] = useState<Page | null>(null)
   const helpButton = useRef<HTMLButtonElement>(null)
-  const wasHelpOpen = useRef(false)
+  const privacyButton = useRef<HTMLButtonElement>(null)
+  const deleteButton = useRef<HTMLButtonElement>(null)
+  const lastPage = useRef<Page | null>(null)
   const heading = useRef<HTMLHeadingElement>(null)
 
   // The button that opened the settings is gone.
   useEffect(() => heading.current?.focus(), [])
 
-  // The button that opened the help page gets the focus back.
+  // The button that opened a page gets the focus back.
   useEffect(() => {
-    if (!isHelpOpen && wasHelpOpen.current) helpButton.current?.focus()
-    wasHelpOpen.current = isHelpOpen
-  }, [isHelpOpen])
+    if (!page && lastPage.current) {
+      const buttons = { help: helpButton, privacy: privacyButton, delete: deleteButton }
+      // After the account was deleted its button is gone.
+      const button = buttons[lastPage.current].current
+      if (button) button.focus()
+      else heading.current?.focus()
+    }
+    lastPage.current = page
+  }, [page])
 
-  if (isHelpOpen) {
-    return <HowItWorks onClose={() => setIsHelpOpen(false)} />
+  const closePage = () => setPage(null)
+  if (page === 'help') return <HowItWorks onClose={closePage} />
+  if (page === 'privacy') return <Privacy onClose={closePage} />
+  if (page === 'delete' && account) {
+    return (
+      <DeleteAccount
+        onDelete={() => {
+          void account.deleteAccount()
+          closePage()
+        }}
+        onClose={closePage}
+      />
+    )
   }
 
   return (
@@ -52,14 +87,14 @@ export function SettingsScreen({ data, today, onChange, onReset, onClose }: Sett
         </h1>
       </header>
 
-      <button
-        ref={helpButton}
-        type="button"
-        className="secondary-button"
-        onClick={() => setIsHelpOpen(true)}
-      >
-        Nasıl çalışır?
-      </button>
+      {account && accountState && (
+        <AccountPanel
+          account={account}
+          state={accountState}
+          deleteButton={deleteButton}
+          onDelete={() => setPage('delete')}
+        />
+      )}
 
       <fieldset className="panel settings-panel">
         <legend className="settings-title">Günde yeni kelime</legend>
@@ -117,6 +152,28 @@ export function SettingsScreen({ data, today, onChange, onReset, onClose }: Sett
       </section>
 
       <ResetProgress onReset={onReset} />
+
+      <section className="panel settings-panel">
+        <h2 className="settings-title">Yardım</h2>
+        <button
+          ref={helpButton}
+          type="button"
+          className="secondary-button"
+          onClick={() => setPage('help')}
+        >
+          Nasıl çalışır?
+        </button>
+        {account && (
+          <button
+            ref={privacyButton}
+            type="button"
+            className="secondary-button"
+            onClick={() => setPage('privacy')}
+          >
+            Gizlilik
+          </button>
+        )}
+      </section>
     </main>
   )
 }

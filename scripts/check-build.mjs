@@ -25,7 +25,12 @@ const headers = read('_headers')
 assert.match(headers, /^\/\*$/m, 'The security headers do not apply to every path')
 const policy = headers.match(/^ {2}Content-Security-Policy: (.+)$/m)?.[1]
 assert.ok(policy, 'The content security policy is missing')
-for (const directive of ["default-src 'none'", "script-src 'self'", "frame-ancestors 'none'"]) {
+// apis.google.com is the loader that Google sign-in needs.
+for (const directive of [
+  "default-src 'none'",
+  "script-src 'self' https://apis.google.com",
+  "frame-ancestors 'none'",
+]) {
   assert.ok(policy.split('; ').includes(directive), `The policy does not contain ${directive}`)
 }
 assert.doesNotMatch(policy, /unsafe-/, 'The policy allows inline or evaluated code')

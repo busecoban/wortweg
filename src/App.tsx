@@ -1,4 +1,5 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { ChooseProgress } from './components/ChooseProgress'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelDone } from './components/LevelDone'
 import { Navigation, type Screen } from './components/Navigation'
@@ -12,7 +13,8 @@ import { SettingsScreen } from './components/SettingsScreen'
 import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
-import { getSessionDay } from './logic/dates'
+import { firebaseConfig } from './firebaseConfig'
+import { getSessionDay, toLocalDate } from './logic/dates'
 import { getLevelProgress, getLevels } from './logic/levels'
 import { countOpenCards } from './logic/session'
 import { addStudiedDay } from './logic/week'
@@ -23,11 +25,32 @@ import {
   saveData,
   type StoredData,
 } from './storage'
+import { createAccount, type Account, type AccountOptions } from './sync/account'
 import type { LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
-export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
+const subscribeNothing = () => () => {}
+
+/** Changes of the data are collected for this long before they are uploaded. */
+const SYNC_DELAY = 2000
+
+/** Firebase is loaded only when a user signs in or is signed in. */
+const loadFirebase =
+  firebaseConfig &&
+  (async () => {
+    const { createFirebaseCloud } = await import('./sync/firebaseCloud')
+    return (cloud ??= createFirebaseCloud(firebaseConfig!))
+  })
+let cloud: Awaited<ReturnType<AccountOptions['loadCloud']>> | undefined
+
+interface AppProps {
+  vocabulary?: Vocabulary
+  /** The server of the accounts; without one the app offers no sign-in. */
+  loadCloud?: AccountOptions['loadCloud'] | null
+}
+
+export function App({ vocabulary = allWords, loadCloud = loadFirebase }: AppProps) {
   const today = useToday()
   const [data, setData] = useState(() => loadData(today))
   const [isSaved, setIsSaved] = useState(true)
@@ -43,6 +66,28 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   const [practiceRound, setPracticeRound] = useState(1)
   // The focused button is gone after a session, so the focus moves to the heading.
   const [focusHeading, setFocusHeading] = useState(false)
+
+  const isIdle = useRef(true)
+  const [account] = useState<Account | null>(
+    // The callbacks read the ref only when a sync runs, never during a render.
+    () =>
+      loadCloud &&
+      createAccount({
+        loadCloud,
+        readLocal: () => loadData(toLocalDate(new Date())),
+        writeLocal: (newData) => {
+          setIsSaved(saveData(newData))
+          setData(newData)
+        },
+        canReplace: () => isIdle.current,
+        today: () => toLocalDate(new Date()),
+      }),
+  )
+  const accountState = useSyncExternalStore(
+    account?.subscribe ?? subscribeNothing,
+    () => account?.getState() ?? null,
+  )
+  const hasSynced = useRef(false)
 
   /** The day that cards and answers count for. */
   const sessionDay = session ? getSessionDay(session.startDay, new Date()) : today
@@ -67,6 +112,24 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
     !data.settings.levelDoneShown &&
     getLevels(vocabulary).length > 1 &&
     firstLevel.seen === firstLevel.total
+
+  const isBusy = session !== null || practice !== null
+  useEffect(() => {
+    isIdle.current = !isBusy
+    if (!account || isBusy) return
+    const sync = () => void account.sync()
+    // At once when the app opens, later after the changes have settled.
+    const timer = setTimeout(sync, hasSynced.current ? SYNC_DELAY : 0)
+    hasSynced.current = true
+    window.addEventListener('online', sync)
+    // Also when the app is put away, so that the last change is not left behind.
+    document.addEventListener('visibilitychange', sync)
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('online', sync)
+      document.removeEventListener('visibilitychange', sync)
+    }
+  }, [account, isBusy, data])
 
   function finishOnboarding() {
     changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })
@@ -115,6 +178,7 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
   /** Returns whether the new data was saved. */
   function changeData(newData: StoredData): boolean {
     const wasSaved = saveData(newData)
+    account?.markChanged()
     setData(newData)
     setIsSaved(wasSaved)
     return wasSaved
@@ -191,7 +255,14 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
         </p>
       )}
 
-      {isFirstLaunch ? (
+      {account && accountState?.choice && !isBusy ? (
+        <ChooseProgress
+          choice={accountState.choice}
+          today={today}
+          onChoose={(which) => void account.choose(which)}
+          onCancel={() => void account.signOut()}
+        />
+      ) : isFirstLaunch ? (
         <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
       ) : session ? (
         <SessionScreen
@@ -229,6 +300,8 @@ export function App({ vocabulary = allWords }: { vocabulary?: Vocabulary }) {
           onChange={changeData}
           onReset={resetProgress}
           onClose={closeSettings}
+          account={account}
+          accountState={accountState}
         />
       ) : isFirstLevelDone ? (
         <LevelDone
