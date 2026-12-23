@@ -1,0 +1,5590 @@
+{
+ "levels": [
+  {
+   "id": "A1",
+   "units": [
+    {
+     "id": "a1-1",
+     "title": "Hallo!",
+     "titleTr": "Merhaba!",
+     "topics": [
+      {
+       "id": "a1-1-1",
+       "title": "Personalpronomen und Präsens",
+       "titleTr": "Şahıs zamirleri ve fiil çekimi",
+       "rule": [
+        "Fiilin sonu kişiye göre değişir. Türkçede \"oturuyorum\" demek yeter, Almancada zamir de söylenir: **ich** wohne.",
+        "Kök -t veya -d ile biterse du, er ve ihr için araya e girer: du arbeit**e**st. Kök -s, -ß veya -z ile biterse du yalnızca -t alır: du heiß**t**."
+       ],
+       "table": {
+        "head": [
+         "Kişi",
+         "Ek",
+         "wohnen",
+         "arbeiten"
+        ],
+        "rows": [
+         [
+          "ich",
+          "-e",
+          "wohne",
+          "arbeite"
+         ],
+         [
+          "du",
+          "-st",
+          "wohnst",
+          "arbeitest"
+         ],
+         [
+          "er/sie/es",
+          "-t",
+          "wohnt",
+          "arbeitet"
+         ],
+         [
+          "wir",
+          "-en",
+          "wohnen",
+          "arbeiten"
+         ],
+         [
+          "ihr",
+          "-t",
+          "wohnt",
+          "arbeitet"
+         ],
+         [
+          "sie/Sie",
+          "-en",
+          "wohnen",
+          "arbeiten"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **wohne** in Köln.",
+         "tr": "Köln'de oturuyorum."
+        },
+        {
+         "de": "Du **lernst** Deutsch.",
+         "tr": "Almanca öğreniyorsun."
+        },
+        {
+         "de": "Er **arbeitet** heute.",
+         "tr": "Bugün çalışıyor."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich ___ in Köln.",
+         "options": [
+          "wohnst",
+          "wohnt",
+          "wohne"
+         ],
+         "answer": 2,
+         "why": "ich ile fiil -e alır.",
+         "sentence": "Ich wohne in Köln."
+        },
+        {
+         "question": "___ du Deutsch?",
+         "options": [
+          "Lernt",
+          "Lernst",
+          "Lerne"
+         ],
+         "answer": 1,
+         "why": "du ile fiil -st alır.",
+         "sentence": "Lernst du Deutsch?"
+        },
+        {
+         "question": "Meine Mutter ___ gern.",
+         "options": [
+          "singe",
+          "singen",
+          "singt"
+         ],
+         "answer": 2,
+         "why": "Meine Mutter tek kişi, sie gibi -t alır.",
+         "sentence": "Meine Mutter singt gern."
+        },
+        {
+         "question": "Wir ___ aus der Türkei.",
+         "options": [
+          "komme",
+          "kommen",
+          "kommt"
+         ],
+         "answer": 1,
+         "why": "wir ile fiil -en alır.",
+         "sentence": "Wir kommen aus der Türkei."
+        },
+        {
+         "question": "___ lernt zusammen Deutsch.",
+         "options": [
+          "Ihr",
+          "Ich",
+          "Wir"
+         ],
+         "answer": 0,
+         "why": "lernt sonundaki -t burada ihr'e uyar, wir olsaydı lernen olurdu.",
+         "sentence": "Ihr lernt zusammen Deutsch."
+        },
+        {
+         "question": "Er ___ bei einer Bank.",
+         "options": [
+          "arbeiten",
+          "arbeit",
+          "arbeitet"
+         ],
+         "answer": 2,
+         "why": "Kök -t ile bitiyor, araya e girer.",
+         "sentence": "Er arbeitet bei einer Bank."
+        },
+        {
+         "question": "Wie ___ du?",
+         "options": [
+          "heißt",
+          "heißen",
+          "heiße"
+         ],
+         "answer": 0,
+         "why": "Kök ß ile bittiği için du ile yalnızca -t eklenir.",
+         "sentence": "Wie heißt du?"
+        },
+        {
+         "question": "Frau Kaya, wo ___ Sie?",
+         "options": [
+          "wohnst",
+          "wohnen",
+          "wohnt"
+         ],
+         "answer": 1,
+         "why": "Kibar Sie ile fiil -en alır.",
+         "sentence": "Frau Kaya, wo wohnen Sie?"
+        },
+        {
+         "question": "Das ist Anna. ___ kommt aus Wien.",
+         "options": [
+          "Er",
+          "Sie",
+          "Du"
+         ],
+         "answer": 1,
+         "why": "Anna bir kadın, zamiri sie.",
+         "sentence": "Das ist Anna. Sie kommt aus Wien."
+        },
+        {
+         "question": "Paul und Lisa ___ Tennis.",
+         "options": [
+          "spielt",
+          "spielst",
+          "spielen"
+         ],
+         "answer": 2,
+         "why": "İki kişi, yani onlar: fiil -en alır.",
+         "sentence": "Paul und Lisa spielen Tennis."
+        }
+       ]
+      },
+      {
+       "id": "a1-1-2",
+       "title": "Fragewörter",
+       "titleTr": "Soru kelimeleri",
+       "rule": [
+        "Soru kelimesi başa gelir, fiil hemen arkasından gelir: **Wo wohnst** du? Yer soran üç kelimeyi karıştırma: **wo**, **woher**, **wohin**."
+       ],
+       "table": {
+        "head": [
+         "Soru",
+         "Anlamı"
+        ],
+        "rows": [
+         [
+          "wer",
+          "kim"
+         ],
+         [
+          "was",
+          "ne"
+         ],
+         [
+          "wie",
+          "nasıl"
+         ],
+         [
+          "wo",
+          "nerede"
+         ],
+         [
+          "woher",
+          "nereden"
+         ],
+         [
+          "wohin",
+          "nereye"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Wie** heißt du?",
+         "tr": "Adın ne?"
+        },
+        {
+         "de": "**Wo** wohnst du?",
+         "tr": "Nerede oturuyorsun?"
+        },
+        {
+         "de": "**Woher** kommst du?",
+         "tr": "Nerelisin?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "___ heißen Sie? – Ich heiße Elif Demir.",
+         "options": [
+          "Wie",
+          "Wer",
+          "Was"
+         ],
+         "answer": 0,
+         "why": "Almancada ad \"nasıl\" ile sorulur: Wie heißen Sie?",
+         "sentence": "Wie heißen Sie? – Ich heiße Elif Demir."
+        },
+        {
+         "question": "___ wohnst du? – In Berlin.",
+         "options": [
+          "Wo",
+          "Woher",
+          "Wohin"
+         ],
+         "answer": 0,
+         "why": "Cevap \"Berlin'de\", soru nerede: wo.",
+         "sentence": "Wo wohnst du? – In Berlin."
+        },
+        {
+         "question": "___ kommst du? – Aus der Türkei.",
+         "options": [
+          "Wo",
+          "Wohin",
+          "Woher"
+         ],
+         "answer": 2,
+         "why": "Cevaptaki aus \"-den\" demek, soru nereden: woher.",
+         "sentence": "Woher kommst du? – Aus der Türkei."
+        },
+        {
+         "question": "___ ist das? – Das ist mein Lehrer.",
+         "options": [
+          "Wie",
+          "Wer",
+          "Wo"
+         ],
+         "answer": 1,
+         "why": "Cevap bir kişi, soru kim: wer.",
+         "sentence": "Wer ist das? – Das ist mein Lehrer."
+        },
+        {
+         "question": "___ ist das? – Das ist ein Apfel.",
+         "options": [
+          "Wer",
+          "Wo",
+          "Was"
+         ],
+         "answer": 2,
+         "why": "Cevap bir nesne, soru ne: was.",
+         "sentence": "Was ist das? – Das ist ein Apfel."
+        },
+        {
+         "question": "___ fährst du? – Nach Hamburg.",
+         "options": [
+          "Wo",
+          "Woher",
+          "Wohin"
+         ],
+         "answer": 2,
+         "why": "Cevaptaki nach bir hedef gösterir, soru nereye: wohin.",
+         "sentence": "Wohin fährst du? – Nach Hamburg."
+        },
+        {
+         "question": "___ geht es dir? – Gut, danke!",
+         "options": [
+          "Wie",
+          "Wo",
+          "Was"
+         ],
+         "answer": 0,
+         "why": "Hâl hatır \"nasıl\" ile sorulur.",
+         "sentence": "Wie geht es dir? – Gut, danke!"
+        },
+        {
+         "question": "___ machst du? – Ich lerne Deutsch.",
+         "options": [
+          "Wer",
+          "Was",
+          "Wohin"
+         ],
+         "answer": 1,
+         "why": "Cevap yapılan işi söylüyor, soru ne: was.",
+         "sentence": "Was machst du? – Ich lerne Deutsch."
+        },
+        {
+         "question": "Wer ___ Deutsch? – Anna und Paul.",
+         "options": [
+          "lernst",
+          "lernen",
+          "lernt"
+         ],
+         "answer": 2,
+         "why": "wer ile fiil hep tekil olur, cevap iki kişi olsa da.",
+         "sentence": "Wer lernt Deutsch? – Anna und Paul."
+        },
+        {
+         "question": "Hangi soru doğru?",
+         "options": [
+          "Wo du wohnst?",
+          "Wohnst wo du?",
+          "Wo wohnst du?"
+         ],
+         "answer": 2,
+         "why": "Soru kelimesi başta, fiil hemen arkasında durur.",
+         "sentence": "Wo wohnst du?"
+        }
+       ]
+      },
+      {
+       "id": "a1-1-3",
+       "title": "Das Verb auf Position 2",
+       "titleTr": "Fiil cümlede ikinci sırada",
+       "rule": [
+        "Türkçede fiil sona gelir, Almanca düz cümlede **ikinci sıraya**.",
+        "İkinci sıra ikinci kelime demek değildir: **Meine Schwester** iki kelimedir ama tek öğedir, fiil ondan sonra gelir."
+       ],
+       "table": {
+        "head": [
+         "1. sıra",
+         "2. sıra",
+         "Gerisi"
+        ],
+        "rows": [
+         [
+          "Ich",
+          "lerne",
+          "Deutsch."
+         ],
+         [
+          "Meine Schwester",
+          "wohnt",
+          "in Wien."
+         ],
+         [
+          "Was",
+          "machst",
+          "du?"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **lerne** Deutsch.",
+         "tr": "Almanca öğreniyorum."
+        },
+        {
+         "de": "Meine Schwester **wohnt** in Wien.",
+         "tr": "Kız kardeşim Viyana'da oturuyor."
+        },
+        {
+         "de": "Paul und Anna **spielen** Tennis.",
+         "tr": "Paul ile Anna tenis oynuyor."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Ich Deutsch lerne.",
+          "Ich lerne Deutsch.",
+          "Deutsch ich lerne."
+         ],
+         "answer": 1,
+         "why": "Fiil sona değil, ikinci sıraya gelir.",
+         "sentence": "Ich lerne Deutsch."
+        },
+        {
+         "question": "Meine Schwester ___.",
+         "options": [
+          "in wohnt Wien",
+          "wohnt in Wien",
+          "in Wien wohnt"
+         ],
+         "answer": 1,
+         "why": "Meine Schwester tek öğe, fiil hemen arkasından gelir.",
+         "sentence": "Meine Schwester wohnt in Wien."
+        },
+        {
+         "question": "Fiil nereye gelir? Wir (1) aus (2) Izmir (3). → kommen",
+         "options": [
+          "1",
+          "2",
+          "3"
+         ],
+         "answer": 0,
+         "why": "Wir birinci öğe, fiil hemen ardından ikinci sırada.",
+         "sentence": "Wir kommen aus Izmir."
+        },
+        {
+         "question": "Fiil nereye gelir? Mein (1) Bruder (2) gern Kaffee (3). → trinkt",
+         "options": [
+          "1",
+          "2",
+          "3"
+         ],
+         "answer": 1,
+         "why": "Mein Bruder birlikte tek öğedir, bölünmez.",
+         "sentence": "Mein Bruder trinkt gern Kaffee."
+        },
+        {
+         "question": "Paul und Anna ___.",
+         "options": [
+          "Tennis spielen",
+          "spielen Tennis",
+          "spielen sie Tennis"
+         ],
+         "answer": 1,
+         "why": "Paul und Anna zaten özne, fiil arkasından gelir ve sie eklenmez.",
+         "sentence": "Paul und Anna spielen Tennis."
+        },
+        {
+         "question": "\"Bugün çalışıyor.\"",
+         "options": [
+          "Er heute arbeitet.",
+          "Er arbeitet heute.",
+          "Heute er arbeitet."
+         ],
+         "answer": 1,
+         "why": "Fiil ikinci sırada, heute ondan sonra gelir.",
+         "sentence": "Er arbeitet heute."
+        },
+        {
+         "question": "\"Berlin'de oturuyorum.\"",
+         "options": [
+          "In Berlin ich wohne.",
+          "Ich in Berlin wohne.",
+          "Ich wohne in Berlin."
+         ],
+         "answer": 2,
+         "why": "Fiil sona kalmaz, ikinci sıraya gelir.",
+         "sentence": "Ich wohne in Berlin."
+        },
+        {
+         "question": "Was ___?",
+         "options": [
+          "du machen",
+          "machst du",
+          "du machst"
+         ],
+         "answer": 1,
+         "why": "Soru kelimesi birinci öğe, fiil yine ikinci sırada.",
+         "sentence": "Was machst du?"
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Frau kommt Kaya aus Ankara.",
+          "Frau Kaya kommt aus Ankara.",
+          "Frau Kaya aus Ankara kommt."
+         ],
+         "answer": 1,
+         "why": "Frau Kaya tek öğedir, fiil ondan sonra gelir.",
+         "sentence": "Frau Kaya kommt aus Ankara."
+        },
+        {
+         "question": "\"Babam çay içiyor.\"",
+         "options": [
+          "Mein Vater Tee trinkt.",
+          "Trinkt mein Vater Tee.",
+          "Mein Vater trinkt Tee."
+         ],
+         "answer": 2,
+         "why": "Düz cümlede fiil başa ya da sona değil, ikinci sıraya gelir.",
+         "sentence": "Mein Vater trinkt Tee."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-2",
+     "title": "Ich und die anderen",
+     "titleTr": "Ben ve çevrem",
+     "topics": [
+      {
+       "id": "a1-2-1",
+       "title": "sein und haben",
+       "titleTr": "sein ve haben",
+       "rule": [
+        "Bu iki fiil düzensizdir, ezberlenir. **sein** olmak, **haben** sahip olmak demektir.",
+        "Türkçede \"yorgunum\" demek yeter, Almancada **bin** gerekir. \"Açım\" ise haben ile kurulur: Ich **habe** Hunger."
+       ],
+       "table": {
+        "head": [
+         "Kişi",
+         "sein",
+         "haben"
+        ],
+        "rows": [
+         [
+          "ich",
+          "bin",
+          "habe"
+         ],
+         [
+          "du",
+          "bist",
+          "hast"
+         ],
+         [
+          "er/sie/es",
+          "ist",
+          "hat"
+         ],
+         [
+          "wir",
+          "sind",
+          "haben"
+         ],
+         [
+          "ihr",
+          "seid",
+          "habt"
+         ],
+         [
+          "sie/Sie",
+          "sind",
+          "haben"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **bin** müde.",
+         "tr": "Yorgunum."
+        },
+        {
+         "de": "Er **hat** ein Auto.",
+         "tr": "Bir arabası var."
+        },
+        {
+         "de": "Wir **haben** Hunger.",
+         "tr": "Açız."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich ___ müde.",
+         "options": [
+          "ist",
+          "habe",
+          "bin"
+         ],
+         "answer": 2,
+         "why": "Yorgun \"olmak\" sein ile kurulur, ich ile bin.",
+         "sentence": "Ich bin müde."
+        },
+        {
+         "question": "___ du aus Berlin?",
+         "options": [
+          "Bist",
+          "Hast",
+          "Ist"
+         ],
+         "answer": 0,
+         "why": "sein, du ile bist olur.",
+         "sentence": "Bist du aus Berlin?"
+        },
+        {
+         "question": "Meine Schwester ___ zwei Kinder.",
+         "options": [
+          "haben",
+          "ist",
+          "hat"
+         ],
+         "answer": 2,
+         "why": "Sahip olmak haben'dir, tek kişiyle hat.",
+         "sentence": "Meine Schwester hat zwei Kinder."
+        },
+        {
+         "question": "Wir ___ zu Hause.",
+         "options": [
+          "haben",
+          "sind",
+          "seid"
+         ],
+         "answer": 1,
+         "why": "Bir yerde olmak sein ile kurulur, wir ile sind.",
+         "sentence": "Wir sind zu Hause."
+        },
+        {
+         "question": "___ ihr heute Zeit?",
+         "options": [
+          "Seid",
+          "Habt",
+          "Haben"
+         ],
+         "answer": 1,
+         "why": "Zamanı olmak haben ister, ihr ile habt.",
+         "sentence": "Habt ihr heute Zeit?"
+        },
+        {
+         "question": "Ich ___ Hunger.",
+         "options": [
+          "habe",
+          "hat",
+          "bin"
+         ],
+         "answer": 0,
+         "why": "\"Açım\" Almancada \"açlığım var\" diye söylenir: ich habe.",
+         "sentence": "Ich habe Hunger."
+        },
+        {
+         "question": "Das ___ meine Eltern.",
+         "options": [
+          "haben",
+          "sind",
+          "ist"
+         ],
+         "answer": 1,
+         "why": "Eltern çoğul, bu yüzden sind.",
+         "sentence": "Das sind meine Eltern."
+        },
+        {
+         "question": "Wie alt ___ du?",
+         "options": [
+          "hast",
+          "bist",
+          "ist"
+         ],
+         "answer": 1,
+         "why": "Yaş sein ile söylenir, du ile bist.",
+         "sentence": "Wie alt bist du?"
+        },
+        {
+         "question": "Herr Weber, ___ Sie ein Auto?",
+         "options": [
+          "hat",
+          "haben",
+          "sind"
+         ],
+         "answer": 1,
+         "why": "Kibar Sie ile haben kullanılır.",
+         "sentence": "Herr Weber, haben Sie ein Auto?"
+        },
+        {
+         "question": "Ihr ___ sehr nett.",
+         "options": [
+          "sind",
+          "habt",
+          "seid"
+         ],
+         "answer": 2,
+         "why": "sein, ihr ile seid olur.",
+         "sentence": "Ihr seid sehr nett."
+        }
+       ]
+      },
+      {
+       "id": "a1-2-2",
+       "title": "Ja/Nein-Fragen",
+       "titleTr": "Evet/hayır soruları",
+       "rule": [
+        "Cevabı ja ya da nein olan soruda **fiil başa** gelir, özne hemen arkasından: **Wohnst du** in Köln? Türkçedeki \"mi\" ekinin karşılığı yoktur, soruyu fiilin yeri kurar."
+       ],
+       "table": {
+        "head": [
+         "Düz cümle",
+         "Soru"
+        ],
+        "rows": [
+         [
+          "Du wohnst in Köln.",
+          "Wohnst du in Köln?"
+         ],
+         [
+          "Das ist dein Auto.",
+          "Ist das dein Auto?"
+         ],
+         [
+          "Sie haben Kinder.",
+          "Haben Sie Kinder?"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Kommst** du aus der Türkei?",
+         "tr": "Türkiye'den mi geliyorsun?"
+        },
+        {
+         "de": "**Haben** Sie Kinder?",
+         "tr": "Çocuğunuz var mı?"
+        },
+        {
+         "de": "**Ist** das dein Auto?",
+         "tr": "Bu senin araban mı?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Hangi soru doğru?",
+         "options": [
+          "Wohnst in Köln du?",
+          "Wohnst du in Köln?",
+          "Du in Köln wohnst?"
+         ],
+         "answer": 1,
+         "why": "Fiil başta, özne hemen arkasında durur.",
+         "sentence": "Wohnst du in Köln?"
+        },
+        {
+         "question": "___ du heute?",
+         "options": [
+          "Arbeiten",
+          "Arbeitet",
+          "Arbeitest"
+         ],
+         "answer": 2,
+         "why": "du ile fiil -st alır, soruda da değişmez.",
+         "sentence": "Arbeitest du heute?"
+        },
+        {
+         "question": "___ Sie Kinder?",
+         "options": [
+          "Hat",
+          "Sind",
+          "Haben"
+         ],
+         "answer": 2,
+         "why": "Çocuğu olmak haben ister, Sie ile haben.",
+         "sentence": "Haben Sie Kinder?"
+        },
+        {
+         "question": "\"Bu senin araban mı?\"",
+         "options": [
+          "Was ist dein Auto?",
+          "Das ist dein Auto.",
+          "Ist das dein Auto?"
+         ],
+         "answer": 2,
+         "why": "Evet/hayır sorusunda fiil başa gelir.",
+         "sentence": "Ist das dein Auto?"
+        },
+        {
+         "question": "Lernst du Deutsch? – ___",
+         "options": [
+          "Ja, ich lerne Deutsch.",
+          "In Berlin.",
+          "Am Montag."
+         ],
+         "answer": 0,
+         "why": "Fiille başlayan sorunun cevabı ja ya da nein'dır.",
+         "sentence": "Lernst du Deutsch? – Ja, ich lerne Deutsch."
+        },
+        {
+         "question": "Hangi soruya ja ya da nein denir?",
+         "options": [
+          "Wo spielst du?",
+          "Spielst du Tennis?",
+          "Wann spielst du?"
+         ],
+         "answer": 1,
+         "why": "Soru kelimesi olan soruya ja ya da nein denmez.",
+         "sentence": "Spielst du Tennis?"
+        },
+        {
+         "question": "___ – Nein, ich komme aus Wien.",
+         "options": [
+          "Kommst du aus Berlin?",
+          "Wer kommt aus Wien?",
+          "Woher kommst du?"
+         ],
+         "answer": 0,
+         "why": "Cevap nein ile başlıyor, soru fiille başlamalı.",
+         "sentence": "Kommst du aus Berlin? – Nein, ich komme aus Wien."
+        },
+        {
+         "question": "\"Çay içer misin?\"",
+         "options": [
+          "Tee du trinkst?",
+          "Trinkst du Tee?",
+          "Trinkt du Tee?"
+         ],
+         "answer": 1,
+         "why": "Fiil başta, du ile -st alır.",
+         "sentence": "Trinkst du Tee?"
+        },
+        {
+         "question": "___ Anna gern?",
+         "options": [
+          "Singen",
+          "Singt",
+          "Singst"
+         ],
+         "answer": 1,
+         "why": "Anna tek kişi, fiil -t alır.",
+         "sentence": "Singt Anna gern?"
+        },
+        {
+         "question": "___ – In Hamburg.",
+         "options": [
+          "Wohnen Sie in Hamburg?",
+          "Wohnt ihr in Hamburg?",
+          "Wo wohnt ihr?"
+         ],
+         "answer": 2,
+         "why": "Cevap bir yer, bu yüzden soru wo ile başlar.",
+         "sentence": "Wo wohnt ihr? – In Hamburg."
+        }
+       ]
+      },
+      {
+       "id": "a1-2-3",
+       "title": "Der Plural",
+       "titleTr": "Çoğul",
+       "rule": [
+        "Almancada tek bir çoğul eki yoktur, çoğulu kelimeyle birlikte öğren. Çoğulda artikel hep **die** olur.",
+        "Türkçeden farklı olarak sayıdan sonra da çoğul gelir: zwei **Kinder**."
+       ],
+       "table": {
+        "head": [
+         "Ek",
+         "Tekil",
+         "Çoğul"
+        ],
+        "rows": [
+         [
+          "-e",
+          "der Tisch",
+          "die Tische"
+         ],
+         [
+          "-er",
+          "das Kind",
+          "die Kinder"
+         ],
+         [
+          "-(e)n",
+          "die Lampe",
+          "die Lampen"
+         ],
+         [
+          "-s",
+          "das Auto",
+          "die Autos"
+         ],
+         [
+          "eksiz",
+          "der Lehrer",
+          "die Lehrer"
+         ],
+         [
+          "¨ ile",
+          "das Buch",
+          "die Bücher"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "das Kind, zwei **Kinder**",
+         "tr": "çocuk, iki çocuk"
+        },
+        {
+         "de": "die Lampe, die **Lampen**",
+         "tr": "lamba, lambalar"
+        },
+        {
+         "de": "das Auto, die **Autos**",
+         "tr": "araba, arabalar"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich habe zwei ___.",
+         "options": [
+          "Kinds",
+          "Kind",
+          "Kinder"
+         ],
+         "answer": 2,
+         "why": "Sayıdan sonra da çoğul gelir: zwei Kinder.",
+         "sentence": "Ich habe zwei Kinder."
+        },
+        {
+         "question": "Hier sind drei ___.",
+         "options": [
+          "Autoen",
+          "Auto",
+          "Autos"
+         ],
+         "answer": 2,
+         "why": "Auto çoğulda -s alır.",
+         "sentence": "Hier sind drei Autos."
+        },
+        {
+         "question": "___ Kinder spielen.",
+         "options": [
+          "Das",
+          "Der",
+          "Die"
+         ],
+         "answer": 2,
+         "why": "Çoğulda artikel hep die olur.",
+         "sentence": "Die Kinder spielen."
+        },
+        {
+         "question": "die Frau, zwei ___",
+         "options": [
+          "Frauen",
+          "Frauer",
+          "Frau"
+         ],
+         "answer": 0,
+         "why": "Frau çoğulda -en alır.",
+         "sentence": "die Frau, zwei Frauen"
+        },
+        {
+         "question": "das Buch, zwei ___",
+         "options": [
+          "Buchen",
+          "Bücher",
+          "Buchs"
+         ],
+         "answer": 1,
+         "why": "Buch -er alır ve u, ü olur.",
+         "sentence": "das Buch, zwei Bücher"
+        },
+        {
+         "question": "Die Tische ___ neu.",
+         "options": [
+          "sind",
+          "bist",
+          "ist"
+         ],
+         "answer": 0,
+         "why": "Tische çoğul, fiil de çoğul olur.",
+         "sentence": "Die Tische sind neu."
+        },
+        {
+         "question": "der Lehrer, zwei ___",
+         "options": [
+          "Lehrer",
+          "Lehreren",
+          "Lehrers"
+         ],
+         "answer": 0,
+         "why": "Lehrer çoğulda değişmez, yalnızca artikel die olur.",
+         "sentence": "der Lehrer, zwei Lehrer"
+        },
+        {
+         "question": "Ich kaufe vier ___.",
+         "options": [
+          "Apfel",
+          "Apfels",
+          "Äpfel"
+         ],
+         "answer": 2,
+         "why": "Apfel ek almaz ama a, ä olur.",
+         "sentence": "Ich kaufe vier Äpfel."
+        },
+        {
+         "question": "Das ___ spielt im Garten.",
+         "options": [
+          "Kinder",
+          "Kind",
+          "Kindern"
+         ],
+         "answer": 1,
+         "why": "Das ve spielt tekil, bu yüzden Kind.",
+         "sentence": "Das Kind spielt im Garten."
+        },
+        {
+         "question": "Im Zimmer sind zwei ___.",
+         "options": [
+          "Lampen",
+          "Lampes",
+          "Lampe"
+         ],
+         "answer": 0,
+         "why": "-e ile biten Lampe çoğulda -n alır.",
+         "sentence": "Im Zimmer sind zwei Lampen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-3",
+     "title": "Unterwegs in der Stadt",
+     "titleTr": "Şehirde",
+     "topics": [
+      {
+       "id": "a1-3-1",
+       "title": "ein oder der?",
+       "titleTr": "ein mi der mi?",
+       "rule": [
+        "İlk kez söz edilen ya da \"herhangi bir\" şey **ein/eine** alır. Artık bilinen, belli olan şey **der/das/die** alır.",
+        "Çoğulda ein yoktur: Das sind **Autos**."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Herhangi bir",
+         "Belli olan"
+        ],
+        "rows": [
+         [
+          "der",
+          "ein Bahnhof",
+          "der Bahnhof"
+         ],
+         [
+          "das",
+          "ein Hotel",
+          "das Hotel"
+         ],
+         [
+          "die",
+          "eine Bank",
+          "die Bank"
+         ],
+         [
+          "çoğul",
+          "Autos",
+          "die Autos"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Das ist **ein** Bahnhof. **Der** Bahnhof ist groß.",
+         "tr": "Bu bir gar. Gar büyük."
+        },
+        {
+         "de": "Hier ist **eine** Bank.",
+         "tr": "Burada bir banka var."
+        },
+        {
+         "de": "Das sind **Autos**.",
+         "tr": "Bunlar araba."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Das ist ___ Kirche.",
+         "options": [
+          "einen",
+          "eine",
+          "ein"
+         ],
+         "answer": 1,
+         "why": "die Kirche, bu yüzden eine.",
+         "sentence": "Das ist eine Kirche."
+        },
+        {
+         "question": "Das ist ein Hotel. ___ Hotel ist neu.",
+         "options": [
+          "Der",
+          "Das",
+          "Ein"
+         ],
+         "answer": 1,
+         "why": "Otelden ikinci kez söz ediliyor, artık belli: das Hotel.",
+         "sentence": "Das ist ein Hotel. Das Hotel ist neu."
+        },
+        {
+         "question": "Hier ist ___ Bahnhof.",
+         "options": [
+          "die",
+          "eine",
+          "ein"
+         ],
+         "answer": 2,
+         "why": "der Bahnhof, bu yüzden ein.",
+         "sentence": "Hier ist ein Bahnhof."
+        },
+        {
+         "question": "Da ist eine Brücke. ___ Brücke ist alt.",
+         "options": [
+          "Eine",
+          "Die",
+          "Der"
+         ],
+         "answer": 1,
+         "why": "Köprü artık belli: die Brücke.",
+         "sentence": "Da ist eine Brücke. Die Brücke ist alt."
+        },
+        {
+         "question": "Entschuldigung, ist hier ___ Supermarkt?",
+         "options": [
+          "das",
+          "eine",
+          "ein"
+         ],
+         "answer": 2,
+         "why": "Herhangi bir market soruluyor, der Supermarkt için ein.",
+         "sentence": "Entschuldigung, ist hier ein Supermarkt?"
+        },
+        {
+         "question": "Das sind ___.",
+         "options": [
+          "ein Autos",
+          "eine Autos",
+          "Autos"
+         ],
+         "answer": 2,
+         "why": "Çoğulda ein kullanılmaz.",
+         "sentence": "Das sind Autos."
+        },
+        {
+         "question": "___ Sonne scheint.",
+         "options": [
+          "Eine",
+          "Die",
+          "Der"
+         ],
+         "answer": 1,
+         "why": "Güneş tek ve belli: die Sonne.",
+         "sentence": "Die Sonne scheint."
+        },
+        {
+         "question": "Das ist ___ Museum.",
+         "options": [
+          "eine",
+          "einen",
+          "ein"
+         ],
+         "answer": 2,
+         "why": "das Museum, bu yüzden ein.",
+         "sentence": "Das ist ein Museum."
+        },
+        {
+         "question": "Da ist ein Mann. ___ Mann heißt Paul.",
+         "options": [
+          "Das",
+          "Ein",
+          "Der"
+         ],
+         "answer": 2,
+         "why": "Adam artık belli: der Mann.",
+         "sentence": "Da ist ein Mann. Der Mann heißt Paul."
+        },
+        {
+         "question": "Ist das ein Café? – Ja, ___ Café ist sehr gut.",
+         "options": [
+          "ein",
+          "der",
+          "das"
+         ],
+         "answer": 2,
+         "why": "Kafe soruda geçti, artık belli: das Café.",
+         "sentence": "Ist das ein Café? – Ja, das Café ist sehr gut."
+        }
+       ]
+      },
+      {
+       "id": "a1-3-2",
+       "title": "kein oder nicht?",
+       "titleTr": "kein mi nicht mi?",
+       "rule": [
+        "ein alan ya da artikelsiz duran ismi **kein** olumsuz yapar: Das ist **kein** Hotel. Fiili, sıfatı ve mein ya da der ile gelen ismi **nicht** olumsuz yapar: Er kommt **nicht**. kein, ein gibi ek alır: die kelimelerinde ve çoğulda **keine**."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Olumlu",
+         "Olumsuz"
+        ],
+        "rows": [
+         [
+          "der, das",
+          "ein Hotel",
+          "kein Hotel"
+         ],
+         [
+          "die",
+          "eine Bank",
+          "keine Bank"
+         ],
+         [
+          "çoğul",
+          "Kinder",
+          "keine Kinder"
+         ],
+         [
+          "fiil",
+          "Er kommt.",
+          "Er kommt nicht."
+         ],
+         [
+          "sıfat",
+          "Ich bin müde.",
+          "Ich bin nicht müde."
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Das ist **kein** Hotel.",
+         "tr": "Bu bir otel değil."
+        },
+        {
+         "de": "Ich habe **keine** Zeit.",
+         "tr": "Zamanım yok."
+        },
+        {
+         "de": "Er kommt **nicht**.",
+         "tr": "Gelmiyor."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Das ist ___ Kirche, das ist ein Museum.",
+         "options": [
+          "keine",
+          "nicht",
+          "kein"
+         ],
+         "answer": 0,
+         "why": "eine Kirche'nin olumsuzu keine Kirche.",
+         "sentence": "Das ist keine Kirche, das ist ein Museum."
+        },
+        {
+         "question": "Ich bin ___ müde.",
+         "options": [
+          "nicht",
+          "kein",
+          "keine"
+         ],
+         "answer": 0,
+         "why": "müde bir sıfat, sıfatı nicht olumsuz yapar.",
+         "sentence": "Ich bin nicht müde."
+        },
+        {
+         "question": "Ich habe ___ Zeit.",
+         "options": [
+          "kein",
+          "keine",
+          "nicht"
+         ],
+         "answer": 1,
+         "why": "Zeit artikelsiz bir isim ve die Zeit: keine.",
+         "sentence": "Ich habe keine Zeit."
+        },
+        {
+         "question": "Paul arbeitet heute ___.",
+         "options": [
+          "kein",
+          "keine",
+          "nicht"
+         ],
+         "answer": 2,
+         "why": "Olumsuz olan fiil, bu yüzden nicht.",
+         "sentence": "Paul arbeitet heute nicht."
+        },
+        {
+         "question": "Wir haben ___ Kinder.",
+         "options": [
+          "nicht",
+          "keine",
+          "kein"
+         ],
+         "answer": 1,
+         "why": "Kinder çoğul, çoğulda keine kullanılır.",
+         "sentence": "Wir haben keine Kinder."
+        },
+        {
+         "question": "Das ist ___ Hotel, das ist eine Bank.",
+         "options": [
+          "nicht",
+          "kein",
+          "keine"
+         ],
+         "answer": 1,
+         "why": "ein Hotel'in olumsuzu kein Hotel.",
+         "sentence": "Das ist kein Hotel, das ist eine Bank."
+        },
+        {
+         "question": "Das ist ___ mein Auto.",
+         "options": [
+          "keine",
+          "kein",
+          "nicht"
+         ],
+         "answer": 2,
+         "why": "mein ile gelen ismin önünde nicht kullanılır.",
+         "sentence": "Das ist nicht mein Auto."
+        },
+        {
+         "question": "Der Bus kommt ___.",
+         "options": [
+          "kein",
+          "nicht",
+          "keinen"
+         ],
+         "answer": 1,
+         "why": "Olumsuz olan fiil, bu yüzden nicht.",
+         "sentence": "Der Bus kommt nicht."
+        },
+        {
+         "question": "Das ist ___ Bahnhof, das ist ein Supermarkt.",
+         "options": [
+          "kein",
+          "nicht",
+          "keine"
+         ],
+         "answer": 0,
+         "why": "ein Bahnhof'un olumsuzu kein Bahnhof.",
+         "sentence": "Das ist kein Bahnhof, das ist ein Supermarkt."
+        },
+        {
+         "question": "Das Café ist ___ teuer.",
+         "options": [
+          "keine",
+          "nicht",
+          "kein"
+         ],
+         "answer": 1,
+         "why": "teuer bir sıfat, sıfatı nicht olumsuz yapar.",
+         "sentence": "Das Café ist nicht teuer."
+        }
+       ]
+      },
+      {
+       "id": "a1-3-3",
+       "title": "Der Imperativ mit Sie",
+       "titleTr": "Sie ile rica ve emir",
+       "rule": [
+        "Kibar emirde **fiil başa** gelir, **Sie** hemen arkasından: **Gehen Sie** geradeaus! Sie düşmez ve fiil -en ile biter. **bitte** cümleyi yumuşatır. Tek istisna sein: **Seien Sie** bitte leise!"
+       ],
+       "table": {
+        "head": [
+         "Düz cümle",
+         "Rica"
+        ],
+        "rows": [
+         [
+          "Sie warten.",
+          "Warten Sie bitte!"
+         ],
+         [
+          "Sie nehmen den Bus.",
+          "Nehmen Sie den Bus!"
+         ],
+         [
+          "Sie sind leise.",
+          "Seien Sie bitte leise!"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Gehen Sie** geradeaus!",
+         "tr": "Düz gidin!"
+        },
+        {
+         "de": "**Warten Sie** bitte!",
+         "tr": "Lütfen bekleyin!"
+        },
+        {
+         "de": "**Nehmen Sie** den Bus!",
+         "tr": "Otobüse binin!"
+        }
+       ],
+       "questions": [
+        {
+         "question": "___ geradeaus!",
+         "options": [
+          "Geht Sie",
+          "Gehen Sie",
+          "Sie geht"
+         ],
+         "answer": 1,
+         "why": "Fiil -en ile başta, Sie arkasında.",
+         "sentence": "Gehen Sie geradeaus!"
+        },
+        {
+         "question": "___ Sie bitte die U-Bahn!",
+         "options": [
+          "Nimmt",
+          "Nehmen",
+          "Nimm"
+         ],
+         "answer": 1,
+         "why": "Sie ile fiil -en ile biter: nehmen.",
+         "sentence": "Nehmen Sie bitte die U-Bahn!"
+        },
+        {
+         "question": "\"Lütfen bekleyin!\"",
+         "options": [
+          "Wartet Sie bitte!",
+          "Warten Sie bitte!",
+          "Sie warten."
+         ],
+         "answer": 1,
+         "why": "Emirde fiil başta ve -en ile biter.",
+         "sentence": "Warten Sie bitte!"
+        },
+        {
+         "question": "___ Sie bitte langsam!",
+         "options": [
+          "Fahren",
+          "Fährst",
+          "Fährt"
+         ],
+         "answer": 0,
+         "why": "Sie ile fiil -en ile biter, a da değişmez.",
+         "sentence": "Fahren Sie bitte langsam!"
+        },
+        {
+         "question": "Hangisi rica?",
+         "options": [
+          "Sie kommen aus Köln.",
+          "Kommen Sie aus Köln?",
+          "Kommen Sie bitte!"
+         ],
+         "answer": 2,
+         "why": "İkincisi soru, üçüncüsü düz cümle.",
+         "sentence": "Kommen Sie bitte!"
+        },
+        {
+         "question": "___ Sie bitte leise!",
+         "options": [
+          "Sein",
+          "Seien",
+          "Sind"
+         ],
+         "answer": 1,
+         "why": "sein emirde özeldir: Seien Sie.",
+         "sentence": "Seien Sie bitte leise!"
+        },
+        {
+         "question": "___ Sie bitte Ihren Namen!",
+         "options": [
+          "Schreibst",
+          "Schreiben",
+          "Schreibt"
+         ],
+         "answer": 1,
+         "why": "Sie ile fiil -en ile biter.",
+         "sentence": "Schreiben Sie bitte Ihren Namen!"
+        },
+        {
+         "question": "Fragen ___ bitte den Lehrer!",
+         "options": [
+          "Sie",
+          "du",
+          "ihr"
+         ],
+         "answer": 0,
+         "why": "Fragen kibar biçim, yalnızca Sie ile kullanılır.",
+         "sentence": "Fragen Sie bitte den Lehrer!"
+        },
+        {
+         "question": "\"Burada park etmeyin!\"",
+         "options": [
+          "Nicht Sie parken hier!",
+          "Parken Sie hier nicht!",
+          "Parken Sie hier kein!"
+         ],
+         "answer": 1,
+         "why": "Olumsuz olan fiil, bu yüzden nicht ve fiil yine başta.",
+         "sentence": "Parken Sie hier nicht!"
+        },
+        {
+         "question": "___ Sie bitte das Fenster!",
+         "options": [
+          "Öffnet",
+          "Öffnen",
+          "Öffnest"
+         ],
+         "answer": 1,
+         "why": "Sie ile fiil -en ile biter.",
+         "sentence": "Öffnen Sie bitte das Fenster!"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-4",
+     "title": "Am Tisch",
+     "titleTr": "Sofrada",
+     "topics": [
+      {
+       "id": "a1-4-1",
+       "title": "Der Akkusativ",
+       "titleTr": "Akkusativ",
+       "rule": [
+        "Eylemin neyi ya da kimi etkilediğini söyleyen isim Akkusativ olur. Yalnızca der değişir: **der → den, ein → einen, kein → keinen**. die, das ve çoğul aynı kalır. sein fiilinden sonra Akkusativ gelmez."
+       ],
+       "table": {
+        "head": [
+         "",
+         "der",
+         "das",
+         "die",
+         "çoğul"
+        ],
+        "rows": [
+         [
+          "Özne",
+          "der, ein",
+          "das, ein",
+          "die, eine",
+          "die"
+         ],
+         [
+          "Akkusativ",
+          "den, einen",
+          "das, ein",
+          "die, eine",
+          "die"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich kaufe **den** Apfel.",
+         "tr": "Elmayı satın alıyorum."
+        },
+        {
+         "de": "Sie trinkt **einen** Kaffee.",
+         "tr": "Bir kahve içiyor."
+        },
+        {
+         "de": "Wir essen **das** Brot.",
+         "tr": "Ekmeği yiyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich kaufe ___ Apfel.",
+         "options": [
+          "der",
+          "den",
+          "das"
+         ],
+         "answer": 1,
+         "why": "der Apfel satın alınan şey, der → den.",
+         "sentence": "Ich kaufe den Apfel."
+        },
+        {
+         "question": "Er trinkt ___ Tee.",
+         "options": [
+          "einen",
+          "ein",
+          "eine"
+         ],
+         "answer": 0,
+         "why": "der Tee içilen şey, ein → einen.",
+         "sentence": "Er trinkt einen Tee."
+        },
+        {
+         "question": "Wir essen ___ Suppe.",
+         "options": [
+          "die",
+          "den",
+          "das"
+         ],
+         "answer": 0,
+         "why": "die Suppe, die değişmez.",
+         "sentence": "Wir essen die Suppe."
+        },
+        {
+         "question": "Möchtest du ___ Ei?",
+         "options": [
+          "ein",
+          "einen",
+          "eine"
+         ],
+         "answer": 0,
+         "why": "das Ei, ein aynı kalır.",
+         "sentence": "Möchtest du ein Ei?"
+        },
+        {
+         "question": "Das ist ___ Apfel.",
+         "options": [
+          "ein",
+          "einen",
+          "eine"
+         ],
+         "answer": 0,
+         "why": "sein fiilinden sonra Akkusativ gelmez.",
+         "sentence": "Das ist ein Apfel."
+        },
+        {
+         "question": "Ich habe ___ Hunger.",
+         "options": [
+          "keine",
+          "keinen",
+          "kein"
+         ],
+         "answer": 1,
+         "why": "der Hunger, haben Akkusativ ister.",
+         "sentence": "Ich habe keinen Hunger."
+        },
+        {
+         "question": "___ Käse ist teuer.",
+         "options": [
+          "Den",
+          "Das",
+          "Der"
+         ],
+         "answer": 2,
+         "why": "Käse burada özne, değişmez.",
+         "sentence": "Der Käse ist teuer."
+        },
+        {
+         "question": "Sie braucht ___ Löffel.",
+         "options": [
+          "eine",
+          "ein",
+          "einen"
+         ],
+         "answer": 2,
+         "why": "der Löffel ihtiyaç duyulan şey, ein → einen.",
+         "sentence": "Sie braucht einen Löffel."
+        },
+        {
+         "question": "___ Kuchen esse ich morgen.",
+         "options": [
+          "Der",
+          "Den",
+          "Das"
+         ],
+         "answer": 1,
+         "why": "Başta dursa da yenen şey o, özne ich.",
+         "sentence": "Den Kuchen esse ich morgen."
+        },
+        {
+         "question": "Ich nehme ___ Salat und ___ Wasser.",
+         "options": [
+          "ein, einen",
+          "einen, einen",
+          "einen, ein"
+         ],
+         "answer": 2,
+         "why": "der Salat değişir, das Wasser değişmez.",
+         "sentence": "Ich nehme einen Salat und ein Wasser."
+        }
+       ]
+      },
+      {
+       "id": "a1-4-2",
+       "title": "Inversion",
+       "titleTr": "Cümle başka bir öğeyle başlayınca",
+       "rule": [
+        "Fiil hep **ikinci sırada** kalır. Başa heute gibi bir öğe gelirse özne **fiilin arkasına** geçer: Ich koche heute, ama Heute **koche ich**. Anlam değişmez, yalnızca baştaki öğe öne çıkar."
+       ],
+       "table": {
+        "head": [
+         "1. sıra",
+         "Fiil",
+         "Özne",
+         "Gerisi"
+        ],
+        "rows": [
+         [
+          "Heute",
+          "koche",
+          "ich",
+          "Suppe."
+         ],
+         [
+          "Am Abend",
+          "essen",
+          "wir",
+          "Brot."
+         ],
+         [
+          "Den Kuchen",
+          "kaufe",
+          "ich.",
+          ""
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Heute **koche ich**.",
+         "tr": "Bugün ben yemek yapıyorum."
+        },
+        {
+         "de": "Am Abend **essen wir** Suppe.",
+         "tr": "Akşam çorba içiyoruz."
+        },
+        {
+         "de": "Den Kuchen **kaufe ich**.",
+         "tr": "Keki ben alıyorum."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Heute ___ Suppe.",
+         "options": [
+          "kocht ich",
+          "ich koche",
+          "koche ich"
+         ],
+         "answer": 2,
+         "why": "Heute birinci öğe, fiil ikinci sırada, özne arkasında.",
+         "sentence": "Heute koche ich Suppe."
+        },
+        {
+         "question": "Am Abend ___ Brot.",
+         "options": [
+          "essen wir",
+          "wir essen",
+          "isst wir"
+         ],
+         "answer": 0,
+         "why": "Am Abend tek öğe, ardından fiil ve özne gelir.",
+         "sentence": "Am Abend essen wir Brot."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Morgen ich kaufe Obst.",
+          "Morgen ich Obst kaufe.",
+          "Morgen kaufe ich Obst."
+         ],
+         "answer": 2,
+         "why": "Morgen başta, fiil yine ikinci sırada.",
+         "sentence": "Morgen kaufe ich Obst."
+        },
+        {
+         "question": "Heute ile başlat: Wir essen Fisch.",
+         "options": [
+          "Heute essen Fisch wir.",
+          "Heute wir essen Fisch.",
+          "Heute essen wir Fisch."
+         ],
+         "answer": 2,
+         "why": "Fiil ikinci sırada, özne hemen arkasında.",
+         "sentence": "Heute essen wir Fisch."
+        },
+        {
+         "question": "Zum Frühstück ___ Kaffee.",
+         "options": [
+          "Anna trinkt",
+          "trinkt Anna",
+          "trinken Anna"
+         ],
+         "answer": 1,
+         "why": "Fiil ikinci sırada ve Anna tek kişi: trinkt.",
+         "sentence": "Zum Frühstück trinkt Anna Kaffee."
+        },
+        {
+         "question": "Fiil nereye gelir? Am Montag (1) ich (2) Deutsch (3). → lerne",
+         "options": [
+          "1",
+          "2",
+          "3"
+         ],
+         "answer": 0,
+         "why": "Am Montag birinci öğe, fiil hemen arkasına gelir.",
+         "sentence": "Am Montag lerne ich Deutsch."
+        },
+        {
+         "question": "Den Salat ___ mein Vater.",
+         "options": [
+          "machen",
+          "mache",
+          "macht"
+         ],
+         "answer": 2,
+         "why": "Özne mein Vater, tek kişi: macht.",
+         "sentence": "Den Salat macht mein Vater."
+        },
+        {
+         "question": "Jetzt ___ Hunger.",
+         "options": [
+          "habe ich",
+          "hat ich",
+          "ich habe"
+         ],
+         "answer": 0,
+         "why": "Jetzt birinci öğe, fiil ikinci, özne üçüncü.",
+         "sentence": "Jetzt habe ich Hunger."
+        },
+        {
+         "question": "Özne hangisi? Den Käse kauft Paul.",
+         "options": [
+          "Den Käse",
+          "Paul",
+          "kauft"
+         ],
+         "answer": 1,
+         "why": "Den Akkusativ'i gösterir, satın alan Paul.",
+         "sentence": "Den Käse kauft Paul."
+        },
+        {
+         "question": "Am Wochenende ___ einen Kuchen.",
+         "options": [
+          "machen wir",
+          "macht wir",
+          "wir machen"
+         ],
+         "answer": 0,
+         "why": "Fiil ikinci sırada, wir ile -en alır.",
+         "sentence": "Am Wochenende machen wir einen Kuchen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-5",
+     "title": "Mein Tag",
+     "titleTr": "Günüm",
+     "topics": [
+      {
+       "id": "a1-5-1",
+       "title": "am, um, von … bis",
+       "titleTr": "am, um, von … bis",
+       "rule": [
+        "Saatle **um**, günle ve günün bölümüyle **am**, başlangıç ve bitişle **von … bis** kullanılır. İstisna: \"gece\" **in der** Nacht'tır."
+       ],
+       "table": {
+        "head": [
+         "Edat",
+         "Ne zaman?",
+         "Örnek"
+        ],
+        "rows": [
+         [
+          "um",
+          "saat",
+          "um neun Uhr"
+         ],
+         [
+          "am",
+          "gün",
+          "am Montag"
+         ],
+         [
+          "am",
+          "günün bölümü",
+          "am Abend"
+         ],
+         [
+          "von … bis",
+          "başlangıç ve bitiş",
+          "von acht bis vier Uhr"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Der Kurs beginnt **um** neun Uhr.",
+         "tr": "Kurs saat dokuzda başlıyor."
+        },
+        {
+         "de": "**Am** Montag arbeite ich.",
+         "tr": "Pazartesi çalışıyorum."
+        },
+        {
+         "de": "Ich arbeite **von** acht **bis** vier Uhr.",
+         "tr": "Sekizden dörde kadar çalışıyorum."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Der Film beginnt ___ acht Uhr.",
+         "options": [
+          "von",
+          "am",
+          "um"
+         ],
+         "answer": 2,
+         "why": "Saatle um kullanılır.",
+         "sentence": "Der Film beginnt um acht Uhr."
+        },
+        {
+         "question": "___ Montag habe ich einen Deutschkurs.",
+         "options": [
+          "Von",
+          "Um",
+          "Am"
+         ],
+         "answer": 2,
+         "why": "Günle am kullanılır.",
+         "sentence": "Am Montag habe ich einen Deutschkurs."
+        },
+        {
+         "question": "Ich arbeite von neun ___ fünf Uhr.",
+         "options": [
+          "bis",
+          "um",
+          "am"
+         ],
+         "answer": 0,
+         "why": "von başlangıcı, bis bitişi gösterir.",
+         "sentence": "Ich arbeite von neun bis fünf Uhr."
+        },
+        {
+         "question": "___ Abend essen wir zusammen.",
+         "options": [
+          "Am",
+          "Um",
+          "Von"
+         ],
+         "answer": 0,
+         "why": "Günün bölümleriyle am kullanılır.",
+         "sentence": "Am Abend essen wir zusammen."
+        },
+        {
+         "question": "Der Supermarkt ist ___ acht bis zwanzig Uhr offen.",
+         "options": [
+          "am",
+          "um",
+          "von"
+         ],
+         "answer": 2,
+         "why": "bis varsa başlangıç von ile söylenir.",
+         "sentence": "Der Supermarkt ist von acht bis zwanzig Uhr offen."
+        },
+        {
+         "question": "___ wie viel Uhr kommst du?",
+         "options": [
+          "Am",
+          "Von",
+          "Um"
+         ],
+         "answer": 2,
+         "why": "Saat um ile sorulur.",
+         "sentence": "Um wie viel Uhr kommst du?"
+        },
+        {
+         "question": "Wann kommst du? – ___",
+         "options": [
+          "In sieben Uhr.",
+          "Um sieben Uhr.",
+          "Am sieben Uhr."
+         ],
+         "answer": 1,
+         "why": "Saatle um kullanılır.",
+         "sentence": "Wann kommst du? – Um sieben Uhr."
+        },
+        {
+         "question": "___ Freitag gehe ich ins Kino.",
+         "options": [
+          "Um",
+          "In",
+          "Am"
+         ],
+         "answer": 2,
+         "why": "Günle am kullanılır.",
+         "sentence": "Am Freitag gehe ich ins Kino."
+        },
+        {
+         "question": "___ Montag ___ Freitag arbeite ich.",
+         "options": [
+          "Von, bis",
+          "Um, bis",
+          "Am, um"
+         ],
+         "answer": 0,
+         "why": "Başlangıç von, bitiş bis ile söylenir.",
+         "sentence": "Von Montag bis Freitag arbeite ich."
+        },
+        {
+         "question": "Wir treffen uns am Samstag ___ drei Uhr.",
+         "options": [
+          "um",
+          "von",
+          "am"
+         ],
+         "answer": 0,
+         "why": "Gün am ile söylendi, saat um ister.",
+         "sentence": "Wir treffen uns am Samstag um drei Uhr."
+        }
+       ]
+      },
+      {
+       "id": "a1-5-2",
+       "title": "Possessivartikel",
+       "titleTr": "mein, dein, sein, ihr",
+       "rule": [
+        "**mein** benim, **dein** senin. \"Onun\" için iki kelime var: sahibi erkekse **sein**, kadınsa **ihr**. Sondaki ek sahibe değil, **arkadan gelen isme** bakar ve ein gibidir: mein Vater, mein**e** Mutter, çoğulda mein**e** Eltern."
+       ],
+       "table": {
+        "head": [
+         "Sahibi",
+         "der, das",
+         "die, çoğul"
+        ],
+        "rows": [
+         [
+          "ich",
+          "mein",
+          "meine"
+         ],
+         [
+          "du",
+          "dein",
+          "deine"
+         ],
+         [
+          "er",
+          "sein",
+          "seine"
+         ],
+         [
+          "sie",
+          "ihr",
+          "ihre"
+         ],
+         [
+          "Sie",
+          "Ihr",
+          "Ihre"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Das ist **mein** Bruder.",
+         "tr": "Bu benim erkek kardeşim."
+        },
+        {
+         "de": "Das ist Paul und das ist **seine** Schwester.",
+         "tr": "Bu Paul, bu da onun kız kardeşi."
+        },
+        {
+         "de": "Das ist Anna und das ist **ihr** Bruder.",
+         "tr": "Bu Anna, bu da onun erkek kardeşi."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Das ist ___ Mutter.",
+         "options": [
+          "meine",
+          "meinen",
+          "mein"
+         ],
+         "answer": 0,
+         "why": "die Mutter, bu yüzden -e eklenir.",
+         "sentence": "Das ist meine Mutter."
+        },
+        {
+         "question": "Wie heißt ___ Bruder? – Mein Bruder heißt Ali.",
+         "options": [
+          "mein",
+          "deine",
+          "dein"
+         ],
+         "answer": 2,
+         "why": "Cevap \"benim\" diyor, soru \"senin\": der Bruder için dein.",
+         "sentence": "Wie heißt dein Bruder? – Mein Bruder heißt Ali."
+        },
+        {
+         "question": "Das ist Paul. ___ Frau heißt Lisa.",
+         "options": [
+          "Sein",
+          "Ihre",
+          "Seine"
+         ],
+         "answer": 2,
+         "why": "Sahibi erkek: sein. die Frau için -e eklenir.",
+         "sentence": "Das ist Paul. Seine Frau heißt Lisa."
+        },
+        {
+         "question": "Das ist Anna. ___ Mann heißt Tom.",
+         "options": [
+          "Ihr",
+          "Sein",
+          "Ihre"
+         ],
+         "answer": 0,
+         "why": "Sahibi kadın: ihr. der Mann için ek gelmez.",
+         "sentence": "Das ist Anna. Ihr Mann heißt Tom."
+        },
+        {
+         "question": "___ Eltern wohnen in Izmir.",
+         "options": [
+          "Meine",
+          "Mein",
+          "Meinen"
+         ],
+         "answer": 0,
+         "why": "Eltern çoğul, çoğulda -e eklenir.",
+         "sentence": "Meine Eltern wohnen in Izmir."
+        },
+        {
+         "question": "Ist das ___ Auto?",
+         "options": [
+          "deinen",
+          "deine",
+          "dein"
+         ],
+         "answer": 2,
+         "why": "das Auto, ek gelmez.",
+         "sentence": "Ist das dein Auto?"
+        },
+        {
+         "question": "Das ist Herr Koch und das ist ___ Tochter.",
+         "options": [
+          "seine",
+          "ihre",
+          "sein"
+         ],
+         "answer": 0,
+         "why": "Sahibi erkek, die Tochter için -e eklenir.",
+         "sentence": "Das ist Herr Koch und das ist seine Tochter."
+        },
+        {
+         "question": "Frau Kaya hat ein Kind. ___ Kind ist drei Jahre alt.",
+         "options": [
+          "Ihr",
+          "Ihre",
+          "Sein"
+         ],
+         "answer": 0,
+         "why": "Sahibi kadın: ihr. das Kind için ek gelmez.",
+         "sentence": "Frau Kaya hat ein Kind. Ihr Kind ist drei Jahre alt."
+        },
+        {
+         "question": "Ich suche ___ Schlüssel.",
+         "options": [
+          "meiner",
+          "meinen",
+          "mein"
+         ],
+         "answer": 1,
+         "why": "der Schlüssel aranan şey, Akkusativ'de -en gelir.",
+         "sentence": "Ich suche meinen Schlüssel."
+        },
+        {
+         "question": "Das ist Tom. ___ Hund heißt Max.",
+         "options": [
+          "Seine",
+          "Ihr",
+          "Sein"
+         ],
+         "answer": 2,
+         "why": "Sahibi erkek: sein. der Hund için ek gelmez.",
+         "sentence": "Das ist Tom. Sein Hund heißt Max."
+        }
+       ]
+      },
+      {
+       "id": "a1-5-3",
+       "title": "Modalverben",
+       "titleTr": "müssen, können, wollen",
+       "rule": [
+        "**müssen** zorunda olmak, **können** yapabilmek, **wollen** istemek. Bu fiil ikinci sırada çekilir, asıl fiil **mastar olarak sona** gider: Ich **kann** gut **schwimmen**.",
+        "ich ile er/sie/es aynıdır ve ek almaz."
+       ],
+       "table": {
+        "head": [
+         "Kişi",
+         "müssen",
+         "können",
+         "wollen"
+        ],
+        "rows": [
+         [
+          "ich",
+          "muss",
+          "kann",
+          "will"
+         ],
+         [
+          "du",
+          "musst",
+          "kannst",
+          "willst"
+         ],
+         [
+          "er/sie/es",
+          "muss",
+          "kann",
+          "will"
+         ],
+         [
+          "wir",
+          "müssen",
+          "können",
+          "wollen"
+         ],
+         [
+          "ihr",
+          "müsst",
+          "könnt",
+          "wollt"
+         ],
+         [
+          "sie/Sie",
+          "müssen",
+          "können",
+          "wollen"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **kann** gut **schwimmen**.",
+         "tr": "İyi yüzebiliyorum."
+        },
+        {
+         "de": "Er **muss** heute **arbeiten**.",
+         "tr": "Bugün çalışmak zorunda."
+        },
+        {
+         "de": "Wir **wollen** ins Kino **gehen**.",
+         "tr": "Sinemaya gitmek istiyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich ___ gut schwimmen.",
+         "options": [
+          "kannst",
+          "können",
+          "kann"
+         ],
+         "answer": 2,
+         "why": "ich ile kann, ek almaz.",
+         "sentence": "Ich kann gut schwimmen."
+        },
+        {
+         "question": "Er ___ heute arbeiten.",
+         "options": [
+          "muss",
+          "musst",
+          "müssen"
+         ],
+         "answer": 0,
+         "why": "er ile muss, -t gelmez.",
+         "sentence": "Er muss heute arbeiten."
+        },
+        {
+         "question": "Wir ___ ins Kino gehen.",
+         "options": [
+          "willst",
+          "will",
+          "wollen"
+         ],
+         "answer": 2,
+         "why": "wir ile wollen.",
+         "sentence": "Wir wollen ins Kino gehen."
+        },
+        {
+         "question": "Ich muss heute ___.",
+         "options": [
+          "arbeitet",
+          "arbeiten",
+          "arbeite"
+         ],
+         "answer": 1,
+         "why": "muss'tan sonra asıl fiil mastar kalır.",
+         "sentence": "Ich muss heute arbeiten."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Ich Deutsch kann sprechen.",
+          "Ich kann Deutsch sprechen.",
+          "Ich kann sprechen Deutsch."
+         ],
+         "answer": 1,
+         "why": "kann ikinci sırada, sprechen en sonda.",
+         "sentence": "Ich kann Deutsch sprechen."
+        },
+        {
+         "question": "___ du morgen kommen?",
+         "options": [
+          "Können",
+          "Kann",
+          "Kannst"
+         ],
+         "answer": 2,
+         "why": "du ile kannst.",
+         "sentence": "Kannst du morgen kommen?"
+        },
+        {
+         "question": "\"Eve gitmek istiyorum.\"",
+         "options": [
+          "Ich muss nach Hause gehen.",
+          "Ich will nach Hause gehen.",
+          "Ich kann nach Hause gehen."
+         ],
+         "answer": 1,
+         "why": "İstemek wollen, zorunda olmak müssen'dir.",
+         "sentence": "Ich will nach Hause gehen."
+        },
+        {
+         "question": "\"Burada beklemek zorundayız.\"",
+         "options": [
+          "Wir können hier warten.",
+          "Wir müssen hier warten.",
+          "Wir wollen hier warten."
+         ],
+         "answer": 1,
+         "why": "Zorunda olmak müssen'dir.",
+         "sentence": "Wir müssen hier warten."
+        },
+        {
+         "question": "Paul will Tennis ___.",
+         "options": [
+          "spielen",
+          "spielt",
+          "spiele"
+         ],
+         "answer": 0,
+         "why": "will çekildi, asıl fiil mastar kalır.",
+         "sentence": "Paul will Tennis spielen."
+        },
+        {
+         "question": "Heute ___ lernen.",
+         "options": [
+          "muss ich",
+          "ich muss",
+          "musst ich"
+         ],
+         "answer": 0,
+         "why": "Heute birinci öğe, fiil ikinci, özne arkasında.",
+         "sentence": "Heute muss ich lernen."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-6",
+     "title": "Gemeinsam",
+     "titleTr": "Birlikte",
+     "topics": [
+      {
+       "id": "a1-6-1",
+       "title": "Trennbare Verben",
+       "titleTr": "Ayrılabilen fiiller",
+       "rule": [
+        "aufstehen, anrufen, einkaufen gibi fiillerin ön eki düz cümlede kopar ve **en sona** gider: Ich **stehe** um sieben Uhr **auf**. müssen, können, wollen ile fiil sonda kalır ve bölünmez: Ich muss **einkaufen**."
+       ],
+       "table": {
+        "head": [
+         "Mastar",
+         "Düz cümlede",
+         "Modal fiille"
+        ],
+        "rows": [
+         [
+          "aufstehen",
+          "Ich stehe auf.",
+          "Ich muss aufstehen."
+         ],
+         [
+          "anrufen",
+          "Ich rufe an.",
+          "Ich muss anrufen."
+         ],
+         [
+          "einkaufen",
+          "Ich kaufe ein.",
+          "Ich muss einkaufen."
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **stehe** um sieben Uhr **auf**.",
+         "tr": "Saat yedide kalkıyorum."
+        },
+        {
+         "de": "Anna **ruft** ihre Mutter **an**.",
+         "tr": "Anna annesini arıyor."
+        },
+        {
+         "de": "Wir **kaufen** heute **ein**.",
+         "tr": "Bugün alışveriş yapıyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich stehe um sieben Uhr ___.",
+         "options": [
+          "ein",
+          "auf",
+          "mit"
+         ],
+         "answer": 1,
+         "why": "Kalkmak aufstehen, ön eki auf sona gider.",
+         "sentence": "Ich stehe um sieben Uhr auf."
+        },
+        {
+         "question": "Rufst du mich morgen ___?",
+         "options": [
+          "ein",
+          "mit",
+          "an"
+         ],
+         "answer": 2,
+         "why": "Telefonla aramak anrufen, ön eki an.",
+         "sentence": "Rufst du mich morgen an?"
+        },
+        {
+         "question": "Wir kaufen im Supermarkt ___.",
+         "options": [
+          "ein",
+          "an",
+          "mit"
+         ],
+         "answer": 0,
+         "why": "Alışveriş yapmak einkaufen, ön eki ein.",
+         "sentence": "Wir kaufen im Supermarkt ein."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Er steht auf früh.",
+          "Er steht früh auf.",
+          "Er aufsteht früh."
+         ],
+         "answer": 1,
+         "why": "Ön ek fiilden kopar ve en sona gider.",
+         "sentence": "Er steht früh auf."
+        },
+        {
+         "question": "___ du heute mit?",
+         "options": [
+          "Kommen",
+          "Kommst",
+          "Mitkommst"
+         ],
+         "answer": 1,
+         "why": "mit zaten sonda, başta yalnızca kommst kalır.",
+         "sentence": "Kommst du heute mit?"
+        },
+        {
+         "question": "Wir müssen am Samstag ___.",
+         "options": [
+          "einkaufe",
+          "kaufen ein",
+          "einkaufen"
+         ],
+         "answer": 2,
+         "why": "müssen fiilinden sonra fiil bölünmez, mastar kalır.",
+         "sentence": "Wir müssen am Samstag einkaufen."
+        },
+        {
+         "question": "Am Abend ___ fern.",
+         "options": [
+          "fernsehen wir",
+          "sehen wir",
+          "wir sehen"
+         ],
+         "answer": 1,
+         "why": "Fiil ikinci sırada, fern sonda.",
+         "sentence": "Am Abend sehen wir fern."
+        },
+        {
+         "question": "Der Film ___ um acht Uhr an.",
+         "options": [
+          "anfängt",
+          "fangen",
+          "fängt"
+         ],
+         "answer": 2,
+         "why": "an sonda duruyor, ikinci sırada fängt kalır.",
+         "sentence": "Der Film fängt um acht Uhr an."
+        },
+        {
+         "question": "\"Saat altıda kalkıyorum.\"",
+         "options": [
+          "Ich stehe um sechs Uhr.",
+          "Ich aufstehe um sechs Uhr.",
+          "Ich stehe um sechs Uhr auf."
+         ],
+         "answer": 2,
+         "why": "auf olmadan stehen \"ayakta durmak\" demektir.",
+         "sentence": "Ich stehe um sechs Uhr auf."
+        },
+        {
+         "question": "Wann ___? – Um zehn Uhr.",
+         "options": [
+          "kommt der Zug an",
+          "ankommt der Zug",
+          "der Zug kommt an"
+         ],
+         "answer": 0,
+         "why": "Fiil soru kelimesinin arkasında, an en sonda.",
+         "sentence": "Wann kommt der Zug an? – Um zehn Uhr."
+        }
+       ]
+      },
+      {
+       "id": "a1-6-2",
+       "title": "für und die Pronomen im Akkusativ",
+       "titleTr": "für ve mich, dich, ihn",
+       "rule": [
+        "Zamirler de Akkusativ'de değişir. **für** (için) hep Akkusativ ister: für **mich**.",
+        "Nesneler zamirini artikelinden alır: der Film → **ihn**, das Buch → **es**."
+       ],
+       "table": {
+        "head": [
+         "Özne",
+         "Akkusativ"
+        ],
+        "rows": [
+         [
+          "ich",
+          "mich"
+         ],
+         [
+          "du",
+          "dich"
+         ],
+         [
+          "er",
+          "ihn"
+         ],
+         [
+          "sie, es",
+          "sie, es"
+         ],
+         [
+          "wir",
+          "uns"
+         ],
+         [
+          "ihr",
+          "euch"
+         ],
+         [
+          "sie/Sie",
+          "sie/Sie"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich liebe **dich**.",
+         "tr": "Seni seviyorum."
+        },
+        {
+         "de": "Das Geschenk ist **für ihn**.",
+         "tr": "Hediye onun için."
+        },
+        {
+         "de": "Rufst du **mich** an?",
+         "tr": "Beni arar mısın?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Alles Gute! Das Geschenk ist für ___.",
+         "options": [
+          "dein",
+          "dich",
+          "du"
+         ],
+         "answer": 1,
+         "why": "für Akkusativ ister: du → dich.",
+         "sentence": "Alles Gute! Das Geschenk ist für dich."
+        },
+        {
+         "question": "Wo ist Paul? Ich sehe ___ nicht.",
+         "options": [
+          "er",
+          "ihn",
+          "sie"
+         ],
+         "answer": 1,
+         "why": "Paul görülen kişi: er → ihn.",
+         "sentence": "Wo ist Paul? Ich sehe ihn nicht."
+        },
+        {
+         "question": "Das ist Anna. Kennst du ___?",
+         "options": [
+          "sie",
+          "ihn",
+          "ihr"
+         ],
+         "answer": 0,
+         "why": "sie Akkusativ'de değişmez.",
+         "sentence": "Das ist Anna. Kennst du sie?"
+        },
+        {
+         "question": "Ich bin zu Hause. Rufst du ___ an?",
+         "options": [
+          "mich",
+          "mein",
+          "ich"
+         ],
+         "answer": 0,
+         "why": "Aranan kişi benim: ich → mich.",
+         "sentence": "Ich bin zu Hause. Rufst du mich an?"
+        },
+        {
+         "question": "Der Kaffee ist für ___ Vater.",
+         "options": [
+          "meine",
+          "meinen",
+          "mein"
+         ],
+         "answer": 1,
+         "why": "für Akkusativ ister, der Vater: meinen.",
+         "sentence": "Der Kaffee ist für meinen Vater."
+        },
+        {
+         "question": "Der Film ist gut. Ich sehe ___ heute.",
+         "options": [
+          "er",
+          "es",
+          "ihn"
+         ],
+         "answer": 2,
+         "why": "der Film, Akkusativ'de ihn.",
+         "sentence": "Der Film ist gut. Ich sehe ihn heute."
+        },
+        {
+         "question": "Wir sind hier! Siehst du ___?",
+         "options": [
+          "euch",
+          "wir",
+          "uns"
+         ],
+         "answer": 2,
+         "why": "Görülen biziz: wir → uns.",
+         "sentence": "Wir sind hier! Siehst du uns?"
+        },
+        {
+         "question": "Das Buch ist toll. Ich lese ___ gern.",
+         "options": [
+          "er",
+          "ihn",
+          "es"
+         ],
+         "answer": 2,
+         "why": "das Buch, zamiri es ve değişmez.",
+         "sentence": "Das Buch ist toll. Ich lese es gern."
+        },
+        {
+         "question": "Kinder, das Eis ist für ___!",
+         "options": [
+          "euer",
+          "euch",
+          "ihr"
+         ],
+         "answer": 1,
+         "why": "für Akkusativ ister: ihr → euch.",
+         "sentence": "Kinder, das Eis ist für euch!"
+        },
+        {
+         "question": "Ist der Tee für Paul? – Ja, der Tee ist für ___.",
+         "options": [
+          "ihn",
+          "sie",
+          "er"
+         ],
+         "answer": 0,
+         "why": "für Akkusativ ister: er → ihn.",
+         "sentence": "Ist der Tee für Paul? – Ja, der Tee ist für ihn."
+        }
+       ]
+      },
+      {
+       "id": "a1-6-3",
+       "title": "war und hatte",
+       "titleTr": "war ve hatte",
+       "rule": [
+        "Geçmişte sein **war**, haben **hatte** olur. ich ile er/sie/es aynıdır."
+       ],
+       "table": {
+        "head": [
+         "Kişi",
+         "sein",
+         "haben"
+        ],
+        "rows": [
+         [
+          "ich",
+          "war",
+          "hatte"
+         ],
+         [
+          "du",
+          "warst",
+          "hattest"
+         ],
+         [
+          "er/sie/es",
+          "war",
+          "hatte"
+         ],
+         [
+          "wir",
+          "waren",
+          "hatten"
+         ],
+         [
+          "ihr",
+          "wart",
+          "hattet"
+         ],
+         [
+          "sie/Sie",
+          "waren",
+          "hatten"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Gestern **war** ich krank.",
+         "tr": "Dün hastaydım."
+        },
+        {
+         "de": "Wir **hatten** keine Zeit.",
+         "tr": "Zamanımız yoktu."
+        },
+        {
+         "de": "Wo **warst** du?",
+         "tr": "Neredeydin?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Gestern ___ ich krank.",
+         "options": [
+          "hatte",
+          "bin",
+          "war"
+         ],
+         "answer": 2,
+         "why": "Hasta \"olmak\" sein ile kurulur, dün için war.",
+         "sentence": "Gestern war ich krank."
+        },
+        {
+         "question": "Wo ___ du gestern?",
+         "options": [
+          "war",
+          "hattest",
+          "warst"
+         ],
+         "answer": 2,
+         "why": "Bir yerde olmak sein'dır, du ile warst.",
+         "sentence": "Wo warst du gestern?"
+        },
+        {
+         "question": "Wir ___ keine Zeit.",
+         "options": [
+          "hatte",
+          "hatten",
+          "waren"
+         ],
+         "answer": 1,
+         "why": "Zamanı olmak haben'dir, wir ile hatten.",
+         "sentence": "Wir hatten keine Zeit."
+        },
+        {
+         "question": "Das Essen ___ sehr gut.",
+         "options": [
+          "hatte",
+          "waren",
+          "war"
+         ],
+         "answer": 2,
+         "why": "İyi \"olmak\" sein ile kurulur, tekil: war.",
+         "sentence": "Das Essen war sehr gut."
+        },
+        {
+         "question": "Ich ___ gestern Geburtstag.",
+         "options": [
+          "war",
+          "hattest",
+          "hatte"
+         ],
+         "answer": 2,
+         "why": "Almancada doğum günü \"sahip olunan\" bir şeydir: haben.",
+         "sentence": "Ich hatte gestern Geburtstag."
+        },
+        {
+         "question": "___ ihr gestern im Kino?",
+         "options": [
+          "Waren",
+          "Habt",
+          "Wart"
+         ],
+         "answer": 2,
+         "why": "Bir yerde olmak sein'dır, ihr ile wart.",
+         "sentence": "Wart ihr gestern im Kino?"
+        },
+        {
+         "question": "Paul und Lisa ___ im Urlaub.",
+         "options": [
+          "hatten",
+          "war",
+          "waren"
+         ],
+         "answer": 2,
+         "why": "İki kişi, sein geçmişte waren olur.",
+         "sentence": "Paul und Lisa waren im Urlaub."
+        },
+        {
+         "question": "Herr Weber, ___ Sie gestern im Büro?",
+         "options": [
+          "waren",
+          "wart",
+          "war"
+         ],
+         "answer": 0,
+         "why": "Kibar Sie ile waren.",
+         "sentence": "Herr Weber, waren Sie gestern im Büro?"
+        },
+        {
+         "question": "Heute habe ich Zeit, aber gestern ___ ich keine Zeit.",
+         "options": [
+          "hatte",
+          "war",
+          "habe"
+         ],
+         "answer": 0,
+         "why": "Dün için haben'in geçmişi gerekir: hatte.",
+         "sentence": "Heute habe ich Zeit, aber gestern hatte ich keine Zeit."
+        },
+        {
+         "question": "\"Hava güzeldi.\"",
+         "options": [
+          "Das Wetter hatte schön.",
+          "Das Wetter ist schön.",
+          "Das Wetter war schön."
+         ],
+         "answer": 2,
+         "why": "Güzel \"olmak\" sein ile kurulur, geçmişte war.",
+         "sentence": "Das Wetter war schön."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-7",
+     "title": "In Kontakt",
+     "titleTr": "İletişim",
+     "topics": [
+      {
+       "id": "a1-7-1",
+       "title": "Der Dativ",
+       "titleTr": "Dativ: dem, der, den",
+       "rule": [
+        "Dativ çoğu zaman Türkçedeki \"-e\" ya da \"ile\" anlamını taşır. **mit** gibi bazı edatlar ve **helfen**, **danken**, **gehören** gibi bazı fiiller Dativ ister.",
+        "Çoğulda isim de **-n** alır: mit den Kinder**n**. Çoğulu zaten -n veya -s ile bitenler değişmez."
+       ],
+       "table": {
+        "head": [
+         "",
+         "der",
+         "das",
+         "die",
+         "çoğul"
+        ],
+        "rows": [
+         [
+          "Özne",
+          "der, ein",
+          "das, ein",
+          "die, eine",
+          "die"
+         ],
+         [
+          "Dativ",
+          "dem, einem",
+          "dem, einem",
+          "der, einer",
+          "den + -n"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich fahre mit **dem** Bus.",
+         "tr": "Otobüsle gidiyorum."
+        },
+        {
+         "de": "Sie telefoniert mit **der** Chefin.",
+         "tr": "Kadın patronla telefonda konuşuyor."
+        },
+        {
+         "de": "Wir spielen mit **den** Kinder**n**.",
+         "tr": "Çocuklarla oynuyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich fahre mit ___ Bus.",
+         "options": [
+          "der",
+          "den",
+          "dem"
+         ],
+         "answer": 2,
+         "why": "mit Dativ ister, der Bus → dem Bus.",
+         "sentence": "Ich fahre mit dem Bus."
+        },
+        {
+         "question": "Er spricht mit ___ Lehrerin.",
+         "options": [
+          "dem",
+          "der",
+          "die"
+         ],
+         "answer": 1,
+         "why": "mit Dativ ister, die Lehrerin → der Lehrerin.",
+         "sentence": "Er spricht mit der Lehrerin."
+        },
+        {
+         "question": "Wir spielen mit ___ Kindern.",
+         "options": [
+          "dem",
+          "die",
+          "den"
+         ],
+         "answer": 2,
+         "why": "Çoğul Dativ'de den olur, isim -n alır.",
+         "sentence": "Wir spielen mit den Kindern."
+        },
+        {
+         "question": "Ich telefoniere mit ___ Freund.",
+         "options": [
+          "einer",
+          "einen",
+          "einem"
+         ],
+         "answer": 2,
+         "why": "der Freund, Dativ'de einem.",
+         "sentence": "Ich telefoniere mit einem Freund."
+        },
+        {
+         "question": "Sie fährt mit ___ Auto.",
+         "options": [
+          "dem",
+          "den",
+          "das"
+         ],
+         "answer": 0,
+         "why": "das Auto → mit dem Auto.",
+         "sentence": "Sie fährt mit dem Auto."
+        },
+        {
+         "question": "Er kommt mit ___ Freundin.",
+         "options": [
+          "einer",
+          "einem",
+          "eine"
+         ],
+         "answer": 0,
+         "why": "die Freundin, Dativ'de einer.",
+         "sentence": "Er kommt mit einer Freundin."
+        },
+        {
+         "question": "Ich helfe ___ Mann.",
+         "options": [
+          "den",
+          "der",
+          "dem"
+         ],
+         "answer": 2,
+         "why": "helfen Dativ ister, der Mann → dem Mann.",
+         "sentence": "Ich helfe dem Mann."
+        },
+        {
+         "question": "Ich spreche mit den ___.",
+         "options": [
+          "Freunden",
+          "Freund",
+          "Freunde"
+         ],
+         "answer": 0,
+         "why": "Çoğul Dativ'de isim -n alır.",
+         "sentence": "Ich spreche mit den Freunden."
+        },
+        {
+         "question": "Was machst du mit ___ Handy?",
+         "options": [
+          "dem",
+          "der",
+          "das"
+         ],
+         "answer": 0,
+         "why": "das Handy → mit dem Handy.",
+         "sentence": "Was machst du mit dem Handy?"
+        },
+        {
+         "question": "Fährst du mit ___ U-Bahn?",
+         "options": [
+          "dem",
+          "der",
+          "die"
+         ],
+         "answer": 1,
+         "why": "die U-Bahn → mit der U-Bahn.",
+         "sentence": "Fährst du mit der U-Bahn?"
+        }
+       ]
+      },
+      {
+       "id": "a1-7-2",
+       "title": "Präpositionen mit Dativ",
+       "titleTr": "Dativ isteyen edatlar",
+       "rule": [
+        "Bu yedi edattan sonra **her zaman Dativ** gelir.",
+        "Bazıları artikelle birleşir: zu dem → **zum**, zu der → **zur**, bei dem → **beim**, von dem → **vom**. Şehir ve artikelsiz ülke adına giderken **nach**, kişiye ve çoğu yere giderken **zu** kullanılır."
+       ],
+       "table": {
+        "head": [
+         "Edat",
+         "Anlamı",
+         "Örnek"
+        ],
+        "rows": [
+         [
+          "aus",
+          "-den (içinden)",
+          "aus der Schule"
+         ],
+         [
+          "bei",
+          "yanında, -de",
+          "beim Arzt"
+         ],
+         [
+          "mit",
+          "ile",
+          "mit dem Bus"
+         ],
+         [
+          "nach",
+          "-den sonra, (şehre) -e",
+          "nach dem Essen"
+         ],
+         [
+          "seit",
+          "-den beri",
+          "seit einem Jahr"
+         ],
+         [
+          "von",
+          "-den, -in",
+          "von meiner Tante"
+         ],
+         [
+          "zu",
+          "-e (doğru)",
+          "zur Schule"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich gehe **zum** Arzt.",
+         "tr": "Doktora gidiyorum."
+        },
+        {
+         "de": "Sie arbeitet **bei einer** Bank.",
+         "tr": "Bir bankada çalışıyor."
+        },
+        {
+         "de": "**Nach dem** Essen trinken wir Kaffee.",
+         "tr": "Yemekten sonra kahve içiyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich gehe heute ___ Arzt.",
+         "options": [
+          "zur",
+          "nach",
+          "zum"
+         ],
+         "answer": 2,
+         "why": "Kişiye zu ile gidilir, der Arzt: zu dem → zum.",
+         "sentence": "Ich gehe heute zum Arzt."
+        },
+        {
+         "question": "Er arbeitet ___ einer Bank.",
+         "options": [
+          "seit",
+          "nach",
+          "bei"
+         ],
+         "answer": 2,
+         "why": "İş yeri bei ile söylenir.",
+         "sentence": "Er arbeitet bei einer Bank."
+        },
+        {
+         "question": "___ dem Essen trinken wir Kaffee.",
+         "options": [
+          "Aus",
+          "Nach",
+          "Von"
+         ],
+         "answer": 1,
+         "why": "\"-den sonra\" nach demektir.",
+         "sentence": "Nach dem Essen trinken wir Kaffee."
+        },
+        {
+         "question": "Ich wohne ___ einem Jahr hier.",
+         "options": [
+          "seit",
+          "aus",
+          "von"
+         ],
+         "answer": 0,
+         "why": "Hâlâ süren bir zaman için seit: bir yıldan beri.",
+         "sentence": "Ich wohne seit einem Jahr hier."
+        },
+        {
+         "question": "Sie kommt gerade ___ der Schule.",
+         "options": [
+          "seit",
+          "nach",
+          "aus"
+         ],
+         "answer": 2,
+         "why": "Bir binanın içinden gelmek aus ile söylenir.",
+         "sentence": "Sie kommt gerade aus der Schule."
+        },
+        {
+         "question": "Wir fahren ___ Berlin.",
+         "options": [
+          "nach",
+          "zu",
+          "bei"
+         ],
+         "answer": 0,
+         "why": "Şehir adına nach ile gidilir.",
+         "sentence": "Wir fahren nach Berlin."
+        },
+        {
+         "question": "Ich fahre ___ Schule.",
+         "options": [
+          "nach",
+          "zum",
+          "zur"
+         ],
+         "answer": 2,
+         "why": "die Schule: zu der → zur.",
+         "sentence": "Ich fahre zur Schule."
+        },
+        {
+         "question": "Das Geschenk ist ___ meiner Tante.",
+         "options": [
+          "seit",
+          "von",
+          "nach"
+         ],
+         "answer": 1,
+         "why": "Hediyenin kimden geldiği von ile söylenir.",
+         "sentence": "Das Geschenk ist von meiner Tante."
+        },
+        {
+         "question": "Ich bin gerade ___ Arzt.",
+         "options": [
+          "beim",
+          "zum",
+          "bei"
+         ],
+         "answer": 0,
+         "why": "Birinin yanında olmak bei ile, der Arzt: bei dem → beim.",
+         "sentence": "Ich bin gerade beim Arzt."
+        },
+        {
+         "question": "Seit ___ Woche lerne ich Deutsch.",
+         "options": [
+          "einem",
+          "eine",
+          "einer"
+         ],
+         "answer": 2,
+         "why": "seit Dativ ister, die Woche → einer Woche.",
+         "sentence": "Seit einer Woche lerne ich Deutsch."
+        }
+       ]
+      },
+      {
+       "id": "a1-7-3",
+       "title": "Possessivartikel im Akkusativ",
+       "titleTr": "İyelik kelimeleri ve Akkusativ",
+       "rule": [
+        "**mein, dein, sein, ihr, unser, euer** Akkusativ'de ein gibi çekilir: yalnızca der kelimelerinde **-en** gelir, gerisi aynı kalır.",
+        "euer ek alınca ortadaki e düşer: **eure**, **euren**."
+       ],
+       "table": {
+        "head": [
+         "",
+         "der",
+         "das",
+         "die",
+         "çoğul"
+        ],
+        "rows": [
+         [
+          "Özne",
+          "mein",
+          "mein",
+          "meine",
+          "meine"
+         ],
+         [
+          "Akkusativ",
+          "meinen",
+          "mein",
+          "meine",
+          "meine"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich suche **meinen** Schlüssel.",
+         "tr": "Anahtarımı arıyorum."
+        },
+        {
+         "de": "Er ruft **seine** Mutter an.",
+         "tr": "Annesini arıyor."
+        },
+        {
+         "de": "Wir verkaufen **unser** Auto.",
+         "tr": "Arabamızı satıyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich rufe ___ Bruder an.",
+         "options": [
+          "mein",
+          "meinen",
+          "meine"
+         ],
+         "answer": 1,
+         "why": "der Bruder aranan kişi: mein → meinen.",
+         "sentence": "Ich rufe meinen Bruder an."
+        },
+        {
+         "question": "Er besucht ___ Mutter.",
+         "options": [
+          "seinen",
+          "sein",
+          "seine"
+         ],
+         "answer": 2,
+         "why": "die Mutter, Akkusativ'de değişmez.",
+         "sentence": "Er besucht seine Mutter."
+        },
+        {
+         "question": "Suchst du ___ Handy?",
+         "options": [
+          "deinen",
+          "dein",
+          "deine"
+         ],
+         "answer": 1,
+         "why": "das Handy, Akkusativ'de değişmez.",
+         "sentence": "Suchst du dein Handy?"
+        },
+        {
+         "question": "___ Vater arbeitet heute nicht.",
+         "options": [
+          "Mein",
+          "Meinen",
+          "Meine"
+         ],
+         "answer": 0,
+         "why": "Vater burada özne, Akkusativ değil.",
+         "sentence": "Mein Vater arbeitet heute nicht."
+        },
+        {
+         "question": "Wir verkaufen ___ Haus.",
+         "options": [
+          "unser",
+          "unsere",
+          "unseren"
+         ],
+         "answer": 0,
+         "why": "das Haus, Akkusativ'de değişmez.",
+         "sentence": "Wir verkaufen unser Haus."
+        },
+        {
+         "question": "Anna liebt ___ Hund.",
+         "options": [
+          "ihr",
+          "ihre",
+          "ihren"
+         ],
+         "answer": 2,
+         "why": "der Hund sevilen şey: ihr → ihren.",
+         "sentence": "Anna liebt ihren Hund."
+        },
+        {
+         "question": "Ich besuche ___ Freunde.",
+         "options": [
+          "mein",
+          "meinen",
+          "meine"
+         ],
+         "answer": 2,
+         "why": "Freunde çoğul, Akkusativ'de meine kalır.",
+         "sentence": "Ich besuche meine Freunde."
+        },
+        {
+         "question": "Paul sucht ___ Stift.",
+         "options": [
+          "seinen",
+          "sein",
+          "seine"
+         ],
+         "answer": 0,
+         "why": "der Stift aranan şey: sein → seinen.",
+         "sentence": "Paul sucht seinen Stift."
+        },
+        {
+         "question": "Das ist ___ Lehrer.",
+         "options": [
+          "meinen",
+          "meine",
+          "mein"
+         ],
+         "answer": 2,
+         "why": "sein fiilinden sonra Akkusativ gelmez.",
+         "sentence": "Das ist mein Lehrer."
+        },
+        {
+         "question": "Habt ihr ___ Fahrkarten?",
+         "options": [
+          "eure",
+          "euer",
+          "euren"
+         ],
+         "answer": 0,
+         "why": "Fahrkarten çoğul: euer → eure, ortadaki e düşer.",
+         "sentence": "Habt ihr eure Fahrkarten?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-8",
+     "title": "Zu Hause",
+     "titleTr": "Evde",
+     "topics": [
+      {
+       "id": "a1-8-1",
+       "title": "Adjektive, sehr und zu",
+       "titleTr": "Sıfatlar, sehr ve zu",
+       "rule": [
+        "**sein** ve **finden** ile kullanılan sıfat hiç ek almaz: Die Wohnung ist **schön**. Çoğulda da değişmez: Die Zimmer sind **schön**.",
+        "**sehr** ile **zu** arasındaki farka dikkat et: zu bir sorun anlatır, \"gereğinden fazla\" demektir."
+       ],
+       "table": {
+        "head": [
+         "Almanca",
+         "Anlamı"
+        ],
+        "rows": [
+         [
+          "hell",
+          "aydınlık"
+         ],
+         [
+          "sehr hell",
+          "çok aydınlık"
+         ],
+         [
+          "zu hell",
+          "fazla aydınlık"
+         ],
+         [
+          "nicht hell",
+          "aydınlık değil"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Die Wohnung ist **schön**.",
+         "tr": "Ev güzel."
+        },
+        {
+         "de": "Das Zimmer ist **sehr hell**.",
+         "tr": "Oda çok aydınlık."
+        },
+        {
+         "de": "Die Miete ist **zu hoch**.",
+         "tr": "Kira fazla yüksek."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Die Küche ist ___.",
+         "options": [
+          "große",
+          "großes",
+          "groß"
+         ],
+         "answer": 2,
+         "why": "sein'dan sonra sıfat ek almaz.",
+         "sentence": "Die Küche ist groß."
+        },
+        {
+         "question": "Die Zimmer sind ___.",
+         "options": [
+          "klein",
+          "kleine",
+          "kleinen"
+         ],
+         "answer": 0,
+         "why": "Çoğulda da sıfat ek almaz.",
+         "sentence": "Die Zimmer sind klein."
+        },
+        {
+         "question": "Das ist ___ teuer, ich nehme die Wohnung nicht.",
+         "options": [
+          "nicht",
+          "zu",
+          "kein"
+         ],
+         "answer": 1,
+         "why": "\"Gereğinden fazla\" anlamı zu ile verilir.",
+         "sentence": "Das ist zu teuer, ich nehme die Wohnung nicht."
+        },
+        {
+         "question": "\"Balkon çok güzel.\"",
+         "options": [
+          "Der Balkon ist zu schön.",
+          "Der Balkon ist nicht schön.",
+          "Der Balkon ist sehr schön."
+         ],
+         "answer": 2,
+         "why": "\"Çok\" sehr demektir, zu \"fazla\" demektir.",
+         "sentence": "Der Balkon ist sehr schön."
+        },
+        {
+         "question": "\"Masa fazla büyük.\"",
+         "options": [
+          "Der Tisch ist zu groß.",
+          "Der Tisch ist nicht groß.",
+          "Der Tisch ist sehr groß."
+         ],
+         "answer": 0,
+         "why": "\"Fazla\" zu demektir.",
+         "sentence": "Der Tisch ist zu groß."
+        },
+        {
+         "question": "Das Bad ist dunkel, es ist nicht ___.",
+         "options": [
+          "hell",
+          "helle",
+          "hellen"
+         ],
+         "answer": 0,
+         "why": "sein'dan sonra sıfat ek almaz.",
+         "sentence": "Das Bad ist dunkel, es ist nicht hell."
+        },
+        {
+         "question": "Der Schrank ist ___ groß, er passt nicht ins Zimmer.",
+         "options": [
+          "zu",
+          "kein",
+          "nicht"
+         ],
+         "answer": 0,
+         "why": "Dolap sığmıyor, yani gereğinden büyük: zu.",
+         "sentence": "Der Schrank ist zu groß, er passt nicht ins Zimmer."
+        },
+        {
+         "question": "Wie findest du das Sofa? – Ich finde es ___.",
+         "options": [
+          "bequeme",
+          "bequemes",
+          "bequem"
+         ],
+         "answer": 2,
+         "why": "finden ile de sıfat ek almaz.",
+         "sentence": "Wie findest du das Sofa? – Ich finde es bequem."
+        },
+        {
+         "question": "Die Stühle ___ sehr bequem.",
+         "options": [
+          "ist",
+          "sind",
+          "sein"
+         ],
+         "answer": 1,
+         "why": "Stühle çoğul, bu yüzden sind.",
+         "sentence": "Die Stühle sind sehr bequem."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Das Haus alt ist.",
+          "Das Haus ist altes.",
+          "Das Haus ist alt."
+         ],
+         "answer": 2,
+         "why": "Fiil ikinci sırada, sıfat eksiz.",
+         "sentence": "Das Haus ist alt."
+        }
+       ]
+      },
+      {
+       "id": "a1-8-2",
+       "title": "Wohin? in + Akkusativ",
+       "titleTr": "Nereye? in + Akkusativ",
+       "rule": [
+        "**Wohin?** (nereye) sorusunun cevabında in'den sonra **Akkusativ** gelir. in das kısalır: **ins**."
+       ],
+       "table": {
+        "head": [
+         "Artikel",
+         "Nereye?"
+        ],
+        "rows": [
+         [
+          "der Garten",
+          "in den Garten"
+         ],
+         [
+          "das Bad",
+          "ins Bad"
+         ],
+         [
+          "die Küche",
+          "in die Küche"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich gehe **in die** Küche.",
+         "tr": "Mutfağa gidiyorum."
+        },
+        {
+         "de": "Das Sofa kommt **ins** Wohnzimmer.",
+         "tr": "Kanepe oturma odasına gelecek."
+        },
+        {
+         "de": "Wir gehen **in den** Garten.",
+         "tr": "Bahçeye gidiyoruz."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich gehe ___ Küche.",
+         "options": [
+          "ins",
+          "in der",
+          "in die"
+         ],
+         "answer": 2,
+         "why": "Nereye? die Küche Akkusativ'de değişmez: in die.",
+         "sentence": "Ich gehe in die Küche."
+        },
+        {
+         "question": "Das Bett kommt ___ Schlafzimmer.",
+         "options": [
+          "in den",
+          "in die",
+          "ins"
+         ],
+         "answer": 2,
+         "why": "Nereye? das Schlafzimmer: in das → ins.",
+         "sentence": "Das Bett kommt ins Schlafzimmer."
+        },
+        {
+         "question": "Die Kinder gehen ___ Garten.",
+         "options": [
+          "in die",
+          "in dem",
+          "in den"
+         ],
+         "answer": 2,
+         "why": "Nereye? der Garten: in den.",
+         "sentence": "Die Kinder gehen in den Garten."
+        },
+        {
+         "question": "Heute gehen wir ___ Kino.",
+         "options": [
+          "in den",
+          "ins",
+          "im"
+         ],
+         "answer": 1,
+         "why": "Nereye? das Kino: in das → ins.",
+         "sentence": "Heute gehen wir ins Kino."
+        },
+        {
+         "question": "ins hangisinin kısaltması?",
+         "options": [
+          "in den",
+          "in das",
+          "in dem"
+         ],
+         "answer": 1,
+         "why": "in das → ins, in dem → im olur.",
+         "sentence": "Ich gehe ins (in das) Kino."
+        },
+        {
+         "question": "Kommst du mit ___ Park?",
+         "options": [
+          "in den",
+          "in die",
+          "ins"
+         ],
+         "answer": 0,
+         "why": "Nereye? der Park: in den.",
+         "sentence": "Kommst du mit in den Park?"
+        },
+        {
+         "question": "Der kleine Tisch kommt ___ Flur.",
+         "options": [
+          "ins",
+          "in den",
+          "in die"
+         ],
+         "answer": 1,
+         "why": "Nereye? der Flur: in den.",
+         "sentence": "Der kleine Tisch kommt in den Flur."
+        },
+        {
+         "question": "Sie bringt die Kinder ___ Schule.",
+         "options": [
+          "ins",
+          "in der",
+          "in die"
+         ],
+         "answer": 2,
+         "why": "Nereye? die Schule: in die.",
+         "sentence": "Sie bringt die Kinder in die Schule."
+        },
+        {
+         "question": "___ gehst du? – In die Stadt.",
+         "options": [
+          "Woher",
+          "Wo",
+          "Wohin"
+         ],
+         "answer": 2,
+         "why": "Cevapta Akkusativ var, soru nereye: wohin.",
+         "sentence": "Wohin gehst du? – In die Stadt."
+        },
+        {
+         "question": "Am Samstag gehen wir ___ Restaurant.",
+         "options": [
+          "in die",
+          "im",
+          "ins"
+         ],
+         "answer": 2,
+         "why": "Nereye? das Restaurant: in das → ins.",
+         "sentence": "Am Samstag gehen wir ins Restaurant."
+        }
+       ]
+      },
+      {
+       "id": "a1-8-3",
+       "title": "Wo? Wechselpräpositionen + Dativ",
+       "titleTr": "Nerede? Yer edatları + Dativ",
+       "rule": [
+        "**Wo?** (nerede) sorusunun cevabında bu dokuz edattan sonra **Dativ** gelir. in dem kısalır: **im**, an dem kısalır: **am**.",
+        "Karşılaştır: Ich gehe **in die** Küche (nereye), Ich bin **in der** Küche (nerede)."
+       ],
+       "table": {
+        "head": [
+         "Edat",
+         "Anlamı"
+        ],
+        "rows": [
+         [
+          "in",
+          "içinde"
+         ],
+         [
+          "an",
+          "kenarında, (duvarda)"
+         ],
+         [
+          "auf",
+          "üstünde (değerek)"
+         ],
+         [
+          "über",
+          "üstünde (değmeden)"
+         ],
+         [
+          "unter",
+          "altında"
+         ],
+         [
+          "vor",
+          "önünde"
+         ],
+         [
+          "hinter",
+          "arkasında"
+         ],
+         [
+          "neben",
+          "yanında"
+         ],
+         [
+          "zwischen",
+          "arasında"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Die Lampe steht **auf dem** Tisch.",
+         "tr": "Lamba masanın üstünde."
+        },
+        {
+         "de": "Das Bild hängt **an der** Wand.",
+         "tr": "Resim duvarda asılı."
+        },
+        {
+         "de": "Das Auto steht **vor dem** Haus.",
+         "tr": "Araba evin önünde."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Das Buch liegt auf ___ Tisch.",
+         "options": [
+          "den",
+          "der",
+          "dem"
+         ],
+         "answer": 2,
+         "why": "Nerede? der Tisch → dem Tisch.",
+         "sentence": "Das Buch liegt auf dem Tisch."
+        },
+        {
+         "question": "Das Bild hängt an ___ Wand.",
+         "options": [
+          "der",
+          "die",
+          "dem"
+         ],
+         "answer": 0,
+         "why": "Nerede? die Wand → der Wand.",
+         "sentence": "Das Bild hängt an der Wand."
+        },
+        {
+         "question": "Die Katze schläft unter ___ Bett.",
+         "options": [
+          "der",
+          "dem",
+          "das"
+         ],
+         "answer": 1,
+         "why": "Nerede? das Bett → dem Bett.",
+         "sentence": "Die Katze schläft unter dem Bett."
+        },
+        {
+         "question": "Ich bin ___ Küche.",
+         "options": [
+          "in die",
+          "im",
+          "in der"
+         ],
+         "answer": 2,
+         "why": "Nerede? die Küche → in der Küche.",
+         "sentence": "Ich bin in der Küche."
+        },
+        {
+         "question": "Er arbeitet ___ Garten.",
+         "options": [
+          "in der",
+          "in den",
+          "im"
+         ],
+         "answer": 2,
+         "why": "Nerede? der Garten: in dem → im.",
+         "sentence": "Er arbeitet im Garten."
+        },
+        {
+         "question": "Das Auto steht ___ dem Haus.",
+         "options": [
+          "zwischen",
+          "über",
+          "vor"
+         ],
+         "answer": 2,
+         "why": "\"Önünde\" vor demektir, zwischen iki şey ister.",
+         "sentence": "Das Auto steht vor dem Haus."
+        },
+        {
+         "question": "Der Stuhl steht neben ___ Lampe.",
+         "options": [
+          "der",
+          "die",
+          "dem"
+         ],
+         "answer": 0,
+         "why": "Nerede? die Lampe → der Lampe.",
+         "sentence": "Der Stuhl steht neben der Lampe."
+        },
+        {
+         "question": "Die Lampe hängt ___ dem Tisch.",
+         "options": [
+          "über",
+          "in",
+          "zwischen"
+         ],
+         "answer": 0,
+         "why": "Masanın üstünde, değmeden: über.",
+         "sentence": "Die Lampe hängt über dem Tisch."
+        },
+        {
+         "question": "Das Sofa steht ___ dem Tisch und dem Schrank.",
+         "options": [
+          "über",
+          "zwischen",
+          "unter"
+         ],
+         "answer": 1,
+         "why": "İki şeyin arasında: zwischen.",
+         "sentence": "Das Sofa steht zwischen dem Tisch und dem Schrank."
+        },
+        {
+         "question": "Wo ist mein Schlüssel? – Er ist in ___ Tasche.",
+         "options": [
+          "dem",
+          "der",
+          "die"
+         ],
+         "answer": 1,
+         "why": "Nerede? die Tasche → der Tasche.",
+         "sentence": "Wo ist mein Schlüssel? – Er ist in der Tasche."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-9",
+     "title": "Bei der Arbeit",
+     "titleTr": "İşte",
+     "topics": [
+      {
+       "id": "a1-9-1",
+       "title": "Perfekt mit haben",
+       "titleTr": "Perfekt: haben ile geçmiş zaman",
+       "rule": [
+        "Konuşurken geçmiş çoğunlukla **Perfekt** ile anlatılır: **haben** ikinci sırada çekilir, **Partizip II** en sona gider.",
+        "Düzenli fiillerde Partizip **ge…t** kalıbıyla kurulur. Kök -t veya -d ile biterse araya e girer, -ieren ile biten fiiller ge almaz."
+       ],
+       "table": {
+        "head": [
+         "Mastar",
+         "Partizip II",
+         "Kalıp"
+        ],
+        "rows": [
+         [
+          "machen",
+          "gemacht",
+          "ge…t"
+         ],
+         [
+          "lernen",
+          "gelernt",
+          "ge…t"
+         ],
+         [
+          "arbeiten",
+          "gearbeitet",
+          "ge…et"
+         ],
+         [
+          "studieren",
+          "studiert",
+          "…t"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **habe** gestern **gearbeitet**.",
+         "tr": "Dün çalıştım."
+        },
+        {
+         "de": "Wir **haben** Musik **gehört**.",
+         "tr": "Müzik dinledik."
+        },
+        {
+         "de": "Was **hast** du **gemacht**?",
+         "tr": "Ne yaptın?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich ___ gestern Deutsch gelernt.",
+         "options": [
+          "hat",
+          "habe",
+          "bin"
+         ],
+         "answer": 1,
+         "why": "lernen Perfekt'i haben ile kurar, ich ile habe.",
+         "sentence": "Ich habe gestern Deutsch gelernt."
+        },
+        {
+         "question": "Was hast du am Wochenende ___?",
+         "options": [
+          "machen",
+          "machst",
+          "gemacht"
+         ],
+         "answer": 2,
+         "why": "Sonda Partizip durur: ge + mach + t.",
+         "sentence": "Was hast du am Wochenende gemacht?"
+        },
+        {
+         "question": "Wir haben Tennis ___.",
+         "options": [
+          "spielen",
+          "gespielt",
+          "gespielen"
+         ],
+         "answer": 1,
+         "why": "spielen düzenli: ge + spiel + t.",
+         "sentence": "Wir haben Tennis gespielt."
+        },
+        {
+         "question": "Er ___ in Köln gewohnt.",
+         "options": [
+          "hat",
+          "ist",
+          "haben"
+         ],
+         "answer": 0,
+         "why": "wohnen Perfekt'i haben ile kurar, er ile hat.",
+         "sentence": "Er hat in Köln gewohnt."
+        },
+        {
+         "question": "Sie hat gestern lange ___.",
+         "options": [
+          "gearbeit",
+          "arbeitet",
+          "gearbeitet"
+         ],
+         "answer": 2,
+         "why": "Kök -t ile bitiyor, araya e girer.",
+         "sentence": "Sie hat gestern lange gearbeitet."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Ich habe gehört gestern Musik.",
+          "Ich habe gestern Musik gehört.",
+          "Ich gestern Musik gehört habe."
+         ],
+         "answer": 1,
+         "why": "habe ikinci sırada, Partizip en sonda.",
+         "sentence": "Ich habe gestern Musik gehört."
+        },
+        {
+         "question": "Er hat in Bonn Medizin ___.",
+         "options": [
+          "studieren",
+          "studiert",
+          "gestudiert"
+         ],
+         "answer": 1,
+         "why": "-ieren ile biten fiiller ge almaz.",
+         "sentence": "Er hat in Bonn Medizin studiert."
+        },
+        {
+         "question": "___ ihr das Auto gekauft?",
+         "options": [
+          "Habt",
+          "Seid",
+          "Haben"
+         ],
+         "answer": 0,
+         "why": "kaufen haben ister, ihr ile habt.",
+         "sentence": "Habt ihr das Auto gekauft?"
+        },
+        {
+         "question": "Paul hat eine Suppe ___.",
+         "options": [
+          "gekocht",
+          "kocht",
+          "gekochen"
+         ],
+         "answer": 0,
+         "why": "kochen düzenli: ge + koch + t.",
+         "sentence": "Paul hat eine Suppe gekocht."
+        },
+        {
+         "question": "Gestern ___ Musik gehört.",
+         "options": [
+          "ich habe",
+          "hat ich",
+          "habe ich"
+         ],
+         "answer": 2,
+         "why": "Gestern birinci öğe, haben ikinci sırada.",
+         "sentence": "Gestern habe ich Musik gehört."
+        }
+       ]
+      },
+      {
+       "id": "a1-9-2",
+       "title": "Perfekt mit sein",
+       "titleTr": "Perfekt: düzensizler ve sein",
+       "rule": [
+        "Düzensiz fiillerin Partizip'i **-en** ile biter ve ünlüsü değişebilir. Bunlar ezberlenir.",
+        "Bir yerden bir yere gitmeyi anlatan fiiller (gehen, fahren, kommen, fliegen) ve **bleiben** ile **sein** Perfekt'i **sein** ile kurar."
+       ],
+       "table": {
+        "head": [
+         "Mastar",
+         "Perfekt"
+        ],
+        "rows": [
+         [
+          "essen",
+          "hat gegessen"
+         ],
+         [
+          "trinken",
+          "hat getrunken"
+         ],
+         [
+          "schreiben",
+          "hat geschrieben"
+         ],
+         [
+          "sehen",
+          "hat gesehen"
+         ],
+         [
+          "gehen",
+          "ist gegangen"
+         ],
+         [
+          "fahren",
+          "ist gefahren"
+         ],
+         [
+          "kommen",
+          "ist gekommen"
+         ],
+         [
+          "bleiben",
+          "ist geblieben"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Wir **haben** Pizza **gegessen**.",
+         "tr": "Pizza yedik."
+        },
+        {
+         "de": "Ich **bin** nach Berlin **gefahren**.",
+         "tr": "Berlin'e gittim."
+        },
+        {
+         "de": "Sie **ist** zu Hause **geblieben**.",
+         "tr": "Evde kaldı."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich ___ nach Berlin gefahren.",
+         "options": [
+          "habe",
+          "ist",
+          "bin"
+         ],
+         "answer": 2,
+         "why": "fahren bir yere gitmeyi anlatır, sein ister: ich bin.",
+         "sentence": "Ich bin nach Berlin gefahren."
+        },
+        {
+         "question": "Wir haben Pizza ___.",
+         "options": [
+          "gegessen",
+          "geesst",
+          "essen"
+         ],
+         "answer": 0,
+         "why": "essen düzensizdir: gegessen.",
+         "sentence": "Wir haben Pizza gegessen."
+        },
+        {
+         "question": "Anna ___ nach Hause gegangen.",
+         "options": [
+          "sind",
+          "hat",
+          "ist"
+         ],
+         "answer": 2,
+         "why": "gehen sein ister, tek kişiyle ist.",
+         "sentence": "Anna ist nach Hause gegangen."
+        },
+        {
+         "question": "Hast du den Brief ___?",
+         "options": [
+          "geschrieben",
+          "geschreibt",
+          "schreiben"
+         ],
+         "answer": 0,
+         "why": "schreiben düzensizdir: geschrieben.",
+         "sentence": "Hast du den Brief geschrieben?"
+        },
+        {
+         "question": "Er hat einen Kaffee ___.",
+         "options": [
+          "getrinkt",
+          "getrunken",
+          "trinken"
+         ],
+         "answer": 1,
+         "why": "trinken düzensizdir: getrunken.",
+         "sentence": "Er hat einen Kaffee getrunken."
+        },
+        {
+         "question": "___ du mit dem Bus gekommen?",
+         "options": [
+          "Hast",
+          "Bist",
+          "Ist"
+         ],
+         "answer": 1,
+         "why": "kommen sein ister, du ile bist.",
+         "sentence": "Bist du mit dem Bus gekommen?"
+        },
+        {
+         "question": "Am Sonntag ___ wir zu Hause geblieben.",
+         "options": [
+          "haben",
+          "sind",
+          "seid"
+         ],
+         "answer": 1,
+         "why": "bleiben hareket anlatmaz ama yine sein ister.",
+         "sentence": "Am Sonntag sind wir zu Hause geblieben."
+        },
+        {
+         "question": "Ich habe einen Film ___.",
+         "options": [
+          "gesehen",
+          "sehen",
+          "geseht"
+         ],
+         "answer": 0,
+         "why": "sehen düzensizdir: gesehen.",
+         "sentence": "Ich habe einen Film gesehen."
+        },
+        {
+         "question": "Paul und Lisa ___ nach Wien geflogen.",
+         "options": [
+          "sind",
+          "haben",
+          "ist"
+         ],
+         "answer": 0,
+         "why": "fliegen sein ister, iki kişiyle sind.",
+         "sentence": "Paul und Lisa sind nach Wien geflogen."
+        },
+        {
+         "question": "Wir ___ im Restaurant gegessen.",
+         "options": [
+          "hat",
+          "sind",
+          "haben"
+         ],
+         "answer": 2,
+         "why": "essen bir yere gitmeyi anlatmaz, haben ister.",
+         "sentence": "Wir haben im Restaurant gegessen."
+        }
+       ]
+      },
+      {
+       "id": "a1-9-3",
+       "title": "Sätze verbinden",
+       "titleTr": "und, aber, oder, dann",
+       "rule": [
+        "**und**, **aber** ve **oder** sıraya sayılmaz: arkalarından önce özne, sonra fiil gelir. **zuerst** ve **dann** ise birinci öğedir, arkalarından **hemen fiil** gelir."
+       ],
+       "table": {
+        "head": [
+         "Kelime",
+         "Anlamı",
+         "Arkasından"
+        ],
+        "rows": [
+         [
+          "und",
+          "ve",
+          "özne + fiil"
+         ],
+         [
+          "aber",
+          "ama",
+          "özne + fiil"
+         ],
+         [
+          "oder",
+          "ya da",
+          "özne + fiil"
+         ],
+         [
+          "zuerst",
+          "önce",
+          "fiil + özne"
+         ],
+         [
+          "dann",
+          "sonra",
+          "fiil + özne"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich arbeite **und** Paul studiert.",
+         "tr": "Ben çalışıyorum, Paul de okuyor."
+        },
+        {
+         "de": "Ich bin müde, **aber** ich arbeite.",
+         "tr": "Yorgunum ama çalışıyorum."
+        },
+        {
+         "de": "**Zuerst** esse ich, **dann** gehe ich schlafen.",
+         "tr": "Önce yemek yiyorum, sonra uyumaya gidiyorum."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich bin müde, ___ ich muss arbeiten.",
+         "options": [
+          "dann",
+          "oder",
+          "aber"
+         ],
+         "answer": 2,
+         "why": "İki cümle birbirine karşıt: aber.",
+         "sentence": "Ich bin müde, aber ich muss arbeiten."
+        },
+        {
+         "question": "Trinkst du Kaffee ___ Tee?",
+         "options": [
+          "dann",
+          "oder",
+          "aber"
+         ],
+         "answer": 1,
+         "why": "Seçenek sunuluyor: oder.",
+         "sentence": "Trinkst du Kaffee oder Tee?"
+        },
+        {
+         "question": "Anna arbeitet in einer Bank ___ Paul studiert.",
+         "options": [
+          "dann",
+          "zuerst",
+          "und"
+         ],
+         "answer": 2,
+         "why": "Arkadan özne geliyor, dann olsaydı fiil gelirdi.",
+         "sentence": "Anna arbeitet in einer Bank und Paul studiert."
+        },
+        {
+         "question": "Ich koche, dann ___.",
+         "options": [
+          "isst wir",
+          "wir essen",
+          "essen wir"
+         ],
+         "answer": 2,
+         "why": "dann birinci öğe, arkasından fiil gelir.",
+         "sentence": "Ich koche, dann essen wir."
+        },
+        {
+         "question": "Er ist krank, aber ___.",
+         "options": [
+          "er arbeitet",
+          "arbeitet er",
+          "arbeiten er"
+         ],
+         "answer": 0,
+         "why": "aber sıraya sayılmaz, önce özne gelir.",
+         "sentence": "Er ist krank, aber er arbeitet."
+        },
+        {
+         "question": "Zuerst ___ einkaufen, dann kochen wir.",
+         "options": [
+          "wir gehen",
+          "gehen wir",
+          "geht wir"
+         ],
+         "answer": 1,
+         "why": "zuerst birinci öğe, arkasından fiil gelir.",
+         "sentence": "Zuerst gehen wir einkaufen, dann kochen wir."
+        },
+        {
+         "question": "Hangi cümle doğru?",
+         "options": [
+          "Zuerst dusche ich, dann ich frühstücke.",
+          "Zuerst ich dusche, dann ich frühstücke.",
+          "Zuerst dusche ich, dann frühstücke ich."
+         ],
+         "answer": 2,
+         "why": "zuerst ve dann'dan sonra hemen fiil gelir.",
+         "sentence": "Zuerst dusche ich, dann frühstücke ich."
+        },
+        {
+         "question": "Das Zimmer ist klein, ___ es ist schön.",
+         "options": [
+          "aber",
+          "dann",
+          "oder"
+         ],
+         "answer": 0,
+         "why": "Küçük ve güzel birbirine karşıt: aber.",
+         "sentence": "Das Zimmer ist klein, aber es ist schön."
+        },
+        {
+         "question": "Ich lese ein Buch und ___.",
+         "options": [
+          "sieht er fern",
+          "er sieht fern",
+          "er fern sieht"
+         ],
+         "answer": 1,
+         "why": "und sıraya sayılmaz: özne, fiil, sonda fern.",
+         "sentence": "Ich lese ein Buch und er sieht fern."
+        },
+        {
+         "question": "Fahren wir mit dem Bus ___ nehmen wir ein Taxi?",
+         "options": [
+          "aber",
+          "oder",
+          "zuerst"
+         ],
+         "answer": 1,
+         "why": "İki seçenek var: oder.",
+         "sentence": "Fahren wir mit dem Bus oder nehmen wir ein Taxi?"
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-10",
+     "title": "Im Kleidergeschäft",
+     "titleTr": "Giyim mağazasında",
+     "topics": [
+      {
+       "id": "a1-10-1",
+       "title": "welcher? und dieser",
+       "titleTr": "welcher? ve dieser",
+       "rule": [
+        "**welcher** \"hangi\", **dieser** \"bu\" demektir. İkisi de der, das, die gibi ek alır: de**r** → welche**r**, da**s** → diese**s**, di**e** → dies**e**. Akkusativ'de yalnızca der değişir: **welchen, diesen**."
+       ],
+       "table": {
+        "head": [
+         "",
+         "der",
+         "das",
+         "die, çoğul"
+        ],
+        "rows": [
+         [
+          "Özne",
+          "welcher, dieser",
+          "welches, dieses",
+          "welche, diese"
+         ],
+         [
+          "Akkusativ",
+          "welchen, diesen",
+          "welches, dieses",
+          "welche, diese"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Welche** Hose gefällt dir?",
+         "tr": "Hangi pantolon hoşuna gidiyor?"
+        },
+        {
+         "de": "**Dieses** Kleid ist schön.",
+         "tr": "Bu elbise güzel."
+        },
+        {
+         "de": "Ich nehme **diesen** Pullover.",
+         "tr": "Bu kazağı alıyorum."
+        }
+       ],
+       "questions": [
+        {
+         "question": "___ Hose gefällt dir?",
+         "options": [
+          "Welche",
+          "Welches",
+          "Welcher"
+         ],
+         "answer": 0,
+         "why": "die Hose, bu yüzden welche.",
+         "sentence": "Welche Hose gefällt dir?"
+        },
+        {
+         "question": "___ Kleid ist schön.",
+         "options": [
+          "Diese",
+          "Dieser",
+          "Dieses"
+         ],
+         "answer": 2,
+         "why": "das Kleid, bu yüzden dieses.",
+         "sentence": "Dieses Kleid ist schön."
+        },
+        {
+         "question": "___ Mantel ist neu?",
+         "options": [
+          "Welchen",
+          "Welcher",
+          "Welche"
+         ],
+         "answer": 1,
+         "why": "der Mantel burada özne: welcher.",
+         "sentence": "Welcher Mantel ist neu?"
+        },
+        {
+         "question": "Ich nehme ___ Pullover.",
+         "options": [
+          "dieses",
+          "diesen",
+          "dieser"
+         ],
+         "answer": 1,
+         "why": "der Pullover alınan şey: diesen.",
+         "sentence": "Ich nehme diesen Pullover."
+        },
+        {
+         "question": "___ Rock kaufst du?",
+         "options": [
+          "Welche",
+          "Welcher",
+          "Welchen"
+         ],
+         "answer": 2,
+         "why": "der Rock satın alınan şey, özne du: welchen.",
+         "sentence": "Welchen Rock kaufst du?"
+        },
+        {
+         "question": "___ Schuhe sind zu klein.",
+         "options": [
+          "Dieses",
+          "Dieser",
+          "Diese"
+         ],
+         "answer": 2,
+         "why": "Schuhe çoğul, bu yüzden diese.",
+         "sentence": "Diese Schuhe sind zu klein."
+        },
+        {
+         "question": "___ Hemd möchtest du?",
+         "options": [
+          "Welche",
+          "Welches",
+          "Welcher"
+         ],
+         "answer": 1,
+         "why": "das Hemd, Akkusativ'de değişmez: welches.",
+         "sentence": "Welches Hemd möchtest du?"
+        },
+        {
+         "question": "Ich finde ___ Jacke schön.",
+         "options": [
+          "diese",
+          "dieser",
+          "diesen"
+         ],
+         "answer": 0,
+         "why": "die Jacke, Akkusativ'de değişmez: diese.",
+         "sentence": "Ich finde diese Jacke schön."
+        },
+        {
+         "question": "Welchen Bus nimmst du? – Ich nehme ___ hier.",
+         "options": [
+          "diesen",
+          "diese",
+          "dieser"
+         ],
+         "answer": 0,
+         "why": "der Bus binilen şey: diesen.",
+         "sentence": "Welchen Bus nimmst du? – Ich nehme diesen hier."
+        },
+        {
+         "question": "___ T-Shirt kostet zehn Euro.",
+         "options": [
+          "Diese",
+          "Dieses",
+          "Diesen"
+         ],
+         "answer": 1,
+         "why": "das T-Shirt, bu yüzden dieses.",
+         "sentence": "Dieses T-Shirt kostet zehn Euro."
+        }
+       ]
+      },
+      {
+       "id": "a1-10-2",
+       "title": "Partizip II mit Vorsilbe",
+       "titleTr": "Partizip II: eingekauft, bezahlt",
+       "rule": [
+        "Ayrılabilen fiillerde **ge ortaya** girer: ein**ge**kauft, an**ge**rufen. **be-, ver-, er-, ent-, ge-** ile başlayan fiiller ayrılmaz ve **ge almaz**: bezahlt, verkauft."
+       ],
+       "table": {
+        "head": [
+         "Mastar",
+         "Partizip II",
+         "ge nerede?"
+        ],
+        "rows": [
+         [
+          "einkaufen",
+          "eingekauft",
+          "ortada"
+         ],
+         [
+          "anrufen",
+          "angerufen",
+          "ortada"
+         ],
+         [
+          "aufstehen",
+          "aufgestanden",
+          "ortada"
+         ],
+         [
+          "bezahlen",
+          "bezahlt",
+          "yok"
+         ],
+         [
+          "verkaufen",
+          "verkauft",
+          "yok"
+         ],
+         [
+          "verstehen",
+          "verstanden",
+          "yok"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich habe gestern **eingekauft**.",
+         "tr": "Dün alışveriş yaptım."
+        },
+        {
+         "de": "Er hat mich **angerufen**.",
+         "tr": "Beni aradı."
+        },
+        {
+         "de": "Sie hat die Jacke **bezahlt**.",
+         "tr": "Ceketin parasını ödedi."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich habe im Supermarkt ___.",
+         "options": [
+          "einkauft",
+          "geeinkauft",
+          "eingekauft"
+         ],
+         "answer": 2,
+         "why": "Ayrılabilen fiilde ge ortaya girer: ein-ge-kauft.",
+         "sentence": "Ich habe im Supermarkt eingekauft."
+        },
+        {
+         "question": "Sie hat die Jacke ___.",
+         "options": [
+          "bezahlen",
+          "gebezahlt",
+          "bezahlt"
+         ],
+         "answer": 2,
+         "why": "be- ile başlayan fiil ge almaz.",
+         "sentence": "Sie hat die Jacke bezahlt."
+        },
+        {
+         "question": "Hast du deine Mutter ___?",
+         "options": [
+          "anrufen",
+          "geanrufen",
+          "angerufen"
+         ],
+         "answer": 2,
+         "why": "Ayrılabilen fiilde ge ortaya girer: an-ge-rufen.",
+         "sentence": "Hast du deine Mutter angerufen?"
+        },
+        {
+         "question": "Er hat sein Auto ___.",
+         "options": [
+          "geverkauft",
+          "verkaufen",
+          "verkauft"
+         ],
+         "answer": 2,
+         "why": "ver- ile başlayan fiil ge almaz.",
+         "sentence": "Er hat sein Auto verkauft."
+        },
+        {
+         "question": "Ich bin um sechs Uhr ___.",
+         "options": [
+          "aufstehen",
+          "geaufstanden",
+          "aufgestanden"
+         ],
+         "answer": 2,
+         "why": "Ayrılabilen fiilde ge ortaya girer: auf-ge-standen.",
+         "sentence": "Ich bin um sechs Uhr aufgestanden."
+        },
+        {
+         "question": "Wir haben unsere Oma ___.",
+         "options": [
+          "besuchen",
+          "gebesucht",
+          "besucht"
+         ],
+         "answer": 2,
+         "why": "be- ile başlayan fiil ge almaz.",
+         "sentence": "Wir haben unsere Oma besucht."
+        },
+        {
+         "question": "Sie hat eine warme Jacke ___.",
+         "options": [
+          "geanzogen",
+          "anziehen",
+          "angezogen"
+         ],
+         "answer": 2,
+         "why": "Ayrılabilen fiilde ge ortaya girer: an-ge-zogen.",
+         "sentence": "Sie hat eine warme Jacke angezogen."
+        },
+        {
+         "question": "Ich habe die Frage nicht ___.",
+         "options": [
+          "verstehen",
+          "verstanden",
+          "geverstanden"
+         ],
+         "answer": 1,
+         "why": "ver- ile başlayan fiil ge almaz.",
+         "sentence": "Ich habe die Frage nicht verstanden."
+        },
+        {
+         "question": "Wir ___ gestern ferngesehen.",
+         "options": [
+          "sind",
+          "haben",
+          "hat"
+         ],
+         "answer": 1,
+         "why": "fernsehen bir yere gitmeyi anlatmaz, haben ister.",
+         "sentence": "Wir haben gestern ferngesehen."
+        },
+        {
+         "question": "Der Zug ___ um neun Uhr angekommen.",
+         "options": [
+          "ist",
+          "hat",
+          "sind"
+         ],
+         "answer": 0,
+         "why": "ankommen bir yere varmayı anlatır, sein ister.",
+         "sentence": "Der Zug ist um neun Uhr angekommen."
+        }
+       ]
+      },
+      {
+       "id": "a1-10-3",
+       "title": "Personalpronomen im Dativ",
+       "titleTr": "mir, dir, ihm, ihr",
+       "rule": [
+        "Zamirlerin Dativ biçimi vardır. **gefallen**, **passen**, **schmecken**, **helfen**, **danken** ve **mit**, **zu**, **von** gibi edatlar bu biçimi ister.",
+        "Die Hose gefällt **mir**, kelimesi kelimesine \"pantolon **bana** hoş geliyor\" demektir: özne pantolondur."
+       ],
+       "table": {
+        "head": [
+         "Özne",
+         "Dativ"
+        ],
+        "rows": [
+         [
+          "ich",
+          "mir"
+         ],
+         [
+          "du",
+          "dir"
+         ],
+         [
+          "er, es",
+          "ihm"
+         ],
+         [
+          "sie",
+          "ihr"
+         ],
+         [
+          "wir",
+          "uns"
+         ],
+         [
+          "ihr",
+          "euch"
+         ],
+         [
+          "sie/Sie",
+          "ihnen/Ihnen"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Die Hose gefällt **mir**.",
+         "tr": "Pantolon hoşuma gidiyor."
+        },
+        {
+         "de": "Kann ich **Ihnen** helfen?",
+         "tr": "Size yardım edebilir miyim?"
+        },
+        {
+         "de": "Kommst du mit **uns**?",
+         "tr": "Bizimle geliyor musun?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Ich kaufe die Hose, sie gefällt ___.",
+         "options": [
+          "ich",
+          "mir",
+          "mich"
+         ],
+         "answer": 1,
+         "why": "gefallen Dativ ister: ich → mir.",
+         "sentence": "Ich kaufe die Hose, sie gefällt mir."
+        },
+        {
+         "question": "Paul, passt ___ die Jacke?",
+         "options": [
+          "du",
+          "dir",
+          "dich"
+         ],
+         "answer": 1,
+         "why": "passen Dativ ister: du → dir.",
+         "sentence": "Paul, passt dir die Jacke?"
+        },
+        {
+         "question": "Das ist Herr Koch. Ich helfe ___.",
+         "options": [
+          "ihm",
+          "ihn",
+          "er"
+         ],
+         "answer": 0,
+         "why": "helfen Dativ ister: er → ihm.",
+         "sentence": "Das ist Herr Koch. Ich helfe ihm."
+        },
+        {
+         "question": "Anna ist nett. Ich danke ___.",
+         "options": [
+          "ihm",
+          "sie",
+          "ihr"
+         ],
+         "answer": 2,
+         "why": "danken Dativ ister: sie → ihr.",
+         "sentence": "Anna ist nett. Ich danke ihr."
+        },
+        {
+         "question": "Kann ich ___ helfen, Frau Kaya?",
+         "options": [
+          "Sie",
+          "Ihnen",
+          "Ihr"
+         ],
+         "answer": 1,
+         "why": "helfen Dativ ister: Sie → Ihnen.",
+         "sentence": "Kann ich Ihnen helfen, Frau Kaya?"
+        },
+        {
+         "question": "Wir suchen den Bahnhof. Können Sie ___ helfen?",
+         "options": [
+          "wir",
+          "uns",
+          "unser"
+         ],
+         "answer": 1,
+         "why": "helfen Dativ ister: wir → uns.",
+         "sentence": "Wir suchen den Bahnhof. Können Sie uns helfen?"
+        },
+        {
+         "question": "Kinder, schmeckt ___ das Eis?",
+         "options": [
+          "euer",
+          "euch",
+          "ihr"
+         ],
+         "answer": 1,
+         "why": "schmecken Dativ ister: ihr → euch.",
+         "sentence": "Kinder, schmeckt euch das Eis?"
+        },
+        {
+         "question": "Paul und Lisa haben Geburtstag. Wir gratulieren ___.",
+         "options": [
+          "sie",
+          "ihnen",
+          "ihr"
+         ],
+         "answer": 1,
+         "why": "gratulieren Dativ ister: sie (onlar) → ihnen.",
+         "sentence": "Paul und Lisa haben Geburtstag. Wir gratulieren ihnen."
+        },
+        {
+         "question": "Kommst du mit ___ ins Kino?",
+         "options": [
+          "mir",
+          "ich",
+          "mich"
+         ],
+         "answer": 0,
+         "why": "mit Dativ ister: ich → mir.",
+         "sentence": "Kommst du mit mir ins Kino?"
+        },
+        {
+         "question": "Wie geht es ___? – Mir geht es gut.",
+         "options": [
+          "dich",
+          "du",
+          "dir"
+         ],
+         "answer": 2,
+         "why": "Bu kalıp Dativ ister: du → dir.",
+         "sentence": "Wie geht es dir? – Mir geht es gut."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-11",
+     "title": "Gute Besserung!",
+     "titleTr": "Sağlık",
+     "topics": [
+      {
+       "id": "a1-11-1",
+       "title": "Der Imperativ mit du und ihr",
+       "titleTr": "Emir: du ve ihr",
+       "rule": [
+        "**du** için zamir ve -st düşer: du kommst → **Komm!** e'nin i olması kalır (du nimmst → **Nimm!**), a'nın ä olması kalmaz (du fährst → **Fahr!**).",
+        "**ihr** için yalnızca zamir düşer: ihr kommt → **Kommt!** Ayrılabilen fiilin ön eki yine sona gider."
+       ],
+       "table": {
+        "head": [
+         "Mastar",
+         "du",
+         "ihr",
+         "Sie"
+        ],
+        "rows": [
+         [
+          "kommen",
+          "Komm!",
+          "Kommt!",
+          "Kommen Sie!"
+         ],
+         [
+          "nehmen",
+          "Nimm!",
+          "Nehmt!",
+          "Nehmen Sie!"
+         ],
+         [
+          "fahren",
+          "Fahr!",
+          "Fahrt!",
+          "Fahren Sie!"
+         ],
+         [
+          "aufstehen",
+          "Steh auf!",
+          "Steht auf!",
+          "Stehen Sie auf!"
+         ],
+         [
+          "sein",
+          "Sei!",
+          "Seid!",
+          "Seien Sie!"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Trink** viel Tee, Anna!",
+         "tr": "Çok çay iç Anna!"
+        },
+        {
+         "de": "**Nimm** die Tabletten!",
+         "tr": "İlaçları al!"
+        },
+        {
+         "de": "Kinder, **kommt** bitte!",
+         "tr": "Çocuklar, gelin lütfen!"
+        }
+       ],
+       "questions": [
+        {
+         "question": "Paul, ___ bitte!",
+         "options": [
+          "kommst",
+          "komm",
+          "kommt"
+         ],
+         "answer": 1,
+         "why": "du emrinde -st düşer: komm.",
+         "sentence": "Paul, komm bitte!"
+        },
+        {
+         "question": "Kinder, ___ leise!",
+         "options": [
+          "sei",
+          "sind",
+          "seid"
+         ],
+         "answer": 2,
+         "why": "Birden çok kişi: ihr seid → seid!",
+         "sentence": "Kinder, seid leise!"
+        },
+        {
+         "question": "___ viel Wasser, Anna!",
+         "options": [
+          "Trinkt",
+          "Trinkst",
+          "Trink"
+         ],
+         "answer": 2,
+         "why": "du emrinde -st düşer: trink.",
+         "sentence": "Trink viel Wasser, Anna!"
+        },
+        {
+         "question": "___ die Tabletten, Paul!",
+         "options": [
+          "Nimmst",
+          "Nimm",
+          "Nehm"
+         ],
+         "answer": 1,
+         "why": "e'nin i olması kalır, -st düşer: nimm.",
+         "sentence": "Nimm die Tabletten, Paul!"
+        },
+        {
+         "question": "Lisa, ___ nicht so schnell!",
+         "options": [
+          "fahr",
+          "fähr",
+          "fährst"
+         ],
+         "answer": 0,
+         "why": "a'nın ä olması emirde kalmaz: fahr.",
+         "sentence": "Lisa, fahr nicht so schnell!"
+        },
+        {
+         "question": "___ eure Hände, Kinder!",
+         "options": [
+          "Wascht",
+          "Wäscht",
+          "Wasch"
+         ],
+         "answer": 0,
+         "why": "Birden çok kişi: ihr wascht → wascht!",
+         "sentence": "Wascht eure Hände, Kinder!"
+        },
+        {
+         "question": "___ bitte ruhig, Paul!",
+         "options": [
+          "Seid",
+          "Bist",
+          "Sei"
+         ],
+         "answer": 2,
+         "why": "sein emirde özeldir: du için sei.",
+         "sentence": "Sei bitte ruhig, Paul!"
+        },
+        {
+         "question": "\"Erken kalk Anna!\"",
+         "options": [
+          "Steh früh auf, Anna!",
+          "Aufsteh früh, Anna!",
+          "Stehst früh auf, Anna!"
+         ],
+         "answer": 0,
+         "why": "-st düşer ve ön ek auf sona gider.",
+         "sentence": "Steh früh auf, Anna!"
+        },
+        {
+         "question": "___ mehr Obst, Paul!",
+         "options": [
+          "Ess",
+          "Isst",
+          "Iss"
+         ],
+         "answer": 2,
+         "why": "e'nin i olması kalır: du isst → iss!",
+         "sentence": "Iss mehr Obst, Paul!"
+        },
+        {
+         "question": "___ Sie bitte den Mund auf!",
+         "options": [
+          "Macht",
+          "Machen",
+          "Mach"
+         ],
+         "answer": 1,
+         "why": "Kibar emirde fiil -en ile biter ve Sie kalır.",
+         "sentence": "Machen Sie bitte den Mund auf!"
+        }
+       ]
+      },
+      {
+       "id": "a1-11-2",
+       "title": "sollen, dürfen, müssen",
+       "titleTr": "sollen, dürfen, müssen",
+       "rule": [
+        "**sollen** başkasının isteğini aktarır: Der Arzt sagt, ich **soll** viel trinken. **dürfen** izin, **müssen** zorunluluk anlatır.",
+        "Olumsuzda fark büyüktür: **nicht dürfen** \"yasak\", **nicht müssen** \"gerek yok\" demektir."
+       ],
+       "table": {
+        "head": [
+         "Kişi",
+         "sollen",
+         "dürfen",
+         "müssen"
+        ],
+        "rows": [
+         [
+          "ich",
+          "soll",
+          "darf",
+          "muss"
+         ],
+         [
+          "du",
+          "sollst",
+          "darfst",
+          "musst"
+         ],
+         [
+          "er/sie/es",
+          "soll",
+          "darf",
+          "muss"
+         ],
+         [
+          "wir",
+          "sollen",
+          "dürfen",
+          "müssen"
+         ],
+         [
+          "ihr",
+          "sollt",
+          "dürft",
+          "müsst"
+         ],
+         [
+          "sie/Sie",
+          "sollen",
+          "dürfen",
+          "müssen"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Ich **soll** viel trinken.",
+         "tr": "Çok sıvı içmem gerekiyormuş."
+        },
+        {
+         "de": "Sie **dürfen** hier nicht rauchen.",
+         "tr": "Burada sigara içemezsiniz."
+        },
+        {
+         "de": "Du **musst** nicht kommen.",
+         "tr": "Gelmek zorunda değilsin."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Der Arzt sagt, ich ___ viel trinken.",
+         "options": [
+          "sollen",
+          "soll",
+          "sollst"
+         ],
+         "answer": 1,
+         "why": "ich ile soll, ek almaz.",
+         "sentence": "Der Arzt sagt, ich soll viel trinken."
+        },
+        {
+         "question": "Rauchen ist hier verboten. Sie ___ hier nicht rauchen.",
+         "options": [
+          "müssen",
+          "dürfen",
+          "darf"
+         ],
+         "answer": 1,
+         "why": "Yasak nicht dürfen ile söylenir, nicht müssen \"gerek yok\" demektir.",
+         "sentence": "Rauchen ist hier verboten. Sie dürfen hier nicht rauchen."
+        },
+        {
+         "question": "___ ich hier parken? – Ja, natürlich.",
+         "options": [
+          "Darfst",
+          "Dürfen",
+          "Darf"
+         ],
+         "answer": 2,
+         "why": "İzin dürfen ile sorulur, ich ile darf.",
+         "sentence": "Darf ich hier parken? – Ja, natürlich."
+        },
+        {
+         "question": "Heute habe ich frei, ich ___ nicht arbeiten.",
+         "options": [
+          "musst",
+          "muss",
+          "müssen"
+         ],
+         "answer": 1,
+         "why": "ich ile muss, ek almaz.",
+         "sentence": "Heute habe ich frei, ich muss nicht arbeiten."
+        },
+        {
+         "question": "\"Burada telefonla konuşmak yasak.\"",
+         "options": [
+          "Sie müssen hier nicht telefonieren.",
+          "Sie dürfen hier nicht telefonieren.",
+          "Sie sollen hier telefonieren."
+         ],
+         "answer": 1,
+         "why": "Yasak nicht dürfen ile söylenir.",
+         "sentence": "Sie dürfen hier nicht telefonieren."
+        },
+        {
+         "question": "\"Gelmek zorunda değilsin.\"",
+         "options": [
+          "Du musst nicht kommen.",
+          "Du sollst nicht kommen.",
+          "Du darfst nicht kommen."
+         ],
+         "answer": 0,
+         "why": "\"Gerek yok\" nicht müssen ile söylenir.",
+         "sentence": "Du musst nicht kommen."
+        },
+        {
+         "question": "Der Chef sagt, wir ___ pünktlich sein.",
+         "options": [
+          "sollen",
+          "soll",
+          "sollt"
+         ],
+         "answer": 0,
+         "why": "wir ile sollen.",
+         "sentence": "Der Chef sagt, wir sollen pünktlich sein."
+        },
+        {
+         "question": "Du ___ das Bein nicht bewegen!",
+         "options": [
+          "dürft",
+          "darfst",
+          "darf"
+         ],
+         "answer": 1,
+         "why": "du ile darfst.",
+         "sentence": "Du darfst das Bein nicht bewegen!"
+        },
+        {
+         "question": "Er hat Fieber, er ___ im Bett bleiben.",
+         "options": [
+          "müssen",
+          "musst",
+          "muss"
+         ],
+         "answer": 2,
+         "why": "er ile muss, -t almaz.",
+         "sentence": "Er hat Fieber, er muss im Bett bleiben."
+        },
+        {
+         "question": "Ihr ___ hier nicht spielen, die Straße ist gefährlich.",
+         "options": [
+          "dürft",
+          "darf",
+          "dürfen"
+         ],
+         "answer": 0,
+         "why": "ihr ile dürft.",
+         "sentence": "Ihr dürft hier nicht spielen, die Straße ist gefährlich."
+        }
+       ]
+      }
+     ]
+    },
+    {
+     "id": "a1-12",
+     "title": "Auf Reisen",
+     "titleTr": "Yolda",
+     "topics": [
+      {
+       "id": "a1-12-1",
+       "title": "man",
+       "titleTr": "man",
+       "rule": [
+        "**man** belirli birini değil, genel olarak herkesi anlatır. Türkçede çoğu zaman \"-ilir, -ılır\" ile karşılanır: Hier **kann man** gut essen, \"burada iyi yemek yenir\".",
+        "Fiil **er** gibi çekilir. Küçük harfle ve tek n ile yazılır; der **Mann** \"adam\" demektir."
+       ],
+       "table": {
+        "head": [
+         "Türkçe",
+         "Almanca"
+        ],
+        "rows": [
+         [
+          "Burada park edilmez.",
+          "Hier darf man nicht parken."
+         ],
+         [
+          "Burada iyi yemek yenir.",
+          "Hier kann man gut essen."
+         ],
+         [
+          "Bu nasıl yazılır?",
+          "Wie schreibt man das?"
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "Hier **kann man** gut essen.",
+         "tr": "Burada iyi yemek yenir."
+        },
+        {
+         "de": "Wie **sagt man** das auf Deutsch?",
+         "tr": "Bu Almancada nasıl denir?"
+        },
+        {
+         "de": "Hier **darf man** nicht parken.",
+         "tr": "Burada park edilmez."
+        }
+       ],
+       "questions": [
+        {
+         "question": "Hier ___ man gut essen.",
+         "options": [
+          "können",
+          "kann",
+          "kannst"
+         ],
+         "answer": 1,
+         "why": "man ile fiil er gibi çekilir: kann.",
+         "sentence": "Hier kann man gut essen."
+        },
+        {
+         "question": "In Hamburg ___ man viele Schiffe.",
+         "options": [
+          "sehen",
+          "siehst",
+          "sieht"
+         ],
+         "answer": 2,
+         "why": "man ile fiil er gibi çekilir: sieht.",
+         "sentence": "In Hamburg sieht man viele Schiffe."
+        },
+        {
+         "question": "Im Museum ___ man nicht fotografieren.",
+         "options": [
+          "dürft",
+          "dürfen",
+          "darf"
+         ],
+         "answer": 2,
+         "why": "man ile fiil er gibi çekilir: darf.",
+         "sentence": "Im Museum darf man nicht fotografieren."
+        },
+        {
+         "question": "\"Burada Almanca konuşulur.\"",
+         "options": [
+          "Hier sprechen man Deutsch.",
+          "Hier spricht Mann Deutsch.",
+          "Hier spricht man Deutsch."
+         ],
+         "answer": 2,
+         "why": "man tekil çekilir ve tek n ile yazılır.",
+         "sentence": "Hier spricht man Deutsch."
+        },
+        {
+         "question": "Was ___ man am Strand machen?",
+         "options": [
+          "kann",
+          "könnt",
+          "können"
+         ],
+         "answer": 0,
+         "why": "man ile fiil er gibi çekilir: kann.",
+         "sentence": "Was kann man am Strand machen?"
+        },
+        {
+         "question": "Wie ___ man das auf Deutsch?",
+         "options": [
+          "sagen",
+          "sagt",
+          "sagst"
+         ],
+         "answer": 1,
+         "why": "man ile fiil er gibi -t alır.",
+         "sentence": "Wie sagt man das auf Deutsch?"
+        },
+        {
+         "question": "In Deutschland ___ man oft Brot.",
+         "options": [
+          "esst",
+          "essen",
+          "isst"
+         ],
+         "answer": 2,
+         "why": "man ile fiil er gibi çekilir: isst.",
+         "sentence": "In Deutschland isst man oft Brot."
+        },
+        {
+         "question": "Am Bahnhof kann ___ Fahrkarten kaufen.",
+         "options": [
+          "wir",
+          "Mann",
+          "man"
+         ],
+         "answer": 2,
+         "why": "Herkes için man, \"adam\" demek olan Mann değil.",
+         "sentence": "Am Bahnhof kann man Fahrkarten kaufen."
+        },
+        {
+         "question": "Wo ___ man hier parken?",
+         "options": [
+          "darfst",
+          "dürfen",
+          "darf"
+         ],
+         "answer": 2,
+         "why": "man ile fiil er gibi çekilir: darf.",
+         "sentence": "Wo darf man hier parken?"
+        },
+        {
+         "question": "man ile fiil hangi zamirdeki gibi çekilir?",
+         "options": [
+          "ihr",
+          "er",
+          "wir"
+         ],
+         "answer": 1,
+         "why": "man tekildir: man geht, er geht.",
+         "sentence": "Man geht ins Kino, er geht ins Kino."
+        }
+       ]
+      },
+      {
+       "id": "a1-12-2",
+       "title": "wer, wen, wem, was",
+       "titleTr": "wer, wen, wem, was",
+       "rule": [
+        "Kişiyi soran kelime hâle göre değişir. Özne için **wer** (kim), Akkusativ için **wen** (kimi), Dativ için **wem** (kime). Nesne için hep **was** kullanılır.",
+        "Edat varsa başa geçer ve hâli o belirler: **für wen**, **mit wem**."
+       ],
+       "table": {
+        "head": [
+         "",
+         "Kişi",
+         "Nesne"
+        ],
+        "rows": [
+         [
+          "Özne",
+          "wer",
+          "was"
+         ],
+         [
+          "Akkusativ",
+          "wen",
+          "was"
+         ],
+         [
+          "Dativ",
+          "wem",
+          ""
+         ]
+        ]
+       },
+       "examples": [
+        {
+         "de": "**Wer** kommt mit?",
+         "tr": "Kim geliyor?"
+        },
+        {
+         "de": "**Wen** besuchst du?",
+         "tr": "Kimi ziyaret ediyorsun?"
+        },
+        {
+         "de": "**Wem** gehört der Koffer?",
+         "tr": "Bavul kimin?"
+        }
+       ],
+       "questions": [
+        {
+         "question": "___ kommt mit nach Berlin? – Paul.",
+         "options": [
+          "Wem",
+          "Wen",
+          "Wer"
+         ],
+         "answer": 2,
+         "why": "Cevap özne, soru kim: wer.",
+         "sentence": "Wer kommt mit nach Berlin? – Paul."
+        },
+        {
+         "question": "___ besuchst du in Wien? – Meinen Onkel.",
+         "options": [
+          "Wen",
+          "Wem",
+          "Wer"
+         ],
+         "answer": 0,
+         "why": "besuchen Akkusativ ister, soru kimi: wen.",
+         "sentence": "Wen besuchst du in Wien? – Meinen Onkel."
+        },
+        {
+         "question": "___ hilfst du? – Meiner Mutter.",
+         "options": [
+          "Wer",
+          "Wen",
+          "Wem"
+         ],
+         "answer": 2,
+         "why": "helfen Dativ ister, soru kime: wem.",
+         "sentence": "Wem hilfst du? – Meiner Mutter."
+        },
+        {
+         "question": "___ gehört der Koffer? – Dem Mann dort.",
+         "options": [
+          "Wer",
+          "Wem",
+          "Wen"
+         ],
+         "answer": 1,
+         "why": "gehören Dativ ister: wem.",
+         "sentence": "Wem gehört der Koffer? – Dem Mann dort."
+        },
+        {
+         "question": "___ siehst du auf dem Foto? – Einen Strand.",
+         "options": [
+          "Wer",
+          "Wem",
+          "Was"
+         ],
+         "answer": 2,
+         "why": "Cevap bir kişi değil, soru ne: was.",
+         "sentence": "Was siehst du auf dem Foto? – Einen Strand."
+        },
+        {
+         "question": "___ hast du angerufen? – Den Arzt.",
+         "options": [
+          "Wem",
+          "Wen",
+          "Wer"
+         ],
+         "answer": 1,
+         "why": "anrufen Akkusativ ister: wen.",
+         "sentence": "Wen hast du angerufen? – Den Arzt."
+        },
+        {
+         "question": "___ hat die Reise gebucht? – Meine Schwester.",
+         "options": [
+          "Wem",
+          "Wen",
+          "Wer"
+         ],
+         "answer": 2,
+         "why": "Cevap özne, soru kim: wer.",
+         "sentence": "Wer hat die Reise gebucht? – Meine Schwester."
+        },
+        {
+         "question": "Mit ___ fährst du in den Urlaub? – Mit meinen Freunden.",
+         "options": [
+          "wer",
+          "wen",
+          "wem"
+         ],
+         "answer": 2,
+         "why": "mit Dativ ister: wem.",
+         "sentence": "Mit wem fährst du in den Urlaub? – Mit meinen Freunden."
+        },
+        {
+         "question": "Für ___ ist die Postkarte? – Für meinen Vater.",
+         "options": [
+          "wer",
+          "wem",
+          "wen"
+         ],
+         "answer": 2,
+         "why": "für Akkusativ ister: wen.",
+         "sentence": "Für wen ist die Postkarte? – Für meinen Vater."
+        },
+        {
+         "question": "___ gefällt das Hotel? – Mir!",
+         "options": [
+          "Wem",
+          "Wer",
+          "Wen"
+         ],
+         "answer": 0,
+         "why": "gefallen Dativ ister: wem.",
+         "sentence": "Wem gefällt das Hotel? – Mir!"
+        }
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}
