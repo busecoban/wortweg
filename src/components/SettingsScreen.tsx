@@ -138,7 +138,8 @@ export function SettingsScreen({
         </label>
       </section>
 
-      <Backup data={data} today={today} onImport={onChange} isSynced={isSynced} />
+      {/* A signed-in user's progress is kept in the account too. */}
+      {!isSynced && <Backup data={data} today={today} onImport={onChange} />}
 
       <section className="panel">
         <h2 className="settings-title">Artikel renkleri</h2>

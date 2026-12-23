@@ -26,8 +26,9 @@ export function ResetProgress({ onReset, isSynced }: ResetProgressProps) {
       {isAsking ? (
         <>
           <p ref={question} role="alert" tabIndex={-1}>
-            Bütün ilerlemen ve ayarların silinecek. Bu geri alınamaz; saklamak istersen önce dışa
-            aktar.{isSynced && ' Hesabındaki ve diğer cihazlarındaki ilerleme de silinir.'}
+            Bütün ilerlemen ve ayarların silinecek. Bu geri alınamaz; saklamak istersen önce{' '}
+            {isSynced ? 'çıkış yapıp ' : ''}dışa aktar.
+            {isSynced && ' Hesabındaki ve diğer cihazlarındaki ilerleme de silinir.'}
           </p>
           <div className="button-row">
             <button type="button" className="secondary-button" onClick={() => setIsAsking(false)}>

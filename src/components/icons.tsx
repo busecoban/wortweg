@@ -69,12 +69,11 @@ export function RouteIcon() {
   )
 }
 
-export function SettingsIcon() {
+export function PersonIcon() {
   return (
     <Icon>
-      <path d="M4 8h9M19 8h1M4 16h1M11 16h9" />
-      <circle cx="16" cy="8" r="2.5" />
-      <circle cx="8" cy="16" r="2.5" />
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 20c1.5-4 4.5-5.5 8-5.5s6.5 1.5 8 5.5" />
     </Icon>
   )
 }

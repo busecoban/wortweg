@@ -58,7 +58,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
 6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
 7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
-8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), have the German words read aloud, export, import or reset their progress and read the help page.
+8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), have the German words read aloud, export, import or reset their progress and read the help page. While signed in, export and import are hidden and the settings button shows the first letter of the account.
 
 ## Spaced repetition rules
 
