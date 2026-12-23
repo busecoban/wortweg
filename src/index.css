@@ -1246,3 +1246,40 @@ legend.settings-title {
 .stages dd {
   margin: 0;
 }
+
+.account-line {
+  display: block;
+  overflow-wrap: anywhere;
+}
+
+.progress-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.progress-option {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 2px solid transparent;
+}
+
+.progress-option:has(input:checked) {
+  border-color: var(--text);
+}
+
+.progress-option input {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--text);
+}
+
+.progress-option > span {
+  display: flex;
+  flex-direction: column;
+}

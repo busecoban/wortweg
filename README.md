@@ -70,6 +70,7 @@ Built with Vite, React, TypeScript, `vite-plugin-pwa` and Vitest.
 
 - `src/logic/`: pure functions for scheduling, session selection and questions
 - `src/components/`: screens and question card
+- `src/sync/`: optional Google sign-in and sync with Firebase. The project needs Google sign-in enabled, the site as an authorized domain and redirect URI (`/__/auth/handler`), and the rules in `firestore.rules` published
 - `src/data/words.json`: the vocabulary, validated by a test
 - `scripts/`: set catalogue and build check
 

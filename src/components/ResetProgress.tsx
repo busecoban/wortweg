@@ -1,7 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 
 /** Deletes all stored data, after a confirmation. */
-export function ResetProgress({ onReset }: { onReset: () => void }) {
+interface ResetProgressProps {
+  onReset: () => void
+  /** A signed-in user's reset reaches the account and the other devices. */
+  isSynced?: boolean
+}
+
+export function ResetProgress({ onReset, isSynced }: ResetProgressProps) {
   const [isAsking, setIsAsking] = useState(false)
   const wasAsking = useRef(false)
   const button = useRef<HTMLButtonElement>(null)
@@ -21,7 +27,7 @@ export function ResetProgress({ onReset }: { onReset: () => void }) {
         <>
           <p ref={question} role="alert" tabIndex={-1}>
             Bütün ilerlemen ve ayarların silinecek. Bu geri alınamaz; saklamak istersen önce dışa
-            aktar.
+            aktar.{isSynced && ' Hesabındaki ve diğer cihazlarındaki ilerleme de silinir.'}
           </p>
           <div className="button-row">
             <button type="button" className="secondary-button" onClick={() => setIsAsking(false)}>
