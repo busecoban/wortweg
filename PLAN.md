@@ -686,6 +686,7 @@ Practise and look up the forms of the verbs in the app.
 - A question is a sentence with a gap, the infinitive below it and a tag naming the tense, with three options; separable verbs and compound tenses get two-part options ("rufe … an")
 - It joins the sentence and reverse questions for verbs: Präsens from box 3, Perfekt and Präteritum from box 4, Plusquamperfekt and Futur from box 5; boxes 1 and 2 are unchanged
 - A card shows a short line ("fahren · er fährt · fuhr · ist gefahren") that opens the table, with tense chips that scroll sideways
+- The table is a sheet as in the approved design: the verb and its Turkish meaning on top, the tense chips below, one row per subject, forms with a changed stem in bold with a note that says what changes (a → ä), and a "Kapat" button
 - Pratik gets a "Fiil çekimi" tile
 
 **Tests**
