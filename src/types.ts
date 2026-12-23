@@ -95,6 +95,8 @@ export interface Settings {
   cardFront?: CardFront
   /** The level new words come from; A1–A2 before B1 if missing. */
   newWordsLevel?: Level
+  /** The set of that level the placement test chose to start at. */
+  newWordsStartSet?: string
 }
 
 export interface DailyState {

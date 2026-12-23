@@ -114,6 +114,8 @@ function isStoredData(value: unknown): value is StoredData {
       typeof value.settings.levelDoneShown === 'boolean') &&
     (value.settings.newWordsLevel === undefined ||
       LEVELS.includes(value.settings.newWordsLevel as Level)) &&
+    (value.settings.newWordsStartSet === undefined ||
+      typeof value.settings.newWordsStartSet === 'string') &&
     (value.settings.cardFront === undefined ||
       value.settings.cardFront === 'de' ||
       value.settings.cardFront === 'tr') &&

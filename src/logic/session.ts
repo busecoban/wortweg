@@ -91,12 +91,25 @@ export function getSetState(
   return seen > 0 ? 'started' : 'new'
 }
 
-/** The sets in the order new words come from them: those of the chosen level first. */
-export function getNewWordRoute(vocabulary: Vocabulary, level?: Level): WordSet[] {
+/**
+ * The sets in the order new words come from them: those of the chosen level first, beginning
+ * with the start set; the earlier sets of the level follow its last one.
+ */
+export function getNewWordRoute(
+  vocabulary: Vocabulary,
+  level?: Level,
+  startSet?: string,
+): WordSet[] {
   const route = getRoute(vocabulary)
   if (!level) return route
+  const chosen = route.filter((set) => set.level === level)
+  const start = Math.max(
+    0,
+    chosen.findIndex((set) => set.id === startSet),
+  )
   return [
-    ...route.filter((set) => set.level === level),
+    ...chosen.slice(start),
+    ...chosen.slice(0, start),
     ...route.filter((set) => set.level !== level),
   ]
 }
@@ -106,8 +119,9 @@ export function getUnseenWords(
   vocabulary: Vocabulary,
   progress: ProgressById,
   level?: Level,
+  startSet?: string,
 ): Word[] {
-  return getNewWordRoute(vocabulary, level)
+  return getNewWordRoute(vocabulary, level, startSet)
     .flatMap((set) => vocabulary.words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
 }
