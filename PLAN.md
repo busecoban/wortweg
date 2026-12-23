@@ -131,7 +131,7 @@ A new version is downloaded in the background and applied, with a reload, only w
 
 ### Security
 
-The application needs nothing from other servers, so its content security policy allows only its own files. This and the other security headers are set in `public/_headers`, and the build check fails if they are missing.
+The application works from its own files, so its content security policy allows only those, plus the Google hosts that the optional sign-in needs. This and the other security headers are set in `public/_headers`, and the build check fails if they are missing.
 
 Only the deploy job and the preview cleanup use the Cloudflare token. Both install packages without their install scripts, and the deploy job publishes the files built by the CI job instead of building them again. GitHub Actions are pinned to commit hashes, because a version tag can be moved to different code.
 
@@ -619,6 +619,8 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 ### Step 29: Optional Google sign-in
 
 Keep progress across devices with Firebase, without requiring an account.
+
+**Status:** live. The step is ticked once sign-in was tried in the app installed on an iPhone.
 
 **Scope**
 - Sign-in with Google is optional; without it the app works as it does today, and it keeps working offline in both cases

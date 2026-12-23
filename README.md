@@ -20,8 +20,10 @@ Wortweg ("word path") is a mobile-first web app for learning German vocabulary w
 - New words arrive every day, set after set; any set can also be learned or practised on its own
 - A searchable list of the words seen so far
 - Articles are colour-coded: *der* blue, *die* red, *das* green
-- Progress stays on the device and can be exported and imported
-- No account, no backend and no AI calls at runtime
+- Progress is stored on the device and can be exported and imported
+- Optional Google sign-in keeps the progress in an account and syncs it between devices
+- No account needed: without signing in, no data leaves the device
+- No AI calls at runtime
 
 The full rules are in [SPEC.md](SPEC.md), and the implementation steps and design decisions in [PLAN.md](PLAN.md).
 
@@ -38,7 +40,7 @@ Dark, focused theme: Space Grotesk for words and numbers, Inter for text, and co
   <img src="docs/design/practice.png" width="200" alt="Practice: a mixed round or one topic">
   <img src="docs/design/practice-summary.png" width="200" alt="Practice round summary">
   <img src="docs/design/route.png" width="200" alt="Route of themed sets">
-  <img src="docs/design/settings.png" width="200" alt="Settings: daily new words, export and import, article colours">
+  <img src="docs/design/settings.png" width="200" alt="Settings: optional sign-in, daily new words, export and import">
   <img src="docs/design/how-it-works.png" width="200" alt="How it works page">
   <img src="docs/design/onboarding.png" width="200" alt="Second introduction page: the Leitner boxes and their intervals">
 </p>
@@ -61,16 +63,19 @@ npm run dev
 | `npm run lint` | ESLint, warnings count as errors |
 | `npm run typecheck` | TypeScript check |
 | `npm test` | Unit, data validation and UI flow tests |
+| `npm run test:rules` | Checks `firestore.rules` against the Firestore emulator (needs Java 21) |
 | `npm run build` | Production build in `dist/` |
 | `npm run check:build` | Checks that the build can be installed, works offline and has its security headers |
 
-Built with Vite, React, TypeScript, `vite-plugin-pwa` and Vitest.
+Built with Vite, React, TypeScript, `vite-plugin-pwa`, Vitest and Firebase (Auth and Firestore).
 
 ### Project layout
 
 - `src/logic/`: pure functions for scheduling, session selection and questions
 - `src/components/`: screens and question card
 - `src/sync/`: optional Google sign-in and sync with Firebase. The project needs Google sign-in enabled, the site as an authorized domain and redirect URI (`/__/auth/handler`), and the rules in `firestore.rules` published
+- `worker/`: serves the Firebase sign-in pages under the app's own address
+- `rules/`: tests for `firestore.rules`
 - `src/data/words.json`: the vocabulary, validated by a test
 - `scripts/`: set catalogue and build check
 
@@ -79,9 +84,10 @@ Built with Vite, React, TypeScript, `vite-plugin-pwa` and Vitest.
 The workflow in [`.github/workflows/ci.yml`](.github/workflows/ci.yml) runs on every push and pull request:
 
 1. **CI:** install, lint, typecheck, test, build and build check.
-2. **Deploy:** publishes the build from CI, and runs only when CI passes. A pull request gets its own preview URL, which [`preview-cleanup.yml`](.github/workflows/preview-cleanup.yml) deletes when the pull request is closed; a merge to `main` publishes to production on Cloudflare Workers.
+2. **Rules:** tests the database security rules against the Firestore emulator. Publishing changed rules to Firebase is a manual step.
+3. **Deploy:** publishes the build from CI, and runs only when both pass. A pull request gets its own preview URL, which [`preview-cleanup.yml`](.github/workflows/preview-cleanup.yml) deletes when the pull request is closed; a merge to `main` publishes to production on Cloudflare Workers.
 
-`main` is protected, so a pull request cannot be merged while CI fails. The Cloudflare API token is stored as a GitHub Actions secret.
+`main` is protected, so a pull request cannot be merged while CI or the rules tests fail. The Cloudflare API token is stored as a GitHub Actions secret.
 
 ## License
 
