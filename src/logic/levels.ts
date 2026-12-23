@@ -13,9 +13,10 @@ export function getCurrentSet(
   vocabulary: Vocabulary,
   progress: ProgressById,
   level?: Level,
+  startSet?: string,
 ): WordSet | null {
   return (
-    getNewWordRoute(vocabulary, level).find((set) =>
+    getNewWordRoute(vocabulary, level, startSet).find((set) =>
       vocabulary.words.some((word) => word.setId === set.id && progress[word.id] === undefined),
     ) ?? null
   )

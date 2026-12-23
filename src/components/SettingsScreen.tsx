@@ -24,6 +24,8 @@ interface SettingsScreenProps {
   onChange: (data: StoredData) => boolean
   onReset: () => void
   onClose: () => void
+  /** Starts the placement test. */
+  onTest: () => void
   /** `null` while the app offers no sign-in. */
   account: Account | null
   accountState: AccountState | null
@@ -37,6 +39,7 @@ export function SettingsScreen({
   onChange,
   onReset,
   onClose,
+  onTest,
   account,
   accountState,
 }: SettingsScreenProps) {
@@ -110,13 +113,23 @@ export function SettingsScreen({
                 className="visually-hidden"
                 checked={(data.settings.newWordsLevel ?? LEVELS[0]) === level}
                 onChange={() =>
-                  onChange({ ...data, settings: { ...data.settings, newWordsLevel: level } })
+                  onChange({
+                    ...data,
+                    settings: {
+                      ...data.settings,
+                      newWordsLevel: level,
+                      newWordsStartSet: undefined,
+                    },
+                  })
                 }
               />
               {level}
             </label>
           ))}
         </div>
+        <button type="button" className="secondary-button" onClick={onTest}>
+          Seviye testi
+        </button>
       </fieldset>
 
       <fieldset className="panel settings-panel">

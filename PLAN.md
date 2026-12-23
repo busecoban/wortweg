@@ -42,7 +42,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
 - [x] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
-- [ ] [Step 24: Placement test](#step-24-placement-test)
+- [x] [Step 24: Placement test](#step-24-placement-test)
 - [x] [Step 25: Reverse question](#step-25-reverse-question)
 - [x] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)

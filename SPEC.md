@@ -100,6 +100,13 @@ All of these rules live in pure functions (`schedule`, `pickSession`, `pickPract
 
 - A setting chooses where new words come from: A1–A2 (default) or B1. The words of the other level follow once the chosen one has no unseen words left. Reviews of seen words continue.
 
+### Placement test
+
+- The last introduction page offers to start at A1–A2, take the test or start at B1. The settings repeat the test.
+- 30 meaning questions, one word per set, from easy to hard (18 A1–A2, 12 B1), with "Bilmiyorum". No answer is shown.
+- With at least 80% of the A1–A2 answers right, new words start at B1, else at the first A1–A2 set of the test with a mistake.
+- Only new words answered correctly go to box 4 and are checked after a week. Other progress does not change. Closing the test changes nothing.
+
 ### Study cards
 
 - Cards without questions. The front shows the German word, or the meaning if the setting says so; turning a card shows the word, its plural, the meaning and the example sentence.

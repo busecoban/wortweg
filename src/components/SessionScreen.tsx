@@ -72,6 +72,7 @@ export function SessionScreen({
       daily,
       newPerDay: settings.newPerDay,
       newWordsLevel: settings.newWordsLevel,
+      newWordsStartSet: settings.newWordsStartSet,
       today,
     })
     return [...reviews, ...newWords, ...followUps]

@@ -39,6 +39,7 @@ export function CardPicker({
     daily,
     newPerDay: settings.newPerDay,
     newWordsLevel: settings.newWordsLevel,
+    newWordsStartSet: settings.newWordsStartSet,
     today,
   }).newWords
   const hard = getHardDeck(vocabulary, progress)

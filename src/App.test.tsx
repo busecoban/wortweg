@@ -364,7 +364,7 @@ describe('settings', () => {
 
       expect(loadData(today).progress).toEqual({})
       expect(loadData(today).settings).toEqual({ newPerDay: 10 })
-      expect(screen.getByText('1 / 3')).toBeInTheDocument()
+      expect(screen.getByText('1 / 4')).toBeInTheDocument()
 
       click('Atla')
 
@@ -975,7 +975,7 @@ describe('onboarding', () => {
 
   beforeEach(() => localStorage.clear())
 
-  test('leads through three pages to the home screen and is not shown again', () => {
+  test('leads through three pages and the choice of the start, and is not shown again', () => {
     renderApp()
     expect(title('Her gün 10 yeni kelime gelir')).toHaveFocus()
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
@@ -984,8 +984,10 @@ describe('onboarding', () => {
     expect(title('Doğru bildikçe aralıklar uzar')).toHaveFocus()
     click('İleri')
     expect(title('Konular sırayla gelir')).toHaveFocus()
+    click('İleri')
+    expect(title('Nereden başlayalım?')).toHaveFocus()
     expect(screen.queryByRole('button', { name: 'Atla' })).not.toBeInTheDocument()
-    click('Başlayalım')
+    fireEvent.click(screen.getByRole('button', { name: /^En baştan/ }))
 
     expect(title('Bugün')).toHaveFocus()
     expect(loadData(today).settings.onboardingSeen).toBe(true)
@@ -993,6 +995,53 @@ describe('onboarding', () => {
     cleanup()
     renderApp()
     expect(title('Bugün')).toBeInTheDocument()
+  })
+
+  const openTest = () => {
+    click('İleri')
+    click('İleri')
+    click('İleri')
+    fireEvent.click(screen.getByRole('button', { name: /^Seviye testi/ }))
+  }
+
+  test('a closed test returns to the choice of the start and saves nothing', () => {
+    renderApp()
+    openTest()
+
+    click('Testi kapat')
+
+    expect(title('Nereden başlayalım?')).toBeInTheDocument()
+    expect(loadData(today).settings.onboardingSeen).toBeUndefined()
+  })
+
+  test('the test puts the words answered correctly into box 4', () => {
+    renderApp()
+    openTest()
+
+    // One question per set: the vocabulary has two sets.
+    for (let index = 0; index < 2; index++) {
+      const id = screen.getByRole('heading').textContent.replace(/^.*de-/, '')
+      click(`tr-${id}`)
+    }
+    expect(title('B1’den başlıyorsun')).toHaveFocus()
+    click('Başla')
+
+    const { progress, settings } = loadData(today)
+    expect(Object.values(progress).map((entry) => entry.box)).toEqual([4, 4])
+    expect(settings).toMatchObject({ newWordsLevel: 'B1', onboardingSeen: true })
+    expect(title('Bugün')).toHaveFocus()
+  })
+
+  test('the test starts at the first set with a mistake', () => {
+    renderApp()
+    openTest()
+
+    click('Bilmiyorum')
+    click('Bilmiyorum')
+    click('Başla')
+
+    expect(loadData(today).progress).toEqual({})
+    expect(loadData(today).settings.newWordsStartSet).toBe('a')
   })
 
   test('can be skipped and is not shown again', () => {

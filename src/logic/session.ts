@@ -17,6 +17,7 @@ export interface SessionInput {
   today: LocalDate
   /** The level new words come from first; the route's order if missing. */
   newWordsLevel?: Level
+  newWordsStartSet?: string
 }
 
 export interface Session {
@@ -160,6 +161,7 @@ export function pickSession({
   newPerDay,
   today,
   newWordsLevel,
+  newWordsStartSet,
 }: SessionInput): Session {
   const { words } = vocabulary
 
@@ -178,7 +180,10 @@ export function pickSession({
     (word) => !progress[word.id].firstDay?.extra,
   )
 
-  return { reviews, newWords: getUnseenWords(vocabulary, progress, newWordsLevel).slice(0, limit), followUps }
+  return { reviews, newWords: getUnseenWords(vocabulary, progress, newWordsLevel ?? 'A1–A2', newWordsStartSet).slice(
+    0,
+    limit,
+  ), followUps }
 }
 
 /** The cards that are left for the daily task. */
