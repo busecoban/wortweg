@@ -1,16 +1,36 @@
 import type { Word } from '../types'
 
-/** Finds words by their German form, with or without the article, or by their meaning. */
+/**
+ * Finds words by their German form, its plural or their meaning. Umlauts and other marks can be
+ * left out, so "hauser" finds "Häuser". Words that start with the query come first.
+ */
 export function searchWords(words: Word[], query: string): Word[] {
-  const german = query.trim().toLocaleLowerCase('de')
-  // Turkish has its own lower case for "I" and "İ".
-  const turkish = query.trim().toLocaleLowerCase('tr')
+  const wanted = fold(query.trim())
+  if (wanted === '') return []
+  const starting: Word[] = []
+  const containing: Word[] = []
 
-  return words.filter((word) => {
-    const form = word.article ? `${word.article} ${word.de}` : word.de
-    return (
-      form.toLocaleLowerCase('de').includes(german) ||
-      word.tr.toLocaleLowerCase('tr').includes(turkish)
-    )
-  })
+  for (const word of words) {
+    const { article, de, plural, tr } = word
+    const forms = [
+      de,
+      article ? `${article} ${de}` : '',
+      plural ?? '',
+      plural ? `die ${plural}` : '',
+      tr,
+    ].map(fold)
+    if (forms.some((form) => form.startsWith(wanted))) starting.push(word)
+    else if (forms.some((form) => form.includes(wanted))) containing.push(word)
+  }
+  return [...starting, ...containing]
+}
+
+/** Lower case without marks. German and Turkish differ only in "I", so it is folded away. */
+function fold(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize('NFD')
+    .replace(/\p{Mn}/gu, '')
+    .replace(/ı/g, 'i')
+    .replace(/ß/g, 'ss')
 }

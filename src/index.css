@@ -508,6 +508,17 @@ main:has(+ .navigation) {
   font-weight: 700;
 }
 
+.word-head {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.word-meaning {
+  font-size: 24px;
+  font-weight: 700;
+}
+
 /* Summary */
 
 .summary-result {
@@ -753,22 +764,31 @@ main:has(+ .navigation) {
 }
 
 .my-words li {
+  border-top: 1px solid var(--border);
+}
+
+.my-words button {
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
+  width: 100%;
   padding: 10px 0;
-  border-top: 1px solid var(--border);
+  border: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
 }
 
-.my-words div {
+.word-text {
   display: flex;
   flex-direction: column;
   font-size: 17px;
   font-weight: 600;
 }
 
-.my-words div > :last-child {
+.word-text > :last-child {
   color: var(--text-muted);
   font-size: 14px;
   font-weight: 400;

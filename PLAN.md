@@ -51,7 +51,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 30: Card study mode](#step-30-card-study-mode)
 - [x] [Step 31: Plural question](#step-31-plural-question)
 - [ ] [Step 32: Verb conjugation](#step-32-verb-conjugation)
-- [ ] [Step 33: Dictionary search](#step-33-dictionary-search)
+- [x] [Step 33: Dictionary search](#step-33-dictionary-search)
 - [ ] [Step 34: Grammar topics](#step-34-grammar-topics)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
@@ -707,7 +707,7 @@ Search all the words of the app, not only the seen ones.
 - The search field of Kelimelerim looks through every word, by the German word or the Turkish meaning, also without umlauts ("hauser" finds "Häuser")
 - Results are grouped into seen words, with their box, and words not seen yet
 - A word opens its own page: article, plural, meaning, example sentence, its set and a button that opens the set
-- A verb result shows its principal parts and opens the conjugation table (Step 32)
+- A verb result shows its principal parts and opens the conjugation table (added with Step 32)
 - A search without a match says the word is not in the app
 - Looking a word up changes no progress and does not count as seen
 

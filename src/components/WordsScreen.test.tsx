@@ -1,10 +1,12 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 import type { ProgressById } from '../logic/session'
 import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
 import { PAGE_SIZE, WordsScreen } from './WordsScreen'
 
 const today = '2026-05-10'
+
+const onOpenSet = vi.fn()
 
 function renderWords(progress: ProgressById, size = 6) {
   render(
@@ -14,6 +16,7 @@ function renderWords(progress: ProgressById, size = 6) {
       today={today}
       focusHeading={false}
       onSettings={() => {}}
+      onOpenSet={onOpenSet}
     />,
   )
 }
@@ -55,14 +58,24 @@ test('filters by how well the words are known', () => {
   expect(getWords()).toEqual(['de-a5tr-a5Öğrenildi'])
 })
 
-test('searches all seen words, whatever the filter', () => {
+test('searches every word, whatever the filter, the seen ones first', () => {
   renderWords(progress)
 
-  search('de-a5')
-  expect(getWords()).toEqual(['de-a5tr-a5Öğrenildi'])
+  search('de-a')
+  expect(getDays()).toEqual(['Gördüklerin', 'Henüz görmediklerin'])
+  expect(getWords().at(-1)).toBe('de-a6tr-a6görmedin')
 
-  search('de-a6')
-  expect(screen.getByText('Aramaya uyan kelime yok.')).toBeInTheDocument()
+  search('xyz')
+  expect(screen.getByText('Uygulamada yok.')).toBeInTheDocument()
+})
+
+test('opens the set of a word', () => {
+  renderWords({ a1: makeProgress() })
+
+  click(/de-a1/)
+  click(/^Seti aç/)
+
+  expect(onOpenSet).toHaveBeenCalledWith('a')
 })
 
 test('shows older words on request', () => {
@@ -91,6 +104,7 @@ test('tags each word with its level once there are two levels', () => {
       today={today}
       focusHeading={false}
       onSettings={() => {}}
+      onOpenSet={onOpenSet}
     />,
   )
 
@@ -101,4 +115,18 @@ test('has no level tag while there is one level', () => {
   renderWords({ a1: makeProgress() })
 
   expect(screen.getByRole('listitem')).not.toHaveTextContent('A1–A2')
+})
+
+test('finds words not seen yet and opens their page without changing anything', () => {
+  renderWords({})
+
+  search('de-a2')
+  expect(screen.getByRole('heading', { name: 'Henüz görmediklerin' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: /de-a2/ }))
+
+  expect(screen.getByRole('heading', { name: /de-a2/ })).toHaveFocus()
+  expect(screen.getByText('Henüz görmedin')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Geri' }))
+  expect(screen.getByRole('button', { name: /de-a2/ })).toHaveFocus()
+  expect(screen.getByRole('searchbox')).toHaveValue('de-a2')
 })

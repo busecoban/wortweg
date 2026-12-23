@@ -229,7 +229,17 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
       )
     }
     if (screen === 'words') {
-      return <WordsScreen {...common} progress={data.progress} today={today} />
+      return (
+        <WordsScreen
+          {...common}
+          progress={data.progress}
+          today={today}
+          onOpenSet={(setId) => {
+            changeScreen('route')
+            setOpenSetId(setId)
+          }}
+        />
+      )
     }
     if (openSet) {
       return (
