@@ -37,17 +37,23 @@ export function questionType(box: Box, pos: PartOfSpeech): QuestionType {
 }
 
 /**
- * The type of a review. From box 3 on, it has a chance of one half to ask for the German word;
- * after a wrong answer it asks the type of that answer again.
+ * The type of a review. From box 3 on, it has a chance of one half to ask for the German word, or
+ * of one third each to ask for the German word or the plural of a noun that has one to ask for.
+ * After a wrong answer it asks the type of that answer again.
  */
 export function reviewType(
   box: Box,
   pos: PartOfSpeech,
   random: () => number,
   retryType?: QuestionType,
+  hasPlural = false,
 ): QuestionType {
   if (box <= 2) return questionType(box, pos)
-  return retryType ?? (random() < 0.5 ? 'reverse' : questionType(box, pos))
+  // A noun can lose its plural question when its data is corrected.
+  if (retryType && (retryType !== 'plural' || hasPlural)) return retryType
+  const roll = random()
+  if (hasPlural && roll < 1 / 3) return 'plural'
+  return roll < (hasPlural ? 2 / 3 : 0.5) ? 'reverse' : questionType(box, pos)
 }
 
 /** Returns the progress after an answer. `null` means the word is asked for the first time. */

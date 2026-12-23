@@ -17,7 +17,7 @@ const VERSION = 1
 export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20]
 const DEFAULT_NEW_PER_DAY = 10
 /** The types that also have a practice mode of their own. */
-const PRACTICE_TYPES = ['meaning', 'article', 'sentence']
+const PRACTICE_TYPES = ['meaning', 'article', 'sentence', 'plural']
 const QUESTION_TYPES = [...PRACTICE_TYPES, 'reverse']
 
 /** Everything the app stores on the device; exported files have the same format. */
@@ -135,6 +135,7 @@ function isWordProgress(value: unknown): value is WordProgress {
     isCount(value.wrongByType.article) &&
     isCount(value.wrongByType.sentence) &&
     (value.wrongByType.reverse === undefined || isCount(value.wrongByType.reverse)) &&
+    (value.wrongByType.plural === undefined || isCount(value.wrongByType.plural)) &&
     (value.firstDay === undefined || isFirstDay(value.firstDay)) &&
     (value.skipCheck === undefined || typeof value.skipCheck === 'boolean')
   )

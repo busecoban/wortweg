@@ -1,5 +1,6 @@
 import type { Article, QuestionType, Word } from '../types'
 import { pickDistractors, shuffle, type Random } from './distractors'
+import { createPluralForms } from './plural'
 
 const ARTICLES: Article[] = ['der', 'die', 'das']
 
@@ -46,6 +47,13 @@ function createOptions(
       label: article,
       correct: article === word.article,
       article,
+    }))
+  }
+
+  if (type === 'plural') {
+    return createPluralForms(word, random).map((form) => ({
+      label: `die ${form}`,
+      correct: form === word.plural,
     }))
   }
 

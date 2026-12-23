@@ -9,6 +9,7 @@ const INSTRUCTIONS: Record<QuestionType, string> = {
   article: 'Artikeli seç',
   sentence: 'Eksik kelimeyi seç',
   reverse: 'Almancasını seç',
+  plural: 'Çoğulunu seç',
 }
 /** Longer words need a smaller font to fit on a phone. */
 const LONG_WORD_LENGTH = 11
@@ -137,7 +138,7 @@ function Prompt({ question: { word, type } }: { question: Question }) {
     <h2 className={size}>
       {type === 'reverse' && word.tr}
       {type === 'article' && <span lang="de">{word.de}</span>}
-      {type === 'meaning' && <WordLabel word={word} />}
+      {(type === 'meaning' || type === 'plural') && <WordLabel word={word} />}
     </h2>
   )
 }

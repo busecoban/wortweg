@@ -11,6 +11,7 @@ const MODE_NAMES: Record<PracticeMode, string> = {
   meaning: 'Anlam',
   article: 'Artikel',
   sentence: 'Cümle',
+  plural: 'Çoğul',
   hard: 'Zorlandıklarım',
 }
 
@@ -27,6 +28,7 @@ const TILES: { mode: PracticeMode; title: ReactNode; unit: string }[] = [
     unit: 'isim',
   },
   { mode: 'sentence', title: 'Cümle', unit: 'kelime' },
+  { mode: 'plural', title: 'Çoğul', unit: 'isim' },
   { mode: 'hard', title: 'Zorlandıklarım', unit: 'kelime' },
 ]
 

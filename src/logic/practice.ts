@@ -1,5 +1,6 @@
 import type { PracticeMode, QuestionType, Vocabulary, Word } from '../types'
 import { shuffle, type Random } from './distractors'
+import { hasPluralQuestion } from './plural'
 import { firstDayTypes } from './scheduler'
 import type { ProgressById } from './session'
 import { isHard } from './stages'
@@ -12,8 +13,8 @@ export interface PracticeCard {
 }
 
 /**
- * The words that can be practised: those asked before, only nouns for article questions, and
- * only the words with mistakes for the hard ones. A set id limits them to that set.
+ * The words that can be practised: those asked before, only nouns for article and plural
+ * questions, and only the words with mistakes for the hard ones. A set id limits them to that set.
  */
 export function getPracticeWords(
   mode: PracticeMode,
@@ -25,6 +26,7 @@ export function getPracticeWords(
     const entry = progress[word.id]
     if (!entry || (setId !== undefined && word.setId !== setId)) return false
     if (mode === 'article') return word.pos === 'noun'
+    if (mode === 'plural') return hasPluralQuestion(word)
     return mode !== 'hard' || isHard(entry)
   })
 }
@@ -48,5 +50,6 @@ export function pickPracticeRound(
 function pickType(mode: PracticeMode, word: Word, random: Random): QuestionType {
   if (mode !== 'mixed' && mode !== 'hard') return mode
   const types: QuestionType[] = ['meaning', ...firstDayTypes(word.pos), 'reverse']
+  if (hasPluralQuestion(word)) types.push('plural')
   return types[Math.floor(random() * types.length)]
 }
