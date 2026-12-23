@@ -31,6 +31,20 @@ describe('createPluralForms', () => {
     expect(forms).toContain('Häuser')
   })
 
+  test.each([
+    ['Wort', 'Wörter', 'Worte'],
+    ['Balkon', 'Balkone', 'Balkons'],
+    ['Freund', 'Freunde', 'Freünd'],
+    ['Boot', 'Boote', 'Boöt'],
+    ['Auto', 'Autos', 'Autoer'],
+  ])('never offers for %s (%s) the form %s', (de, plural, form) => {
+    const forms = [1, 2, 3, 4, 5, 6, 7, 8].flatMap((seed) =>
+      createPluralForms(noun(de, plural), makeRandom(seed)),
+    )
+
+    expect(forms).not.toContain(form)
+  })
+
   test('works for every noun of the app', () => {
     const random = makeRandom()
     const nouns = (words.words as Word[]).filter(hasPluralQuestion)

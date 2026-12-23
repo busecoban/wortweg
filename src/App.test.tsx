@@ -1049,3 +1049,18 @@ test('opens the help page from the settings and returns', () => {
   expect(screen.getByRole('button', { name: 'Nasıl çalışır?' })).toHaveFocus()
   expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
 })
+
+test('a review from box 3 on can ask the plural of a noun', () => {
+  const house = { ...vocabulary.words[0], pos: 'noun' as const, article: 'das' as const }
+  const words = [{ ...house, de: 'Haus', plural: 'Häuser' }, ...vocabulary.words.slice(1)]
+  store({
+    progress: { a1: makeProgress({ box: 3 }) },
+    daily: { date: today, newIntroducedToday: 10 },
+  })
+  vi.spyOn(Math, 'random').mockReturnValue(0.1)
+  render(<App vocabulary={{ ...vocabulary, words }} />)
+
+  click('Başla')
+
+  expect(screen.getByText('Çoğulunu seç')).toBeInTheDocument()
+})

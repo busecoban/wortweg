@@ -125,3 +125,30 @@ describe('pickPracticeRound', () => {
     expect(pick(1)).not.toEqual(pick(2))
   })
 })
+
+describe('plural questions in practice', () => {
+  const vocabulary = {
+    sets: [],
+    words: [
+      makeWord('house', { pos: 'noun', article: 'das', de: 'Haus', plural: 'Häuser' }),
+      makeWord('window', { pos: 'noun', article: 'das', de: 'Fenster', plural: 'Fenster' }),
+      makeWord('go'),
+    ],
+  }
+  const progress: ProgressById = Object.fromEntries(
+    vocabulary.words.map((word) => [word.id, makeProgress({ wrongCount: 1 })]),
+  )
+
+  test('the plural round takes only nouns with a plural to ask for', () => {
+    expect(getIds(getPracticeWords('plural', vocabulary, progress))).toEqual(['house'])
+  })
+
+  test.each(['mixed', 'hard'] as const)('a %s round asks the plural of those only', (mode) => {
+    const cards = Array.from({ length: 20 }, (_, seed) =>
+      pickPracticeRound(mode, vocabulary, progress, makeRandom(seed + 1)),
+    ).flat()
+
+    const asked = cards.filter(({ type }) => type === 'plural')
+    expect(new Set(getCardIds(asked))).toEqual(new Set(['house']))
+  })
+})
