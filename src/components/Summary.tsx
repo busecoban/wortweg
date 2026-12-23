@@ -17,6 +17,8 @@ interface SummaryProps {
   onClose: () => void
   /** Shown above the summary. */
   notice?: ReactNode
+  /** Shown between the result and the word list. */
+  children?: ReactNode
   /** Adds a button that starts another round. */
   onRestart?: () => void
 }
@@ -29,6 +31,7 @@ export function Summary({
   onClose,
   notice,
   onRestart,
+  children,
 }: SummaryProps) {
   const heading = useRef<HTMLHeadingElement>(null)
   // Moves the focus, and the scroll position, from the last question to the top.
@@ -52,6 +55,8 @@ export function Summary({
         segments={results.map(({ correct }) => (correct ? 'correct' : 'wrong'))}
         label={`${correctCount} doğru, ${results.length - correctCount} yanlış`}
       />
+
+      {children}
 
       {listWords.length > 0 && (
         <section className="panel">

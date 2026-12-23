@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import type { Question, QuestionOption } from '../logic/question'
+import { speakGerman } from '../speech'
 import type { QuestionType } from '../types'
 import { CheckIcon, CrossIcon, RepeatIcon } from './icons'
 import { ArticleLabel, WordLabel } from './WordLabel'
@@ -8,6 +9,7 @@ const INSTRUCTIONS: Record<QuestionType, string> = {
   meaning: 'Anlamını seç',
   article: 'Artikeli seç',
   sentence: 'Eksik kelimeyi seç',
+  reverse: 'Almancasını seç',
 }
 /** Longer words need a smaller font to fit on a phone. */
 const LONG_WORD_LENGTH = 11
@@ -20,6 +22,10 @@ interface QuestionCardProps {
   isNew?: boolean
   /** Offers to skip a new word after a correct answer. The next card follows at once. */
   onSkip?: () => void
+  /** Pronounces the German word. */
+  readAloud?: boolean
+  /** A wrong answer brings the same type of question back tomorrow. */
+  keepsType?: boolean
   onAnswer: (correct: boolean) => void
   onNext: () => void
 }
@@ -30,6 +36,8 @@ export function QuestionCard({
   isPractice = false,
   isNew = false,
   onSkip,
+  readAloud = false,
+  keepsType = false,
   onAnswer,
   onNext,
 }: QuestionCardProps) {
@@ -44,6 +52,12 @@ export function QuestionCard({
   useEffect(() => {
     if (selected) nextButton.current?.focus({ preventScroll: true })
   }, [selected])
+
+  // Only the meaning question shows its word; the others would give their answer away.
+  const canSpeak = type === 'meaning' || selected !== null
+  useEffect(() => {
+    if (readAloud && canSpeak) speakGerman(word.article ? `${word.article} ${word.de}` : word.de)
+  }, [readAloud, canSpeak, word])
 
   function select(option: QuestionOption) {
     setSelected(option)
@@ -69,7 +83,7 @@ export function QuestionCard({
             onClick={() => select(option)}
           >
             <span lang={type === 'meaning' ? undefined : 'de'}>
-              {option.article ? <ArticleLabel article={option.article} /> : option.label}
+              <OptionText option={option} />
             </span>{' '}
             {selected && option.correct && <CheckIcon label="Doğru cevap" />}
             {selected === option && !option.correct && <CrossIcon label="Senin cevabın" />}
@@ -92,7 +106,7 @@ export function QuestionCard({
             {!selected.correct && !isPractice && (
               <p className="repeat-note">
                 <RepeatIcon />
-                Yarın tekrar gelecek
+                {keepsType ? 'Yarın aynı soru tipiyle tekrar gelecek' : 'Yarın tekrar gelecek'}
               </p>
             )}
           </>
@@ -127,12 +141,20 @@ function Prompt({ question: { word, type } }: { question: Question }) {
     )
   }
 
-  const size = word.de.length >= LONG_WORD_LENGTH ? 'prompt-word prompt-word-long' : 'prompt-word'
+  const text = type === 'reverse' ? word.tr : word.de
+  const size = text.length >= LONG_WORD_LENGTH ? 'prompt-word prompt-word-long' : 'prompt-word'
   return (
     <h2 className={size}>
-      {type === 'article' ? <span lang="de">{word.de}</span> : <WordLabel word={word} />}
+      {type === 'reverse' && word.tr}
+      {type === 'article' && <span lang="de">{word.de}</span>}
+      {type === 'meaning' && <WordLabel word={word} />}
     </h2>
   )
+}
+
+function OptionText({ option }: { option: QuestionOption }) {
+  if (option.article) return <ArticleLabel article={option.article} />
+  return option.word ? <WordLabel word={option.word} /> : option.label
 }
 
 function getOptionState(option: QuestionOption, selected: QuestionOption | null): string {

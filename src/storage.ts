@@ -16,7 +16,9 @@ const VERSION = 1
 
 export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20]
 const DEFAULT_NEW_PER_DAY = 10
-const QUESTION_TYPES = ['meaning', 'article', 'sentence']
+/** The types that also have a practice mode of their own. */
+const PRACTICE_TYPES = ['meaning', 'article', 'sentence']
+const QUESTION_TYPES = [...PRACTICE_TYPES, 'reverse']
 
 /** Everything the app stores on the device; exported files have the same format. */
 export interface StoredData {
@@ -25,6 +27,8 @@ export interface StoredData {
   settings: Settings
   daily: DailyState
   lastPractice?: PracticeResult
+  /** The days with an answer in a session or with a finished practice round. */
+  studiedDays?: LocalDate[]
 }
 
 /** Data of a fresh start: no progress, default settings. */
@@ -104,11 +108,14 @@ function isStoredData(value: unknown): value is StoredData {
     NEW_PER_DAY_OPTIONS.includes(value.settings.newPerDay as number) &&
     (value.settings.onboardingSeen === undefined ||
       typeof value.settings.onboardingSeen === 'boolean') &&
+    (value.settings.readAloud === undefined || typeof value.settings.readAloud === 'boolean') &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&
     (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean') &&
-    (value.lastPractice === undefined || isPracticeResult(value.lastPractice))
+    (value.lastPractice === undefined || isPracticeResult(value.lastPractice)) &&
+    (value.studiedDays === undefined ||
+      (Array.isArray(value.studiedDays) && value.studiedDays.every(isLocalDate)))
   )
 }
 
@@ -118,6 +125,7 @@ function isWordProgress(value: unknown): value is WordProgress {
     [1, 2, 3, 4, 5].includes(value.box as number) &&
     isLocalDate(value.dueDate) &&
     isLocalDate(value.lastSeen) &&
+    (value.retryType === undefined || QUESTION_TYPES.includes(value.retryType as string)) &&
     typeof value.lapsed === 'boolean' &&
     typeof value.learned === 'boolean' &&
     isCount(value.wrongCount) &&
@@ -125,6 +133,7 @@ function isWordProgress(value: unknown): value is WordProgress {
     isCount(value.wrongByType.meaning) &&
     isCount(value.wrongByType.article) &&
     isCount(value.wrongByType.sentence) &&
+    (value.wrongByType.reverse === undefined || isCount(value.wrongByType.reverse)) &&
     (value.firstDay === undefined || isFirstDay(value.firstDay)) &&
     (value.skipCheck === undefined || typeof value.skipCheck === 'boolean')
   )
@@ -142,7 +151,7 @@ function isFirstDay(value: unknown): boolean {
 function isPracticeResult(value: unknown): boolean {
   return (
     isRecord(value) &&
-    [...QUESTION_TYPES, 'mixed', 'hard'].includes(value.mode as string) &&
+    [...PRACTICE_TYPES, 'mixed', 'hard'].includes(value.mode as string) &&
     (value.setId === undefined || typeof value.setId === 'string') &&
     isLocalDate(value.date) &&
     isCount(value.correct) &&

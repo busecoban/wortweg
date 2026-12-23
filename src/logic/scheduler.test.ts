@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 import type { Box, PartOfSpeech, QuestionType, WordProgress } from '../types'
-import { questionType, schedule, skip } from './scheduler'
+import { questionType, reviewType, schedule, skip } from './scheduler'
 import { makeProgress } from './testData'
 
 const TODAY = '2026-05-10'
@@ -247,4 +247,63 @@ test('does not change the given progress', () => {
   answer(progress, false)
 
   expect(progress).toEqual(copy)
+})
+
+describe('reviewType', () => {
+  test.each<[Box, PartOfSpeech, QuestionType]>([
+    [1, 'noun', 'meaning'],
+    [2, 'verb', 'meaning'],
+    [3, 'noun', 'reverse'],
+    [5, 'verb', 'reverse'],
+  ])('asks box %i (%s) with a %s question when the draw is low', (box, pos, type) => {
+    expect(reviewType(box, pos, () => 0)).toBe(type)
+  })
+
+  test('keeps the type of the box when the draw is high', () => {
+    expect(reviewType(3, 'noun', () => 0.9)).toBe('article')
+    expect(reviewType(4, 'noun', () => 0.9)).toBe('sentence')
+  })
+})
+
+describe('wrong reverse answers', () => {
+  test('are counted for stored progress that has no count for them', () => {
+    const before = makeProgress({ box: 3 })
+
+    const after = schedule(before, { pos: 'noun', correct: false, today: '2026-05-10', type: 'reverse' })
+
+    expect(after).toMatchObject({ box: 3, dueDate: '2026-05-11', wrongCount: 1 })
+    expect(after.wrongByType).toEqual({ meaning: 0, article: 0, sentence: 0, reverse: 1 })
+  })
+})
+
+describe('the review after a wrong answer', () => {
+  const wrong = { pos: 'noun', correct: false, today: '2026-05-10' } as const
+
+  test('asks the same type again from box 3 on, until it is answered correctly', () => {
+    const missed = schedule(makeProgress({ box: 4 }), { ...wrong, type: 'reverse' })
+
+    expect(missed.retryType).toBe('reverse')
+    expect(reviewType(missed.box, 'noun', () => 0.9, missed.retryType)).toBe('reverse')
+    const known = schedule(missed, { ...wrong, correct: true, today: '2026-05-11' })
+    expect(known).not.toHaveProperty('retryType')
+  })
+
+  test('keeps the type of the box when that was asked, even when the draw is low', () => {
+    const missed = schedule(makeProgress({ box: 3 }), { ...wrong, type: 'article' })
+
+    expect(reviewType(missed.box, 'noun', () => 0, missed.retryType)).toBe('article')
+  })
+
+  test('counts an answer without a type under the stored one', () => {
+    const after = schedule(makeProgress({ box: 3, retryType: 'reverse' }), wrong)
+
+    expect(after.wrongByType.reverse).toBe(1)
+  })
+
+  test('asks the meaning in boxes 1 and 2', () => {
+    const skipped = schedule(makeProgress({ box: 4, skipCheck: true }), { ...wrong, type: 'reverse' })
+
+    expect(skipped).not.toHaveProperty('retryType')
+    expect(reviewType(2, 'noun', () => 0, 'article')).toBe('meaning')
+  })
 })

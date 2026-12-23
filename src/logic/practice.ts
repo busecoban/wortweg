@@ -47,6 +47,6 @@ export function pickPracticeRound(
 
 function pickType(mode: PracticeMode, word: Word, random: Random): QuestionType {
   if (mode !== 'mixed' && mode !== 'hard') return mode
-  const types: QuestionType[] = ['meaning', ...firstDayTypes(word.pos)]
+  const types: QuestionType[] = ['meaning', ...firstDayTypes(word.pos), 'reverse']
   return types[Math.floor(random() * types.length)]
 }

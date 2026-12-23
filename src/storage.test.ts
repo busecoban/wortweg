@@ -171,6 +171,7 @@ describe('optional fields', () => {
         a2: makeProgress({ box: 4, skipCheck: true }),
       },
       lastPractice: { mode: 'mixed', setId: 'a', date: TODAY, correct: 7, total: 10 },
+      studiedDays: [TODAY],
     })
 
     expect(parseData(serializeData(data), TODAY)).toEqual(data)
@@ -178,8 +179,16 @@ describe('optional fields', () => {
 
   test.each<[string, object]>([
     ['question type', { progress: { a1: { ...makeProgress(), firstDay: { types: ['x'] } } } }],
+    ['retry type', { progress: { a1: { ...makeProgress(), retryType: 'x' } } }],
     ['skip flag', { progress: { a1: { ...makeProgress(), skipCheck: 'yes' } } }],
     ['practice mode', { lastPractice: { mode: 'x', date: TODAY, correct: 1, total: 1 } }],
+    ['studied day', { studiedDays: ['2026-02-30'] }],
+    [
+      'count of reverse mistakes',
+      { progress: { a1: makeProgress({ wrongByType: { meaning: 0, article: 0, sentence: 0, reverse: -1 } }) } },
+    ],
+    ['read-aloud setting', { settings: { newPerDay: 10, readAloud: 'yes' } }],
+    ['list of studied days', { studiedDays: '2026-05-10' }],
   ])('rejects an unknown %s', (_, changes) => {
     expect(parseData(JSON.stringify({ ...makeData(), ...changes }), TODAY)).toBeNull()
   })

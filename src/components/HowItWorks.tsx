@@ -8,7 +8,7 @@ const STAGES = [
   ['Öğreniliyor', 'Kutu 1 ve 2. Türkçe anlamını seçersin.'],
   [
     'İyi bilinen',
-    'Kutu 3, 4 ve 5. Artık artikeli ya da cümledeki boşluk sorulur.',
+    'Kutu 3, 4 ve 5. Artık artikeli, cümledeki boşluk ya da Türkçesinden Almancası sorulur.',
   ],
   ['Öğrenildi', 'Bütün tekrarları geçti. Artık yalnızca pratikte çıkabilir.'],
 ]

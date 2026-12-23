@@ -1,4 +1,5 @@
 import { describe, expect, test } from 'vitest'
+import type { Article, Word } from '../types'
 import { createQuestion } from './question'
 import { makeRandom, makeWord } from './testData'
 
@@ -51,4 +52,29 @@ describe('createQuestion', () => {
       expect(new Set(positions)).toEqual(new Set([0, 1, 2]))
     },
   )
+})
+
+describe('reverse questions', () => {
+  const noun = (id: string, article: Article, changes: Partial<Word> = {}) =>
+    makeWord(id, { pos: 'noun', article, ...changes })
+  const answer = noun('treppe', 'die')
+  const words = [
+    answer,
+    noun('tuer', 'die'),
+    noun('wand', 'die'),
+    noun('lampe', 'die'),
+    noun('keller', 'der'),
+    noun('stufe', 'das', { tr: answer.tr }),
+  ]
+
+  test.each([1, 2, 3, 4, 5, 6])('offer German words with mixed articles (seed %i)', (seed) => {
+    const { options } = createQuestion(answer, 'reverse', words, makeRandom(seed))
+
+    expect(options.filter((option) => option.correct).map((option) => option.label)).toEqual([
+      'de-treppe',
+    ])
+    expect(options.map((option) => option.word?.article)).toContain('der')
+    // Same meaning as the answer, so it would be a second correct option.
+    expect(options.map((option) => option.label)).not.toContain('de-stufe')
+  })
 })

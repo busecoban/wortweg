@@ -25,7 +25,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Release**
 - [x] [Step 11: Offline support](#step-11-offline-support)
 - [x] [Step 12: Complete vocabulary](#step-12-complete-vocabulary)
-- [x] [Step 13: Documentation and release](#step-13-documentation-and-release)
+- [x] [Step 13: Introduction, documentation and release](#step-13-introduction-documentation-and-release)
 
 **Extensions**
 - [x] [Step 14: Practice modes](#step-14-practice-modes)
@@ -41,14 +41,21 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
-- [ ] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
+- [x] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
 - [ ] [Step 24: Placement test](#step-24-placement-test)
-- [ ] [Step 25: Reverse question](#step-25-reverse-question)
-- [ ] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
+- [x] [Step 25: Reverse question](#step-25-reverse-question)
+- [x] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
+- [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
 
-Steps are completed in order. The exception is step 12, which can run alongside steps 5–11 once step 4 is done.
+Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
+
+| Step | Needs |
+| --- | --- |
+| 21 | 19 and 20 |
+| 24 | 21 |
+| 28 | 20, 23 and 24, because it groups their settings |
 
 ## Development workflow
 
@@ -68,8 +75,13 @@ Related steps share a branch and are merged together in one pull request:
 | `ui` | 8–10 |
 | `release` | 11–13 |
 | `practice` | 14 |
+| `today-screen` | 15–16 |
+| `reset-progress` | 17 |
+| `bottom-bar-a1-words` | 18, 22 |
 
 CI runs on every push. Changes reach `main` through a pull request with a passing CI run. Merging to `main` triggers a production deployment, so every merge must be releasable.
+
+A merge into `main` is treated as a release. Changes, including small ones such as plan updates, are committed and pushed to a shared working branch without a pull request each; the pull request is opened when they add up to a release.
 
 ## Design decisions
 
@@ -452,7 +464,7 @@ Collect the B1 words that the app does not have yet, with their articles, plural
 
 **Scope**
 - A local working list in the ignored `source/` directory, without the words already in `words.json`
-- A report of the entries that need a manual decision, such as a second meaning of an A2 word
+- A report of the entries that need a manual decision, such as a second meaning of an A1–A2 word
 
 **Acceptance criteria**
 - The working list is complete, and a random sample has been checked.
@@ -476,7 +488,7 @@ Let the app tell A1–A2 and B1 sets apart, before any B1 content exists.
 - Validation of `level`, route tabs, the one-time screen, new words cross from the last A1–A2 set into the first B1 set
 
 **Acceptance criteria**
-- Ids and stored progress of A2 words are unchanged.
+- Ids and stored progress of A1–A2 words are unchanged.
 
 ### Step 21: B1 content
 
@@ -512,7 +524,7 @@ A setting that pronounces the German word when its question opens.
 
 **Scope**
 - The speech synthesis of the device, so that it works offline and adds no audio files; nothing is read where no German voice exists
-- A switch in the settings, stored with the other settings and in the backup file
+- A switch in the settings, off at first, stored with the other settings and in the backup file
 - A question must not give its answer away: the article and sentence questions speak only after the answer
 
 **Tests**
@@ -544,6 +556,7 @@ The other direction of the meaning question: the Turkish meaning is shown, and t
 **Scope**
 - A fourth question type with the same three options and feedback as the others; German nouns are shown with their article
 - Asked from box 3 on, mixed with the article and sentence questions; boxes 1 and 2 do not change
+- From box 3 on, a wrongly answered question comes back with the same type
 - Options have the same part of speech as the answer, from the same set where possible, with mixed articles
 - Mixed practice includes it, without a tile of its own
 - Distractors never share the meaning of the answer
@@ -559,7 +572,7 @@ The other direction of the meaning question: the Turkish meaning is shown, and t
 The first part of the "Yol" proposal: progress that is shown without points and without anything that can be lost.
 
 **Scope**
-- Store the days on which the user studied, also in the backup file
+- Store the days on which the user studied (an answer in a session or a finished practice round), also in the backup file
 - A "Bu hafta" panel on Bugün with a goal of 5 days a week; a new week starts on Monday and a missed day resets nothing
 
 **Tests**
@@ -592,6 +605,26 @@ The first part of the "Yol" proposal: progress that is shown without points and 
 
 **Acceptance criteria**
 - Stored data from earlier versions loads unchanged.
+
+### Step 29: Optional Google sign-in
+
+Keep progress across devices with Firebase, without requiring an account.
+
+**Scope**
+- Sign-in with Google is optional; without it the app works as it does today, and it keeps working offline in both cases
+- The progress of a signed-in user syncs when the device is online; `localStorage` stays the copy the app reads
+- A signed-in user can sign out and can delete the account together with the stored data
+- A privacy text says what is stored and where
+- The content security policy allows only the hosts that sign-in and sync need
+- When a device and the account both have progress at sign-in, the app asks which one to keep, showing the number of words and the last day studied of each; the two are not merged. If only one has progress, it is used without a question
+
+**Tests**
+- Choosing the device or the account when both have progress, no question when only one has, use without an account, account deletion
+- Security rules: a user can read and write only their own data
+
+**Acceptance criteria**
+- A user who does not sign in sends no data anywhere.
+- Sign-in works in the app installed on an iPhone, tested on a real device.
 
 ## Later
 

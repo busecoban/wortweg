@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
 import { createQuestion, type Question } from '../logic/question'
-import { getOpenTypes, questionType } from '../logic/scheduler'
+import { getOpenTypes, reviewType } from '../logic/scheduler'
 import { countQuestions, getFollowUps, pickSession, type ProgressById } from '../logic/session'
 import type { StoredData } from '../storage'
 import type { LocalDate, QuestionType, Vocabulary, Word, WordProgress } from '../types'
@@ -9,6 +9,7 @@ import { QuestionCard } from './QuestionCard'
 import { SessionHeader } from './SessionHeader'
 import { SkipNotice } from './SkipNotice'
 import { Summary, type Result } from './Summary'
+import { WeekPanel } from './WeekPanel'
 
 interface SessionScreenProps {
   vocabulary: Vocabulary
@@ -26,6 +27,7 @@ interface SessionScreenProps {
 interface Card {
   question: Question
   isNew: boolean
+  keepsType: boolean
 }
 
 /**
@@ -81,10 +83,12 @@ export function SessionScreen({
 
   function createCard(word: Word, entry: WordProgress | undefined): Card {
     const openType = entry && getOpenTypes(entry, today)[0]
-    const type = openType ?? questionType(entry?.box ?? 1, word.pos)
+    const type = openType ?? reviewType(entry?.box ?? 1, word.pos, Math.random, entry?.retryType)
     return {
       question: createQuestion(word, type, vocabulary.words, Math.random),
       isNew: !entry,
+      // The check of a skipped word goes back to box 1, where only the meaning is asked.
+      keepsType: entry !== undefined && entry.box >= 3 && !entry.skipCheck,
     }
   }
 
@@ -123,7 +127,9 @@ export function SessionScreen({
         listWords={wordsForTomorrow}
         onClose={onClose}
         notice={skipNotice}
-      />
+      >
+        {!extraWords && <WeekPanel studiedDays={data.studiedDays} today={today} />}
+      </Summary>
     )
   }
 
@@ -144,6 +150,8 @@ export function SessionScreen({
         key={cardNumber}
         question={card.question}
         isNew={card.isNew}
+        keepsType={card.keepsType}
+        readAloud={data.settings.readAloud}
         onSkip={card.isNew ? () => skipWord(word) : undefined}
         onAnswer={(correct) => {
           setResults([...results, { word, correct }])

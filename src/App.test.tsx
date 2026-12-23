@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
 import { makeProgress, makeVocabulary } from './logic/testData'
 import { useAppUpdate } from './useAppUpdate'
+import { stubSpeech } from './speechStub'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
 
 vi.mock('./useAppUpdate', () => ({ useAppUpdate: vi.fn() }))
@@ -89,6 +90,26 @@ describe('home screen', () => {
 
     expect(Number(count)).toBeGreaterThan(1)
     expect(screen.getByRole('button', { name: 'Bugün' })).toHaveTextContent(`${count}Bugün`)
+  })
+
+  test('counts a day towards the weekly goal once a card is answered', () => {
+    store({
+      progress: { a1: makeProgress() },
+      daily: { date: today, newIntroducedToday: 10 },
+    })
+    renderApp()
+    const week = () => screen.getByRole('heading', { name: 'Bu hafta' }).closest('section')!
+
+    expect(week()).toHaveTextContent('0 / 5 gün')
+    click('Başla')
+    answer(true)
+    click('Devam')
+    expect(week()).toHaveTextContent('1 / 5 gün')
+    click('Tamam')
+
+    expect(week()).toHaveTextContent('1 / 5 gün')
+    expect(week()).toHaveTextContent('Pazar: çalışıldı')
+    expect(loadData(today).studiedDays).toEqual([today])
   })
 
   test('counts the questions of the new words with all their types', () => {
@@ -236,6 +257,32 @@ describe('settings', () => {
     fireEvent(window, new StorageEvent('storage'))
     click('Geri')
     expect(getCount('yeni kelime')).toBe('2')
+  })
+
+  test('switches reading aloud on and uses it in a session', () => {
+    const speech = stubSpeech()
+    renderApp()
+    click('Ayarlar')
+
+    fireEvent.click(screen.getByRole('switch', { name: /Kelimeyi sesli oku/ }))
+    expect(loadData(today).settings.readAloud).toBe(true)
+    click('Geri')
+    click('Başla')
+
+    expect(speech.spoken()).toEqual(['de-a1'])
+  })
+
+  test('reads aloud in a practice round too', () => {
+    const speech = stubSpeech()
+    store({
+      settings: { newPerDay: 10, onboardingSeen: true, readAloud: true },
+      progress: { a1: makeProgress() },
+    })
+    renderApp()
+    click('Pratik')
+    fireEvent.click(screen.getByRole('button', { name: /^Anlam/ }))
+
+    expect(speech.spoken()).toEqual(['de-a1'])
   })
 
   describe('import', () => {
@@ -399,7 +446,8 @@ describe('session', () => {
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toHaveFocus()
     expect(screen.getByText('/ 4 doğru').parentElement).toHaveTextContent('3 / 4 doğru')
     expect(screen.getByText('Yarın tekrar gelecek 1 kelime')).toBeInTheDocument()
-    expect(screen.getByRole('listitem')).toHaveTextContent('de-a2tr-a2')
+    const words = screen.getByRole('heading', { name: /^Yarın tekrar gelecek/ }).closest('section')!
+    expect(within(words).getByRole('listitem')).toHaveTextContent('de-a2tr-a2')
 
     const { progress, daily } = loadData(today)
     expect(progress).toMatchObject({
@@ -509,6 +557,8 @@ describe('session', () => {
     const words = [{ ...noun, pos: 'noun' as const, article: 'das' as const }, verb, ...others]
     const progress = { a1: makeProgress({ box: 3 }), a2: makeProgress({ box: 3 }) }
     store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    // A high draw keeps the type of the box instead of a reverse question.
+    vi.spyOn(Math, 'random').mockReturnValue(0.9)
     render(<App vocabulary={{ ...vocabulary, words }} />)
     click('Başla')
 
@@ -518,6 +568,47 @@ describe('session', () => {
 
     click('Devam')
     expect(screen.getByText('Eksik kelimeyi seç')).toBeInTheDocument()
+  })
+
+  test('asks a word of box 3 for its German form and saves the wrong answer', () => {
+    store({ progress: { a1: makeProgress({ box: 3 }) }, daily: { date: today, newIntroducedToday: 10 } })
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    renderApp()
+    click('Başla')
+
+    expect(screen.getByRole('heading', { name: 'tr-a1' })).toBeInTheDocument()
+    const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
+    fireEvent.click(options.find((button) => button.textContent.trim() !== 'de-a1')!)
+
+    expect(loadData(today).progress.a1).toMatchObject({
+      box: 3,
+      retryType: 'reverse',
+      wrongByType: { reverse: 1 },
+    })
+    expect(screen.getByText('Yarın aynı soru tipiyle tekrar gelecek')).toBeInTheDocument()
+  })
+
+  test('asks the type of the last wrong answer again', () => {
+    const progress = { a1: makeProgress({ box: 3, retryType: 'reverse' as const }) }
+    store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    // Without the stored type, a high draw would give the sentence question.
+    vi.spyOn(Math, 'random').mockReturnValue(0.9)
+    renderApp()
+    click('Başla')
+
+    expect(screen.getByText('Almancasını seç')).toBeInTheDocument()
+  })
+
+  test('does not promise the same type after a wrong check of a skipped word', () => {
+    const progress = { a1: makeProgress({ box: 4, skipCheck: true }) }
+    store({ progress, daily: { date: today, newIntroducedToday: 10 } })
+    vi.spyOn(Math, 'random').mockReturnValue(0)
+    renderApp()
+    click('Başla')
+    const options = within(screen.getByRole('region', { name: 'Soru' })).getAllByRole('button')
+    fireEvent.click(options.find((button) => button.textContent.trim() !== 'de-a1')!)
+
+    expect(screen.getByText('Yarın tekrar gelecek')).toBeInTheDocument()
   })
 
   test('asks the browser to keep the data when it starts', () => {
@@ -586,6 +677,8 @@ describe('session', () => {
 
     expect(screen.getByRole('heading', { name: 'Bugün bitti' })).toBeInTheDocument()
     expect(loadData(today).progress.a2.lastSeen).toBe(today)
+    // The answer after midnight still counts for the day the session started.
+    expect(loadData(today).studiedDays).toEqual([today])
   })
 
   test('keeps the day when another tab saves after midnight', () => {
@@ -712,6 +805,7 @@ describe('new words of a set', () => {
 
     expect(screen.getByRole('heading', { name: 'b' })).toBeInTheDocument()
     expect(loadData(today).lastPractice).toMatchObject({ mode: 'mixed', setId: 'b', total: 1 })
+    expect(loadData(today).studiedDays).toEqual([today])
   })
 })
 

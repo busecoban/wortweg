@@ -1,6 +1,7 @@
 export type Article = 'der' | 'die' | 'das'
 export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'other'
-export type QuestionType = 'meaning' | 'article' | 'sentence'
+/** `reverse` shows the meaning and asks for the German word. */
+export type QuestionType = 'meaning' | 'article' | 'sentence' | 'reverse'
 export type Box = 1 | 2 | 3 | 4 | 5
 
 /** A local calendar day in `YYYY-MM-DD` format. */
@@ -45,8 +46,11 @@ export interface WordProgress {
   lapsed: boolean
   learned: boolean
   wrongCount: number
-  wrongByType: Record<QuestionType, number>
+  /** Data from earlier versions has no count for reverse questions. */
+  wrongByType: Record<Exclude<QuestionType, 'reverse'>, number> & { reverse?: number }
   lastSeen: LocalDate
+  /** Set by a wrong answer from box 3 on: the next review asks this type again. */
+  retryType?: QuestionType
   /** Set on the first day of a new word, until it was asked with all its question types. */
   firstDay?: FirstDay
   /** The word was skipped as already known; a wrong answer at the check moves it to box 1. */
@@ -60,7 +64,8 @@ export interface FirstDay {
   extra?: boolean
 }
 
-export type PracticeMode = QuestionType | 'mixed' | 'hard'
+/** Reverse questions have no mode of their own; mixed and hard rounds include them. */
+export type PracticeMode = Exclude<QuestionType, 'reverse'> | 'mixed' | 'hard'
 
 /** The result of the last finished practice round. */
 export interface PracticeResult {
@@ -76,6 +81,8 @@ export interface Settings {
   newPerDay: number
   /** Missing until the introduction of the first launch was finished or skipped. */
   onboardingSeen?: boolean
+  /** The German word is pronounced with the voice of the device. */
+  readAloud?: boolean
 }
 
 export interface DailyState {

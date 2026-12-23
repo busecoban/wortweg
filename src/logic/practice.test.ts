@@ -75,10 +75,12 @@ describe('question types of a round', () => {
   )
 
   test.each(['mixed', 'hard'] as const)('a %s round mixes them, articles for nouns only', (mode) => {
-    const cards = pickPracticeRound(mode, vocabulary, progress, makeRandom())
+    const cards = [1, 2, 3].flatMap((seed) =>
+      pickPracticeRound(mode, vocabulary, progress, makeRandom(seed)),
+    )
 
     expect(new Set(cards.map(({ type }) => type))).toEqual(
-      new Set(['meaning', 'article', 'sentence']),
+      new Set(['meaning', 'article', 'sentence', 'reverse']),
     )
     expect(cards.filter(({ word, type }) => type === 'article' && word.pos !== 'noun')).toEqual([])
   })

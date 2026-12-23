@@ -1,8 +1,9 @@
 import { fireEvent, render, screen } from '@testing-library/react'
-import { describe, expect, test, vi } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 import { createQuestion } from '../logic/question'
 import { makeRandom, makeWord } from '../logic/testData'
 import type { QuestionType } from '../types'
+import { stubSpeech } from '../speechStub'
 import { QuestionCard } from './QuestionCard'
 
 const house = makeWord('haus', {
@@ -132,5 +133,72 @@ describe('answer', () => {
     expect(nextButton).toHaveFocus()
     fireEvent.click(nextButton)
     expect(onNext).toHaveBeenCalledOnce()
+  })
+})
+
+describe('reading aloud', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  const renderCard = (type: QuestionType, readAloud: boolean) =>
+    render(
+      <QuestionCard
+        question={createQuestion(house, type, words, makeRandom())}
+        readAloud={readAloud}
+        onAnswer={vi.fn()}
+        onNext={vi.fn()}
+      />,
+    )
+  const answerAny = () => fireEvent.click(screen.getAllByRole('button')[0])
+
+  test('speaks the word of a meaning question when it opens', () => {
+    const speech = stubSpeech()
+
+    renderCard('meaning', true)
+
+    expect(speech.spoken()).toEqual(['das Haus'])
+  })
+
+  test.each<QuestionType>(['article', 'sentence'])(
+    'speaks only after the answer of a %s question',
+    (type) => {
+      const speech = stubSpeech()
+
+      renderCard(type, true)
+      expect(speech.spoken()).toEqual([])
+      answerAny()
+
+      expect(speech.spoken()).toEqual(['das Haus'])
+    },
+  )
+
+  test('stays silent when the setting is off', () => {
+    const speech = stubSpeech()
+
+    renderCard('meaning', false)
+    answerAny()
+
+    expect(speech.spoken()).toEqual([])
+  })
+})
+
+describe('a reverse question', () => {
+  afterEach(() => vi.unstubAllGlobals())
+
+  test('shows the meaning, German options with articles and speaks only after the answer', () => {
+    const speech = stubSpeech()
+    render(
+      <QuestionCard
+        question={createQuestion(house, 'reverse', words, makeRandom())}
+        readAloud
+        onAnswer={vi.fn()}
+        onNext={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('heading', { name: house.tr })).toBeInTheDocument()
+    expect(speech.spoken()).toEqual([])
+    fireEvent.click(screen.getByRole('button', { name: 'das Haus' }))
+
+    expect(speech.spoken()).toEqual(['das Haus'])
   })
 })
