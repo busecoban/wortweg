@@ -61,6 +61,7 @@ export function SettingsScreen({
     lastPage.current = page
   }, [page])
 
+  const isSynced = accountState?.email !== undefined
   const closePage = () => setPage(null)
   if (page === 'help') return <HowItWorks onClose={closePage} />
   if (page === 'privacy') return <Privacy onClose={closePage} />
@@ -137,7 +138,7 @@ export function SettingsScreen({
         </label>
       </section>
 
-      <Backup data={data} today={today} onImport={onChange} />
+      <Backup data={data} today={today} onImport={onChange} isSynced={isSynced} />
 
       <section className="panel">
         <h2 className="settings-title">Artikel renkleri</h2>
@@ -151,7 +152,7 @@ export function SettingsScreen({
         </ul>
       </section>
 
-      <ResetProgress onReset={onReset} />
+      <ResetProgress onReset={onReset} isSynced={isSynced} />
 
       <section className="panel settings-panel">
         <h2 className="settings-title">Yardım</h2>

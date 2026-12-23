@@ -44,6 +44,8 @@ for (const header of [
 }
 
 const serviceWorker = read('sw.js')
+// Sign-in pages must come from the network, not from the cached app.
+assert.ok(serviceWorker.includes('denylist:[/^\\/__\\//]'), 'Sign-in pages are served from the cache')
 const assets = readdirSync(join(DIST, 'assets')).map((file) => `assets/${file}`)
 const code = assets.filter((file) => /\.(js|css)$/.test(file))
 const fonts = assets.filter((file) => /-latin-(ext-)?wght-/.test(file))

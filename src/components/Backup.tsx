@@ -8,10 +8,12 @@ interface BackupProps {
   today: LocalDate
   /** Returns whether the imported data was saved. */
   onImport: (data: StoredData) => boolean
+  /** A signed-in user's import reaches the account and the other devices. */
+  isSynced?: boolean
 }
 
 /** Export of the stored data to a file, and import that asks before it replaces anything. */
-export function Backup({ data, today, onImport }: BackupProps) {
+export function Backup({ data, today, onImport, isSynced }: BackupProps) {
   const [imported, setImported] = useState<StoredData | null>(null)
   const [message, setMessage] = useState('')
   const heading = useRef<HTMLHeadingElement>(null)
@@ -67,6 +69,7 @@ export function Backup({ data, today, onImport }: BackupProps) {
           <p ref={confirmation} role="alert" tabIndex={-1}>
             Dosyada {countWords(imported)} kelimenin ilerlemesi var. Bu cihazdaki {countWords(data)}{' '}
             kelimenin ilerlemesi ve ayarlar silinip yerine dosyadakiler gelecek.
+            {isSynced && ' Hesabındaki ilerleme de değişir.'}
           </p>
           <div className="button-row">
             <button type="button" className="secondary-button" onClick={closeConfirmation}>

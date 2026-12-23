@@ -8,7 +8,7 @@ import type {
   WordProgress,
 } from './types'
 
-const STORAGE_KEY = 'wortweg:v1'
+export const STORAGE_KEY = 'wortweg:v1'
 /** Keeps data that could not be read, so that it is not lost with the next save. */
 const UNREADABLE_KEY = 'wortweg:unreadable'
 /** Increase this when the format changes, and convert older versions in `parseData`. */

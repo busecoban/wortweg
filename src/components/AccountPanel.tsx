@@ -46,6 +46,9 @@ export function AccountPanel({ account, state, deleteButton, onDelete }: Account
           <button type="button" className="secondary-button" onClick={() => void account.signOut()}>
             Çıkış yap
           </button>
+          {state.deleteFailed && (
+            <p role="alert">Hesap silinmedi. Bağlantını kontrol edip tekrar dene.</p>
+          )}
           <p className="settings-note">Çıkış yapınca ilerleme bu cihazda kalır.</p>
           <button ref={deleteButton} type="button" className="secondary-button" onClick={onDelete}>
             Hesabı sil

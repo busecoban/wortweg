@@ -40,6 +40,8 @@ export function createFirebaseCloud(config: FirebaseConfig): Cloud {
 
     async signIn() {
       if (redirects) {
+        // Back from Google's page can restore this one as it was left, still waiting.
+        window.addEventListener('pageshow', (event) => event.persisted && location.reload())
         await signInWithRedirect(auth, google)
       } else {
         await signInWithPopup(auth, google)
@@ -62,12 +64,24 @@ export function createFirebaseCloud(config: FirebaseConfig): Cloud {
       })
     },
 
-    async deleteAccount() {
+    async accountExists() {
+      try {
+        await auth.currentUser?.getIdToken(true)
+        return auth.currentUser !== null
+      } catch (error) {
+        const { code } = error as { code?: string }
+        if (code === 'auth/user-token-expired' || code === 'auth/user-not-found') return false
+        throw error
+      }
+    },
+
+    async deleteAccount(mayAskAgain) {
       const user = auth.currentUser
       if (!user) throw new Error('Not signed in')
       // Asked before the data is deleted: the account must not stay behind without it.
       const { authTime } = await user.getIdTokenResult(true)
       if (Date.now() - Date.parse(authTime) > RECENT_MS) {
+        if (!mayAskAgain) return 'refused'
         if (redirects) {
           await reauthenticateWithRedirect(user, google)
           return 'signing-in'

@@ -13,7 +13,7 @@ import { SettingsScreen } from './components/SettingsScreen'
 import { WordsScreen } from './components/WordsScreen'
 import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
-import { firebaseConfig } from './firebaseConfig'
+import { APP_HOST, firebaseConfig } from './firebaseConfig'
 import { getSessionDay, toLocalDate } from './logic/dates'
 import { getLevelProgress, getLevels } from './logic/levels'
 import { countOpenCards } from './logic/session'
@@ -23,6 +23,7 @@ import {
   loadData,
   requestPersistentStorage,
   saveData,
+  STORAGE_KEY,
   type StoredData,
 } from './storage'
 import { createAccount, type Account, type AccountOptions } from './sync/account'
@@ -36,8 +37,10 @@ const subscribeNothing = () => () => {}
 const SYNC_DELAY = 2000
 
 /** Firebase is loaded only when a user signs in or is signed in. */
+// Previews have no sign-in: their host is not registered with Google.
 const loadFirebase =
   firebaseConfig &&
+  [APP_HOST, 'localhost'].includes(location.hostname) &&
   (async () => {
     const { createFirebaseCloud } = await import('./sync/firebaseCloud')
     return (cloud ??= createFirebaseCloud(firebaseConfig!))
@@ -50,7 +53,7 @@ interface AppProps {
   loadCloud?: AccountOptions['loadCloud'] | null
 }
 
-export function App({ vocabulary = allWords, loadCloud = loadFirebase }: AppProps) {
+export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }: AppProps) {
   const today = useToday()
   const [data, setData] = useState(() => loadData(today))
   const [isSaved, setIsSaved] = useState(true)
@@ -76,8 +79,10 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase }: AppProp
         loadCloud,
         readLocal: () => loadData(toLocalDate(new Date())),
         writeLocal: (newData) => {
-          setIsSaved(saveData(newData))
-          setData(newData)
+          const wasSaved = saveData(newData)
+          setIsSaved(wasSaved)
+          if (wasSaved) setData(newData)
+          return wasSaved
         },
         canReplace: () => isIdle.current,
         today: () => toLocalDate(new Date()),
@@ -98,7 +103,10 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase }: AppProp
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {
-    const reload = () => setData(loadData(sessionDay))
+    const reload = (event: StorageEvent) => {
+      // Other keys, such as the account's, do not change the data shown.
+      if (!event.key || event.key === STORAGE_KEY) setData(loadData(sessionDay))
+    }
     window.addEventListener('storage', reload)
     return () => window.removeEventListener('storage', reload)
   }, [sessionDay])
@@ -117,19 +125,24 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase }: AppProp
   useEffect(() => {
     isIdle.current = !isBusy
     if (!account || isBusy) return
-    const sync = () => void account.sync()
     // At once when the app opens, later after the changes have settled.
-    const timer = setTimeout(sync, hasSynced.current ? SYNC_DELAY : 0)
+    const timer = setTimeout(() => void account.sync(), hasSynced.current ? SYNC_DELAY : 0)
     hasSynced.current = true
+    return () => clearTimeout(timer)
+  }, [account, isBusy, data])
+
+  // Also during a session, when the app is put away: the last answers must not be left behind.
+  // A session's data is still never replaced.
+  useEffect(() => {
+    if (!account) return
+    const sync = () => void account.sync()
     window.addEventListener('online', sync)
-    // Also when the app is put away, so that the last change is not left behind.
     document.addEventListener('visibilitychange', sync)
     return () => {
-      clearTimeout(timer)
       window.removeEventListener('online', sync)
       document.removeEventListener('visibilitychange', sync)
     }
-  }, [account, isBusy, data])
+  }, [account])
 
   function finishOnboarding() {
     changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })

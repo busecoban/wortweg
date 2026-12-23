@@ -5,13 +5,21 @@ import type { Cloud, Saved, User } from './cloud'
 export const ACCOUNT_KEY = 'wortweg:account'
 
 /** What this device remembers about the account. */
-type Meta =
-  | { step: 'signing-in' }
-  | { step: 'signed-in' | 'deleting'; uid: string; email: string; revision: number; changes: number
-      /** The number of local changes that the account already has. */
-      saved: number; syncedAt?: number }
+type Meta = { step: 'signing-in'; changes: number } | SignedIn
 
-type SignedIn = Exclude<Meta, { step: 'signing-in' }>
+interface SignedIn {
+  step: 'signed-in' | 'deleting'
+  uid: string
+  email: string
+  revision: number
+  /** Counts the changes made on this device. */
+  changes: number
+  /** The value of `changes` that the account already has. */
+  saved: number
+  /** The content of the last write, to recognise it if its answer never arrived. */
+  sending?: string
+  syncedAt?: number
+}
 
 export interface Summary {
   words: number
@@ -24,12 +32,14 @@ export interface AccountState {
   syncedAt?: number
   /** The device and the account have different progress, and the user has to pick one. */
   choice?: { atSignIn: boolean; device: Summary; account: Summary }
+  deleteFailed?: boolean
 }
 
 export interface AccountOptions {
   loadCloud: () => Promise<Cloud>
   readLocal: () => StoredData
-  writeLocal: (data: StoredData) => void
+  /** Returns whether the data was saved. */
+  writeLocal: (data: StoredData) => boolean
   /** False while a session runs: its data must not be replaced. */
   canReplace: () => boolean
   today: () => LocalDate
@@ -47,10 +57,19 @@ function hasProgress(data: StoredData): boolean {
   return summarize(data).lastStudied !== undefined
 }
 
+function content({ progress, settings, studiedDays }: StoredData): string {
+  return JSON.stringify([progress, settings, studiedDays ?? []])
+}
+
 function isSame(a: StoredData, b: StoredData): boolean {
-  const content = ({ progress, settings, studiedDays }: StoredData) =>
-    JSON.stringify([progress, settings, studiedDays ?? []])
   return content(a) === content(b)
+}
+
+/** A short, non-cryptographic fingerprint. */
+function fingerprint(text: string): string {
+  let hash = 0
+  for (let i = 0; i < text.length; i++) hash = (Math.imul(hash, 31) + text.charCodeAt(i)) | 0
+  return `${text.length}:${hash}`
 }
 
 /** Sign-in and sync. `localStorage` stays the copy the app reads. */
@@ -76,7 +95,8 @@ export function createAccount(options: AccountOptions) {
       } catch {
         const meta = readMeta()
         if (!meta || meta.step === 'signing-in') {
-          removeMeta()
+          // Without a connection the return from Google is finished later.
+          if (navigator.onLine) removeMeta()
           setState({ status: 'error' })
         } else {
           setState({ ...state, status: navigator.onLine ? 'error' : 'waiting' })
@@ -93,9 +113,13 @@ export function createAccount(options: AccountOptions) {
   }
 
   function finish(meta: SignedIn) {
+    // Read again: an answer or a sign-out can happen while the server is asked.
+    const current = readMeta()
+    if (!current) return signedOut()
     const syncedAt = Date.now()
-    writeMeta({ ...meta, syncedAt })
-    setState({ status: 'synced', email: meta.email, syncedAt })
+    writeMeta({ ...meta, changes: current.changes, sending: undefined, syncedAt })
+    const { deleteFailed } = state
+    setState({ status: 'synced', email: meta.email, syncedAt, deleteFailed })
   }
 
   function read(remote: Saved): StoredData {
@@ -110,21 +134,27 @@ export function createAccount(options: AccountOptions) {
       setState({ ...state, status: 'waiting' })
       return
     }
-    options.writeLocal(read(remote))
-    finish({ ...meta, revision: remote.revision, saved: meta.changes })
+    // Without this check a later change would overwrite the account with the old data.
+    if (!options.writeLocal(read(remote))) {
+      setState({ ...state, status: 'error' })
+      return
+    }
+    finish({ ...meta, revision: remote.revision, saved: readMeta()?.changes ?? meta.changes })
   }
 
   async function upload(cloud: Cloud, meta: SignedIn, base: number) {
-    const revision = await cloud.save(meta.uid, serializeData(options.readLocal()), base)
+    const data = options.readLocal()
+    const changes = readMeta()?.changes ?? meta.changes
+    const sending = fingerprint(content(data))
+    const current = readMeta()
+    if (current && current.step !== 'signing-in') writeMeta({ ...current, sending })
+    const revision = await cloud.save(meta.uid, serializeData(data), base)
     if (revision === null) {
       // Another device wrote in between; the next sync sees its revision.
       setState({ ...state, status: 'waiting' })
       return
     }
-    // Answers given during the write stay marked as not saved.
-    const current = readMeta()
-    const changes = current && current.step !== 'signing-in' ? current.changes : meta.changes
-    finish({ ...meta, revision, saved: meta.changes, changes })
+    finish({ ...meta, revision, saved: changes })
   }
 
   function ask(meta: SignedIn | null, user: User, remote: Saved) {
@@ -145,7 +175,7 @@ export function createAccount(options: AccountOptions) {
     uid,
     email,
     revision: 0,
-    changes: 0,
+    changes: readMeta()?.changes ?? 0,
     saved: 0,
   })
 
@@ -161,29 +191,60 @@ export function createAccount(options: AccountOptions) {
   }
 
   async function syncNow(cloud: Cloud) {
-    const meta = readMeta()
-    if (!meta) return
+    const start = readMeta()
+    if (!start) return
     const user = await cloud.getUser()
     if (!user) return signedOut()
-    if (meta.step === 'signing-in') return firstSync(cloud, user)
-    if (user.uid !== meta.uid) return signedOut()
-    if (meta.step === 'deleting') return remove(cloud, meta)
+    if (start.step === 'signing-in') return firstSync(cloud, user)
+    if (user.uid !== start.uid) return signedOut()
+    if (start.step === 'deleting') return resumeDeletion(cloud, start)
 
-    const remote = await cloud.load(meta.uid)
+    const remote = await cloud.load(user.uid)
+    // Read again: an answer or a sign-out can happen while the server is asked.
+    const meta = readMeta()
+    if (!meta || meta.step === 'signing-in' || meta.uid !== user.uid) return
     const isDirty = meta.changes !== meta.saved
-    if (remote && remote.revision !== meta.revision) {
-      if (isDirty && !isSame(options.readLocal(), read(remote))) ask(meta, user, remote)
-      else replace(meta, remote)
-    } else if (isDirty || !remote) {
-      await upload(cloud, meta, remote?.revision ?? 0)
+
+    if (!remote) {
+      // Deleted on another device: writing it again would keep data nobody can delete.
+      if (meta.revision > 0 && !(await cloud.accountExists())) return signedOut()
+      await upload(cloud, meta, 0)
+    } else if (remote.revision !== meta.revision) {
+      const theirs = read(remote)
+      if (fingerprint(content(theirs)) === meta.sending) {
+        // The last write of this device arrived, only its answer did not.
+        await upload(cloud, meta, remote.revision)
+      } else if (isDirty && !isSame(options.readLocal(), theirs)) {
+        ask(meta, user, remote)
+      } else {
+        replace(meta, remote)
+      }
+    } else if (isDirty) {
+      await upload(cloud, meta, remote.revision)
     } else {
       finish(meta)
     }
   }
 
   async function remove(cloud: Cloud, meta: SignedIn) {
+    // Remembered for the return from Google, in case it asks to sign in again.
     writeMeta({ ...meta, step: 'deleting' })
-    if ((await cloud.deleteAccount()) === 'deleted') signedOut()
+    try {
+      const result = await cloud.deleteAccount(true)
+      if (result === 'deleted') signedOut()
+    } catch (error) {
+      writeMeta({ ...meta, step: 'signed-in' })
+      setState({ ...state, deleteFailed: true })
+      throw error
+    }
+  }
+
+  /** Tried once: whoever came back without signing in has to ask for the deletion again. */
+  async function resumeDeletion(cloud: Cloud, meta: SignedIn) {
+    writeMeta({ ...meta, step: 'signed-in' })
+    setState({ ...state, deleteFailed: true })
+    if ((await cloud.deleteAccount(false)) === 'deleted') signedOut()
+    else await syncNow(cloud)
   }
 
   return {
@@ -202,11 +263,11 @@ export function createAccount(options: AccountOptions) {
     /** Call after every change that the user made to the local data. */
     markChanged() {
       const meta = readMeta()
-      if (meta && meta.step !== 'signing-in') writeMeta({ ...meta, changes: meta.changes + 1 })
+      if (meta) writeMeta({ ...meta, changes: meta.changes + 1 })
     },
 
     signIn(): Promise<void> {
-      writeMeta({ step: 'signing-in' })
+      writeMeta({ step: 'signing-in', changes: 0 })
       setState({ status: 'busy' })
       return run(async (cloud) => {
         await cloud.signIn()
@@ -231,7 +292,7 @@ export function createAccount(options: AccountOptions) {
       return run(async (cloud) => {
         const { choice } = state
         // Saves the last answers first; without a connection they stay on the device.
-        if (!choice) await syncNow(cloud).catch(() => {})
+        if (!choice && readMeta()?.step === 'signed-in') await syncNow(cloud).catch(() => {})
         await cloud.signOut()
         signedOut()
       })

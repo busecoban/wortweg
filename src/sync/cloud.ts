@@ -19,6 +19,11 @@ export interface Cloud {
   load(uid: string): Promise<Saved | null>
   /** Writes only if the revision is still `base`. Returns the new revision, else `null`. */
   save(uid: string, data: string, base: number): Promise<number | null>
-  /** Deletes the data and the account. Google may ask to sign in again first. */
-  deleteAccount(): Promise<'deleted' | 'signing-in'>
+  /** Asks the server, not the stored session. `false` after the account was deleted. */
+  accountExists(): Promise<boolean>
+  /**
+   * Deletes the data and the account. After an old sign-in Google has to be asked again:
+   * with `mayAskAgain` that happens, without it nothing is deleted.
+   */
+  deleteAccount(mayAskAgain: boolean): Promise<'deleted' | 'signing-in' | 'refused'>
 }

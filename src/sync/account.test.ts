@@ -17,7 +17,10 @@ function setup(local: StoredData = createData(today)) {
   const account = createAccount({
     loadCloud,
     readLocal: () => device.data,
-    writeLocal: (data) => (device.data = data),
+    writeLocal: (data) => {
+      device.data = data
+      return true
+    },
     canReplace: () => device.canReplace,
     today: () => today,
   })
@@ -208,5 +211,97 @@ describe('when signed in', () => {
 
     expect(cloud.stored).toBeNull()
     expect(account.getState()).toEqual({ status: 'signed-out' })
+  })
+
+  test('asks for the deletion once if the user comes back without signing in', async () => {
+    const { account, cloud } = setup(withWords('a'))
+    await account.signIn()
+
+    cloud.asksAgain = true
+    cloud.givesUp = true
+    await account.deleteAccount()
+    await account.sync()
+    await account.sync()
+
+    expect(cloud.stored).not.toBeNull()
+    expect(account.getState()).toMatchObject({ status: 'synced', deleteFailed: true })
+  })
+
+  test('does not delete later what could not be deleted without a connection', async () => {
+    const { account, cloud } = setup(withWords('a'))
+    await account.signIn()
+
+    cloud.isOffline = true
+    await account.deleteAccount()
+    expect(account.getState().deleteFailed).toBe(true)
+    cloud.isOffline = false
+    await account.sync()
+
+    expect(cloud.stored).not.toBeNull()
+  })
+
+  test('does not bring back an account that another device deleted', async () => {
+    const { account, cloud } = setup(withWords('a'))
+    await account.signIn()
+
+    cloud.stored = null
+    cloud.isDeleted = true
+    await account.sync()
+
+    expect(cloud.stored).toBeNull()
+    expect(account.getState()).toEqual({ status: 'signed-out' })
+  })
+
+  /** Runs `during` while the server is asked for the progress. */
+  function onLoad(cloud: ReturnType<typeof createFakeCloud>, during: () => void) {
+    const load = cloud.load
+    cloud.load = async () => {
+      cloud.load = load
+      const result = await load()
+      during()
+      return result
+    }
+  }
+
+  test('uploads an answer given while the server was asked', async () => {
+    const { account, cloud, change } = setup()
+    await account.signIn()
+
+    onLoad(cloud, () => change(withWords('a')))
+    await account.sync()
+    await account.sync()
+
+    expect(words(cloud.stored!.data)).toEqual(['a'])
+  })
+
+  test('does not overwrite an answer given while another change was loaded', async () => {
+    const { account, cloud, device, change } = setup()
+    await account.signIn()
+
+    cloud.stored = { data: serializeData(withWords('b')), revision: 2 }
+    onLoad(cloud, () => change(withWords('a')))
+    await account.sync()
+
+    expect(Object.keys(device.data.progress)).toEqual(['a'])
+    expect(account.getState().choice).toBeDefined()
+  })
+
+  test('recognises its own write whose answer was lost', async () => {
+    const { account, cloud, change } = setup()
+    await account.signIn()
+    const save = cloud.save
+    cloud.save = async (...args) => {
+      cloud.save = save
+      await save(...args)
+      throw new Error('connection lost')
+    }
+
+    change(withWords('a'))
+    await account.sync()
+    change(withWords('a', 'b'))
+    await account.sync()
+
+    expect(account.getState().choice).toBeUndefined()
+    expect(words(cloud.stored!.data)).toEqual(['a', 'b'])
   })
 })
