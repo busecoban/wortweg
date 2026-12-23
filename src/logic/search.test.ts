@@ -26,3 +26,9 @@ test.each([
 ])('search for "%s" finds %j', (query, expected) => {
   expect(find(query)).toEqual(expected)
 })
+
+test('puts an exact match before words that only start with it', () => {
+  const list = [makeWord('a', { de: 'Eis' }), makeWord('b', { de: 'Ei' })]
+
+  expect(searchWords(list, 'ei').map((word) => word.id)).toEqual(['b', 'a'])
+})

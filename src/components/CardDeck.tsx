@@ -23,8 +23,15 @@ export function CardDeck({ words, front, progress, onClose }: CardDeckProps) {
   const swiped = useRef(false)
   const heading = useRef<HTMLHeadingElement>(null)
 
+  const card = useRef<HTMLDivElement>(null)
+
   const word = deck.cards[deck.position]
   const isFinished = word === undefined
+
+  // The button that opened the deck is gone, and on the first card one button is disabled.
+  useEffect(() => {
+    if (deck.position === 0) card.current?.focus()
+  }, [deck.position])
 
   // The last button is gone when the deck ends.
   useEffect(() => {
@@ -111,6 +118,8 @@ export function CardDeck({ words, front, progress, onClose }: CardDeckProps) {
 
       {/* The buttons below do the same, so the card needs no keyboard handling of its own. */}
       <div
+        ref={card}
+        tabIndex={-1}
         className="study-card"
         aria-live="polite"
         onClick={() => {

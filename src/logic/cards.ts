@@ -1,6 +1,6 @@
 import type { Vocabulary, Word } from '../types'
 import { shuffle, type Random } from './distractors'
-import { getRoute, type ProgressById } from './session'
+import type { ProgressById } from './session'
 import { isHard } from './stages'
 
 /** The words with mistakes, the most often wrong first. */
@@ -25,10 +25,6 @@ export function getSeenDeck(
 /** All words of a set, also those not asked yet. */
 export function getSetDeck(setId: string, { words }: Vocabulary): Word[] {
   return words.filter((word) => word.setId === setId)
-}
-
-export function getSetsInOrder(vocabulary: Vocabulary) {
-  return getRoute(vocabulary)
 }
 
 export interface Deck {
