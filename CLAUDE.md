@@ -4,7 +4,7 @@ This file gives Claude Code guidance for working in this repository.
 
 ## Project overview
 
-Wortweg ("word path") is a mobile-first, offline PWA for learning German vocabulary (A1–A2 now, B1 planned): word, article, plural and meaning. Words come in a route of themed sets (~20 words each). Every card is a 3-option question of one of four types (meaning, article, sentence, reverse), scheduled with five Leitner boxes. Articles are colour-coded: der = blue, die = red, das = green. See SPEC.md for the full specification, including the spaced repetition rules.
+Wortweg ("word path") is a mobile-first, offline PWA for learning German vocabulary (A1–A2 and B1): word, article, plural and meaning. Words come in a route of themed sets (~20 words each). Every card is a 3-option question of one of four types (meaning, article, sentence, reverse), scheduled with five Leitner boxes. Articles are colour-coded: der = blue, die = red, das = green. See SPEC.md for the full specification, including the spaced repetition rules.
 
 PLAN.md lists the implementation steps. Its checklist shows which are done, and the table below it which open steps depend on others. Ask which open step comes next instead of taking the first one.
 

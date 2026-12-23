@@ -35,7 +35,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Route:** B1 sets come after the last A1–A2 set, on their own route tab. New words follow the route order, so the daily task reaches B1 when A1–A2 is finished. Every set is open, so a B1 set can be learned earlier from its page.
 - **Sets:** each set gets a `level` (`A1–A2` or `B1`). Set size and validation rules stay the same.
 - **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
-- **Size:** roughly 1,500-1,700 new words (an automatic estimate), or about 80 sets, on top of 1,427 A1–A2 words in 63 sets.
+- **Size:** 1,459 new words in 72 sets, on top of 1,427 A1–A2 words in 63 sets. Regional variants, feminine job titles with the same Turkish meaning and duplicates of known words are left out.
 - **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
 - **Levels on screen:** the route has a tab for each level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
 
@@ -93,7 +93,7 @@ All of these rules live in pure functions (`schedule`, `pickSession`, `pickPract
 
 ### `src/data/words.json` (committed, generated once, reviewed manually)
 - **Word:** `id` (string, slug of the German word, unique), `de` (string, e.g. `Haus`), `article` (`der` | `die` | `das` | `null`), `plural` (string | `null`, e.g. `Häuser`; `null` for singular-only words), `pos` (`noun` | `verb` | `adj` | `other`), `tr` (string, Turkish meaning, short), `sentence` (string with exactly one `___` gap), `sentenceTr` (string, Turkish translation), `setId` (string).
-- **Set:** `id`, `title` (German topic, e.g. `Essen und Trinken`), `titleTr`, `order` (number).
+- **Set:** `id`, `title` (German topic, e.g. `Essen und Trinken`), `titleTr`, `order` (number), `level` (`A1–A2` or `B1`), `earlier` (optional on B1 sets, ids of A1–A2 words that belong to the topic and are not taught again).
 
 Content rules:
 - Example sentences are **written by us**, never copied, A2 level, 4-10 words.
@@ -102,7 +102,7 @@ Content rules:
 
 ### Progress in `localStorage` (key `wortweg:v1`)
 - **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped), `retryType` (optional, the type of the last wrong answer from box 3 on).
-- **Settings:** `newPerDay` (default 10), `readAloud` (optional, off).
+- **Settings:** `newPerDay` (default 10), `readAloud` (optional, off), `levelDoneShown` (optional, the A1–A2 finished screen was closed).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
 - **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.
 - **Daily state:** `date`, `newIntroducedToday`, `newPaused` (optional, the day brings no new words because of a backlog).
