@@ -57,8 +57,10 @@ function hasProgress(data: StoredData): boolean {
   return summarize(data).lastStudied !== undefined
 }
 
-function content({ progress, settings, studiedDays }: StoredData): string {
-  return JSON.stringify([progress, settings, studiedDays ?? []])
+function content({ progress, settings, studiedDays, grammarScores }: StoredData): string {
+  // Left out while missing, so that fingerprints of earlier versions still match.
+  const scores = grammarScores ? [grammarScores] : []
+  return JSON.stringify([progress, settings, studiedDays ?? [], ...scores])
 }
 
 function isSame(a: StoredData, b: StoredData): boolean {

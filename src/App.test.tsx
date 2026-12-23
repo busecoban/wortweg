@@ -1182,3 +1182,18 @@ test('looking a word up changes nothing', () => {
   expect(screen.getByRole('button', { name: 'Kartlara bak' })).toBeInTheDocument()
   expect(loadData(today)).toEqual(before)
 })
+
+test('the next grammar topic opens from Pratik and changes no word progress', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+
+  fireEvent.click(screen.getByRole('button', { name: /Sıradaki konu/ }))
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+  click('Geri')
+  expect(screen.getByRole('heading', { name: 'Gramer' })).toHaveFocus()
+  click('Geri')
+
+  expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
+  expect(loadData(today).progress).toEqual({ a1: makeProgress() })
+})

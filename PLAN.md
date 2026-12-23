@@ -52,7 +52,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [x] [Step 31: Plural question](#step-31-plural-question)
 - [x] [Step 32: Verb conjugation](#step-32-verb-conjugation)
 - [x] [Step 33: Dictionary search](#step-33-dictionary-search)
-- [ ] [Step 34: Grammar topics](#step-34-grammar-topics)
+- [x] [Step 34: Grammar topics](#step-34-grammar-topics)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
 

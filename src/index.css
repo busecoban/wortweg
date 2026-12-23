@@ -1338,6 +1338,40 @@ legend.settings-title {
   font-weight: 400;
 }
 
+/* Grammar */
+
+.grammar-table {
+  overflow-x: auto;
+}
+
+.grammar-table table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.grammar-table th,
+.grammar-table td {
+  padding: 8px 10px 8px 0;
+  border-top: 1px solid var(--border);
+  text-align: left;
+  vertical-align: top;
+}
+
+.grammar-table th {
+  color: var(--text-muted);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.examples {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
 /* Study cards */
 
 .deck-list {

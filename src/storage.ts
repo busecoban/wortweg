@@ -1,4 +1,5 @@
 import { addDays } from './logic/dates'
+import type { GrammarScores } from './logic/grammarRound'
 import { LEVELS } from './logic/levels'
 import { getDaily, type ProgressById } from './logic/session'
 import type {
@@ -31,6 +32,8 @@ export interface StoredData {
   lastPractice?: PracticeResult
   /** The days with an answer in a session or with a finished practice round. */
   studiedDays?: LocalDate[]
+  /** Best score of each finished grammar topic. */
+  grammarScores?: GrammarScores
 }
 
 /** Data of a fresh start: no progress, default settings. */
@@ -124,6 +127,8 @@ function isStoredData(value: unknown): value is StoredData {
     isCount(value.daily.newIntroducedToday) &&
     (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean') &&
     (value.lastPractice === undefined || isPracticeResult(value.lastPractice)) &&
+    (value.grammarScores === undefined ||
+      (isRecord(value.grammarScores) && Object.values(value.grammarScores).every(isCount))) &&
     (value.studiedDays === undefined ||
       (Array.isArray(value.studiedDays) && value.studiedDays.every(isLocalDate)))
   )

@@ -115,6 +115,12 @@ All of these rules live in pure functions (`schedule`, `pickSession`, `pickPract
 - After an answer, a verb card shows its short line, which opens the table.
 - Kelimelerim has a "Fiiller" tab with search and the filters Gördüklerim, Düzensiz, Ayrılan and Hepsi. A verb page shows tags, principal parts, the table and starts a round with that verb.
 
+### Grammar
+
+- A1 topics in units: a short rule in Turkish, a table, three examples and 10 multiple-choice questions.
+- A wrong answer shows the correct sentence and a reason, and the question comes back at the end. The end shows the score of the first tries, the wrong answers, the next topic and a repeat of the wrong ones.
+- Pratik shows the next topic without a score. Best scores are stored with the progress and are part of the backup. Grammar changes no word progress.
+
 ### Study cards
 
 - Cards without questions. The front shows the German word, or the meaning if the setting says so; turning a card shows the word, its plural, the meaning and the example sentence.

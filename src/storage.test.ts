@@ -194,6 +194,14 @@ describe('optional fields', () => {
   })
 })
 
+describe('grammar scores', () => {
+  test('survive export and import', () => {
+    const data = makeData({ grammarScores: { 'a1-1-1': 9 } })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+})
+
 describe('plural answers', () => {
   test('are kept, with the retry and the practice round', () => {
     const wrongByType = { meaning: 0, article: 0, sentence: 0, plural: 1 }

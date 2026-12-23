@@ -1,5 +1,7 @@
 import { useState, type ReactNode } from 'react'
+import { grammar } from '../data/grammar'
 import { addDays } from '../logic/dates'
+import { getNextTopic, getTopics } from '../logic/grammarRound'
 import { getPracticeWords, PRACTICE_ROUND_SIZE } from '../logic/practice'
 import type { StoredData } from '../storage'
 import type {
@@ -52,6 +54,8 @@ interface PracticeScreenProps {
   onSettings: () => void
   onCards: (words: Word[]) => void
   onCardFront: (front: CardFront) => void
+  /** Opens a grammar topic, or the list of topics without one. */
+  onGrammar: (topicId?: string) => void
 }
 
 /** Every practice round starts with one tap. */
@@ -64,7 +68,9 @@ export function PracticeScreen({
   onSettings,
   onCards,
   onCardFront,
+  onGrammar,
 }: PracticeScreenProps) {
+  const nextTopic = getNextTopic(grammar, data.grammarScores ?? {})
   const [isPickingCards, setPickingCards] = useState(false)
 
   const count = (mode: PracticeMode) => getPracticeWords(mode, vocabulary, data.progress).length
@@ -126,6 +132,19 @@ export function PracticeScreen({
         <span className="deck-note">{seenCount} kelime</span>
         <span className="deck-note">Soru yok: kelimeyi gör, çevir, sonrakine geç.</span>
       </button>
+
+      <h2 className="practice-heading">Gramer</h2>
+      <div className="deck-list">
+        {nextTopic && (
+          <button type="button" className="deck" onClick={() => onGrammar(nextTopic.id)}>
+            <span className="deck-title">{nextTopic.titleTr}</span>{' '}
+            <span className="deck-note">Sıradaki konu</span>
+          </button>
+        )}
+        <button type="button" className="secondary-button" onClick={() => onGrammar()}>
+          Bütün konular ({getTopics(grammar).length})
+        </button>
+      </div>
 
       {last && (
         <p className="practice-last">
