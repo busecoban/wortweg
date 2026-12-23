@@ -42,6 +42,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## More ways to learn (planned)
+- **Grammar topics:** short rules with questions, outside the Leitner boxes (see [PLAN.md](PLAN.md#step-34-grammar-topics)).
 - **Verb conjugation:** tables and questions for the forms of the verbs (see [PLAN.md](PLAN.md#step-32-verb-conjugation)).
 - **Dictionary search:** looking up any word of the app (see [PLAN.md](PLAN.md#step-33-dictionary-search)).
 - **Plural question:** choosing the plural of a noun from three forms (see [PLAN.md](PLAN.md#step-31-plural-question)).
