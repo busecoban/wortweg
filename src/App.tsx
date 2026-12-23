@@ -159,6 +159,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   function finishOnboarding(newWordsLevel?: Level) {
     const level = newWordsLevel && { newWordsLevel, newWordsStartSet: undefined }
     changeData({ ...data, settings: { ...data.settings, onboardingSeen: true, ...level } })
+    setTest(null)
     // The same as after a session: the focused button is gone.
     setFocusHeading(true)
   }
@@ -215,6 +216,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** A fresh start, which begins with the introduction again. */
   function resetProgress() {
     changeData(createData(today))
+    // A closed test must not make the introduction open on its last page.
+    setTest(null)
     setIsSettingsOpen(false)
     changeScreen('home')
   }

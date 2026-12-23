@@ -10,6 +10,7 @@ A mobile-first, offline PWA for learning German vocabulary (word, article, plura
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
   - *Reverse:* the Turkish meaning is shown; choose the German word.
   - *Plural:* `das Haus` is shown, pick the plural (nouns from box 3 on whose plural differs from the singular).
+  - *Verb form:* a gap sentence with its subject, infinitive and tense; pick the form. It shows no translation.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
 - [x] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
 - [x] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.

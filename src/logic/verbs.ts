@@ -49,7 +49,7 @@ const SUBJECTS: Record<Person, string> = {
 
 /** Verbs that also have correct regular forms, or take either auxiliary in some regions. */
 const HAS_REGULAR_FORMS = /(senden|wenden|backen|hängen|saugen|schaffen|bewegen|erschrecken)$/
-const TAKES_BOTH_AUXILIARIES = /(liegen|sitzen|stehen|hängen|schwimmen|fahren|fliegen|laufen)$/
+const TAKES_BOTH_AUXILIARIES = /(liegen|sitzen|stehen|hängen|schwimmen|fahren|fliegen|laufen|tauchen|surfen|joggen|reiten)$/
 
 export function getVerb(word: Word): Verb | undefined {
   return word.pos === 'verb' ? verbs[word.id] : undefined
@@ -127,7 +127,8 @@ function getMistakes(
   random: Random,
 ): VerbForm[] {
   const likely: VerbForm[] = []
-  if (!HAS_REGULAR_FORMS.test(infinitive)) {
+  // "würde sein" is as correct as "wäre", so the Konjunktiv II has no regular mistake.
+  if (tense !== 'konjunktiv2' && !HAS_REGULAR_FORMS.test(infinitive)) {
     const rule = conjugate(regularised(verb), infinitive, tense)[person]
     if (rule) likely.push(rule)
   }
