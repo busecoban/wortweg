@@ -114,7 +114,7 @@ Content rules:
 - **Account:** `wortweg:account` (only after "Google ile giriş yap"): user id and e-mail, the revision last seen and whether local changes wait for upload.
 
 ### Account data (only for a signed-in user)
-One Firestore document per user, `users/{uid}`: `data` (the stored data above as text) and `revision` (grows with every write). `firestore.rules` lets a user read and write only their own document. A write succeeds only if the revision is unchanged; when the device and the account both changed, the app asks which one to keep. A preview offers sign-in once its address is registered with Google. Sign-in pages are served under the app's own origin by `worker/index.ts`.
+One Firestore document per user, `users/{uid}`: `data` (the stored data above as text) and `revision` (grows with every write). `firestore.rules` lets a user read and write only their own document, with these two fields, at most 900,000 characters and a revision that grows by one. A write succeeds only if the revision is unchanged; when the device and the account both changed, the app asks which one to keep. A preview offers sign-in once its address is registered with Google. Sign-in pages are served under the app's own origin by `worker/index.ts`.
 
 ### Data validation (runs in CI)
 A Vitest test checks `words.json`: ids are unique, every noun has an article and every non-noun has `article: null`, every sentence has exactly one `___` with no letters attached to it, only nouns start a sentence with the gap, every `setId` exists, every set has 15-25 words, and every set has at least 3 words of each part of speech used in it (so distractors can be picked).

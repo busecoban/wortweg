@@ -34,8 +34,24 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
+  # The database's security rules, checked against the Firestore emulator.
+  rules:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      # The emulator needs Java 21 or later; the runner's default is older.
+      - run: JAVA_HOME="$JAVA_HOME_21_X64" PATH="$JAVA_HOME_21_X64/bin:$PATH" npm run test:rules
+
   deploy:
-    needs: ci
+    needs: [ci, rules]
     # Production from main, previews for pull requests. Pull requests from
     # forks and Dependabot are skipped because they cannot read the Cloudflare secrets.
     if: >-

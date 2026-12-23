@@ -11,7 +11,8 @@
     "dev": "vite",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run",
+    "test": "vitest run --dir src && vitest run --dir worker",
+    "test:rules": "npx --yes firebase-tools@15.40.0 emulators:exec --only firestore --project demo-wortweg \"vitest run rules\"",
     "build": "vite build",
     "check:build": "node scripts/check-build.mjs"
   },
@@ -24,6 +25,7 @@
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
+    "@firebase/rules-unit-testing": "^6.0.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/jest-dom": "^8.0.0",
     "@testing-library/react": "^16.3.3",

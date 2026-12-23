@@ -32,6 +32,7 @@ PLAN.md lists the implementation steps. Its checklist shows which are done, and 
 - `npm run lint`: ESLint, warnings count as errors
 - `npm run typecheck`: `tsc --noEmit`
 - `npm test`: run all tests once
+- `npm run test:rules`: check `firestore.rules` against the Firestore emulator (needs Java 21)
 - `npm run build`: production build to `dist/`
 - `npm run check:build`: check that the build can be installed, works offline and has its security headers
 
