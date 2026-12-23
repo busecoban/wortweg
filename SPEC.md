@@ -42,6 +42,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
 ## More ways to learn (planned)
+- **Card study mode:** looking through words on cards, without questions and without changing progress (see [PLAN.md](PLAN.md#step-30-card-study-mode)).
 - **Milestones:** 50, 100, 250, 500, 1,000 and all words learned, each celebrated once, and a short summary when a set is finished.
 
 ## User flow

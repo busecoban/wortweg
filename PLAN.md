@@ -48,6 +48,7 @@ This document describes how Wortweg is built: the order of work, the design deci
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
+- [ ] [Step 30: Card study mode](#step-30-card-study-mode)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
 
@@ -614,7 +615,8 @@ Keep progress across devices with Firebase, without requiring an account.
 - Sign-in with Google is optional; without it the app works as it does today, and it keeps working offline in both cases
 - The progress of a signed-in user syncs when the device is online; `localStorage` stays the copy the app reads
 - A signed-in user can sign out and can delete the account together with the stored data
-- A privacy text says what is stored and where
+- A privacy text says what is stored and where, on a "Gizlilik" page under "Yardım"
+- An "Hesap" group at the top of the settings shows sign-in and, when signed in, the sync state, sign-out and account deletion
 - The content security policy allows only the hosts that sign-in and sync need
 - When a device and the account both have progress at sign-in, the app asks which one to keep, showing the number of words and the last day studied of each; the two are not merged. If only one has progress, it is used without a question
 
@@ -625,6 +627,25 @@ Keep progress across devices with Firebase, without requiring an account.
 **Acceptance criteria**
 - A user who does not sign in sends no data anywhere.
 - Sign-in works in the app installed on an iPhone, tested on a real device.
+
+### Step 30: Card study mode
+
+Look through words on cards, without questions.
+
+**Scope**
+- The front of a card shows the German word; turning it shows the meaning and the example sentence
+- Swiping or buttons lead to the next and the previous card; "Tekrar göster" puts the card at the end of the deck
+- Opens from Bugün (the new words of today), from a "Kartlar" section in Pratik (hard words, seen words, one set) and from the set page
+- A setting chooses whether the front shows German or Turkish
+- At the end, the words marked to be shown again are listed and can be looked through at once
+- It changes no progress, and seeing a card does not count as asking the word
+
+**Tests**
+- A card to be shown again comes back at the end of the deck; progress and daily counters stay unchanged
+
+**Acceptance criteria**
+- Every action of a swipe can also be done with a button.
+- Stored data from earlier versions loads unchanged.
 
 ## Later
 
