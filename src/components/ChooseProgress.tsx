@@ -54,7 +54,8 @@ export function ChooseProgress({ choice, today, onChoose, onCancel }: ChooseProg
       </fieldset>
 
       <p className="settings-note">
-        Seçmediğin ilerleme silinir. Emin değilsen önce Ayarlar’dan yedek al.
+        Seçmediğin ilerleme silinir. Emin değilsen önce {choice.atSignIn ? 'vazgeç' : 'çıkış yap'} ve
+        Ayarlar’dan yedek al.
       </p>
       <button type="button" className="primary-button push-down" onClick={() => onChoose(which)}>
         {which === 'device' ? 'Bu cihazdakini kullan' : 'Hesabındakini kullan'}

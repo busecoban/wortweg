@@ -496,6 +496,18 @@ main:has(+ .navigation) {
   color: var(--text-secondary);
 }
 
+.account-initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--text);
+  color: var(--background);
+  font-weight: 700;
+}
+
 /* Summary */
 
 .summary-result {

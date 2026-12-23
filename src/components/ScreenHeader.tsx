@@ -1,5 +1,6 @@
-import { useEffect, useRef, type ReactNode } from 'react'
-import { SettingsIcon } from './icons'
+import { useContext, useEffect, useRef, type ReactNode } from 'react'
+import { AccountEmailContext } from '../accountContext'
+import { PersonIcon } from './icons'
 
 interface ScreenHeaderProps {
   title: ReactNode
@@ -12,6 +13,7 @@ interface ScreenHeaderProps {
 /** The heading of a tab, with the way to the settings. */
 export function ScreenHeader({ title, aside, focus = false, onSettings }: ScreenHeaderProps) {
   const heading = useRef<HTMLHeadingElement>(null)
+  const email = useContext(AccountEmailContext)
 
   useEffect(() => {
     if (focus) heading.current?.focus()
@@ -24,8 +26,20 @@ export function ScreenHeader({ title, aside, focus = false, onSettings }: Screen
       </h1>
       <div className="screen-header-end">
         {aside && <span>{aside}</span>}
-        <button type="button" className="icon-button" aria-label="Ayarlar" onClick={onSettings}>
-          <SettingsIcon />
+        <button
+          type="button"
+          className="icon-button"
+          aria-label={email ? 'Hesap ve ayarlar' : 'Ayarlar'}
+          onClick={onSettings}
+        >
+          {/* The first letter and not the Google photo: the app loads no outside images. */}
+          {email ? (
+            <span className="account-initial" aria-hidden="true">
+              {email[0].toUpperCase()}
+            </span>
+          ) : (
+            <PersonIcon />
+          )}
         </button>
       </div>
     </header>

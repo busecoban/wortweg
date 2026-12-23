@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
+import { AccountEmailContext } from './accountContext'
 import { ChooseProgress } from './components/ChooseProgress'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelDone } from './components/LevelDone'
@@ -259,85 +260,87 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   }
 
   return (
-    <div className="app">
-      {!isSaved && (
-        <p className="save-error" role="alert">
-          İlerlemen kaydedilemedi. Cihazda yer kalmamış ya da tarayıcı kaydetmeyi engelliyor
-          olabilir. Uygulamayı kapatırsan son değişikliklerin kaybolur.
-        </p>
-      )}
+    <AccountEmailContext.Provider value={accountState?.email}>
+      <div className="app">
+        {!isSaved && (
+          <p className="save-error" role="alert">
+            İlerlemen kaydedilemedi. Cihazda yer kalmamış ya da tarayıcı kaydetmeyi engelliyor
+            olabilir. Uygulamayı kapatırsan son değişikliklerin kaybolur.
+          </p>
+        )}
 
-      {account && accountState?.choice && !isBusy ? (
-        <ChooseProgress
-          choice={accountState.choice}
-          today={today}
-          onChoose={(which) => void account.choose(which)}
-          onCancel={() => void account.signOut()}
-        />
-      ) : isFirstLaunch ? (
-        <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
-      ) : session ? (
-        <SessionScreen
-          vocabulary={vocabulary}
-          data={data}
-          today={sessionDay}
-          extraWords={session.extraWords}
-          onAnswer={saveAnswer}
-          onSkip={skipWord}
-          onUndoSkip={(word, previous) => changeData(undoSkip(data, word, previous))}
-          onClose={closeSession}
-        />
-      ) : practice ? (
-        <PracticeSession
-          key={practiceRound}
-          {...practice}
-          vocabulary={vocabulary}
-          progress={data.progress}
-          readAloud={data.settings.readAloud}
-          onClose={closePractice}
-          onRestart={() => setPracticeRound(practiceRound + 1)}
-          onFinish={(correct, total) =>
-            changeData(
-              addStudiedDay(
-                { ...data, lastPractice: { ...practice, date: today, correct, total } },
-                today,
-              ),
-            )
-          }
-        />
-      ) : isSettingsOpen ? (
-        <SettingsScreen
-          data={data}
-          today={today}
-          onChange={changeData}
-          onReset={resetProgress}
-          onClose={closeSettings}
-          account={account}
-          accountState={accountState}
-        />
-      ) : isFirstLevelDone ? (
-        <LevelDone
-          onClose={() => {
-            changeData({ ...data, settings: { ...data.settings, levelDoneShown: true } })
-            setFocusHeading(true)
-          }}
-        />
-      ) : (
-        <>
-          {renderTab()}
-          <Navigation
-            screen={screen}
-            onChange={changeScreen}
-            openCards={countOpenCards({
-              vocabulary,
-              progress: data.progress,
-              daily: data.daily,
-              newPerDay: data.settings.newPerDay,
-              today,
-            })}
+        {account && accountState?.choice && !isBusy ? (
+          <ChooseProgress
+            choice={accountState.choice}
+            today={today}
+            onChoose={(which) => void account.choose(which)}
+            onCancel={() => void account.signOut()}
           />
-        </>
-      )}
-    </div>
+        ) : isFirstLaunch ? (
+          <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
+        ) : session ? (
+          <SessionScreen
+            vocabulary={vocabulary}
+            data={data}
+            today={sessionDay}
+            extraWords={session.extraWords}
+            onAnswer={saveAnswer}
+            onSkip={skipWord}
+            onUndoSkip={(word, previous) => changeData(undoSkip(data, word, previous))}
+            onClose={closeSession}
+          />
+        ) : practice ? (
+          <PracticeSession
+            key={practiceRound}
+            {...practice}
+            vocabulary={vocabulary}
+            progress={data.progress}
+            readAloud={data.settings.readAloud}
+            onClose={closePractice}
+            onRestart={() => setPracticeRound(practiceRound + 1)}
+            onFinish={(correct, total) =>
+              changeData(
+                addStudiedDay(
+                  { ...data, lastPractice: { ...practice, date: today, correct, total } },
+                  today,
+                ),
+              )
+            }
+          />
+        ) : isSettingsOpen ? (
+          <SettingsScreen
+            data={data}
+            today={today}
+            onChange={changeData}
+            onReset={resetProgress}
+            onClose={closeSettings}
+            account={account}
+            accountState={accountState}
+          />
+        ) : isFirstLevelDone ? (
+          <LevelDone
+            onClose={() => {
+              changeData({ ...data, settings: { ...data.settings, levelDoneShown: true } })
+              setFocusHeading(true)
+            }}
+          />
+        ) : (
+          <>
+            {renderTab()}
+            <Navigation
+              screen={screen}
+              onChange={changeScreen}
+              openCards={countOpenCards({
+                vocabulary,
+                progress: data.progress,
+                daily: data.daily,
+                newPerDay: data.settings.newPerDay,
+                today,
+              })}
+            />
+          </>
+        )}
+      </div>
+    </AccountEmailContext.Provider>
   )
 }

@@ -38,10 +38,14 @@ test('signs in, shows the account and signs out', async () => {
 
   expect(await screen.findByText('ada@example.com')).toBeInTheDocument()
   expect(screen.getByText('Eşitlendi')).toBeInTheDocument()
-  expect(screen.getByRole('heading', { name: 'Yedek' })).toBeInTheDocument()
-  expect(screen.queryByRole('heading', { name: 'İlerleme bu cihazda' })).not.toBeInTheDocument()
+  const backup = { name: 'İlerleme bu cihazda' }
+  expect(screen.queryByRole('heading', backup)).not.toBeInTheDocument()
+  click('Geri')
+  expect(screen.getByRole('button', { name: 'Hesap ve ayarlar' })).toHaveTextContent('A')
+  click('Hesap ve ayarlar')
   click('Çıkış yap')
   expect(await screen.findByRole('button', { name: 'Google ile giriş yap' })).toBeInTheDocument()
+  expect(screen.getByRole('heading', backup)).toBeInTheDocument()
   expect(Object.keys(loadData(today).progress)).toEqual(['a1'])
 })
 
