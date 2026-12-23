@@ -24,7 +24,7 @@ function renderApp(cloud = createFakeCloud()) {
 }
 
 test('offers no sign-in without a server', () => {
-  render(<App vocabulary={vocabulary} />)
+  render(<App vocabulary={vocabulary} loadCloud={null} />)
   click('Ayarlar')
 
   expect(screen.queryByRole('heading', { name: 'Hesap' })).not.toBeInTheDocument()
