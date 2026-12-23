@@ -63,7 +63,7 @@ Steps 1–18 and 22 are done. The open steps depend on each other as follows; st
 | 28 | 20 and 24, because it groups their settings |
 | 33 | 32, because verb results open its table |
 
-Next after the Google sign-in release: verb conjugation with its tenses (Step 32), then the grammar topics (Step 34).
+Open: the milestones (Step 27) and the grouped settings (Step 28; its level setting is already in).
 
 ## Development workflow
 
