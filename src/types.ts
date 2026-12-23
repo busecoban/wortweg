@@ -24,6 +24,8 @@ export interface Word {
   setId: string
 }
 
+export type Level = 'A1–A2' | 'B1'
+
 export interface WordSet {
   id: string
   /** German topic, such as `Essen und Trinken`. */
@@ -31,6 +33,9 @@ export interface WordSet {
   titleTr: string
   /** Position on the route. */
   order: number
+  level: Level
+  /** Ids of words of an earlier level that belong to this topic; they are not taught again. */
+  earlier?: string[]
 }
 
 /** The content of `words.json`. */
@@ -83,6 +88,8 @@ export interface Settings {
   onboardingSeen?: boolean
   /** The German word is pronounced with the voice of the device. */
   readAloud?: boolean
+  /** The screen for the finished A1–A2 level was closed. */
+  levelDoneShown?: boolean
 }
 
 export interface DailyState {

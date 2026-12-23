@@ -187,6 +187,7 @@ describe('optional fields', () => {
       'count of reverse mistakes',
       { progress: { a1: makeProgress({ wrongByType: { meaning: 0, article: 0, sentence: 0, reverse: -1 } }) } },
     ],
+    ['finished level flag', { settings: { newPerDay: 10, levelDoneShown: 'yes' } }],
     ['read-aloud setting', { settings: { newPerDay: 10, readAloud: 'yes' } }],
     ['list of studied days', { studiedDays: '2026-05-10' }],
   ])('rejects an unknown %s', (_, changes) => {

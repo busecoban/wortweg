@@ -1,4 +1,5 @@
 import { addDays } from '../logic/dates'
+import { getCurrentSet, getLevelProgress, getLevels } from '../logic/levels'
 import { INTERVALS } from '../logic/scheduler'
 import {
   countDueReviews,
@@ -41,6 +42,8 @@ export function HomeScreen({
   const { reviews, newWords, followUps } = pickSession(input)
   const cardCount = countOpenCards(input)
   const tomorrowCount = countDueReviews(data.progress, addDays(today, 1))
+  const hasLevels = getLevels(vocabulary).length > 1
+  const currentSet = hasLevels ? getCurrentSet(vocabulary, data.progress) : null
 
   return (
     <main>
@@ -88,9 +91,41 @@ export function HomeScreen({
         </div>
       )}
 
+      {currentSet && (
+        <p className="home-hint">
+          {currentSet.level} · Yeni kelimeler: <span lang="de">{currentSet.title}</span>
+        </p>
+      )}
+
       <WeekPanel studiedDays={data.studiedDays} today={today} />
+      {hasLevels && <Levels vocabulary={vocabulary} progress={data.progress} />}
       <Boxes progress={data.progress} />
     </main>
+  )
+}
+
+/** How many words of each level were seen. */
+function Levels({ vocabulary, progress }: { vocabulary: Vocabulary; progress: ProgressById }) {
+  return (
+    <section className="panel">
+      <h2 className="settings-title">Seviyeler</h2>
+      <ul className="levels">
+        {getLevels(vocabulary).map((level) => {
+          const { seen, total } = getLevelProgress(level, vocabulary, progress)
+          return (
+            <li key={level}>
+              <span>{level}</span>
+              <span className="box-bar" aria-hidden="true">
+                <span style={{ width: `${(seen / total) * 100}%` }} />
+              </span>
+              <span>
+                {seen} / {total}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+    </section>
   )
 }
 

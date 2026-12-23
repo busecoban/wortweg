@@ -1,7 +1,7 @@
 import { fireEvent, render, screen, within } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import type { ProgressById } from '../logic/session'
-import { makeProgress, makeVocabulary } from '../logic/testData'
+import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
 import { RouteScreen } from './RouteScreen'
 
 function renderRoute(progress: ProgressById, closedSetId: string | null = null) {
@@ -44,4 +44,42 @@ test('focuses the set that was closed', () => {
   renderRoute({}, 'b')
 
   expect(screen.getByRole('button', { name: 'b kelimeleri' })).toHaveFocus()
+})
+
+test('opens on the level of the new words and switches between the levels', () => {
+  const known = ['a1', 'a2', 'a3']
+  render(
+    <RouteScreen
+      vocabulary={makeLevels()}
+      progress={Object.fromEntries(known.map((id) => [id, makeProgress()]))}
+      focusHeading={false}
+      closedSetId={null}
+      onOpenSet={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+
+  expect(screen.getByRole('button', { name: 'B1' })).toHaveAttribute('aria-pressed', 'true')
+  expect(screen.getByText('b · 1 kelime A1–A2’den')).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'A1–A2' }))
+
+  expect(screen.getByRole('button', { name: 'a kelimeleri' })).toBeInTheDocument()
+  expect(screen.queryByRole('button', { name: 'b kelimeleri' })).not.toBeInTheDocument()
+})
+
+test('does not move the focus into the list again after a change of level', () => {
+  render(
+    <RouteScreen
+      vocabulary={makeLevels()}
+      progress={{}}
+      focusHeading
+      closedSetId="a"
+      onOpenSet={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'B1' }))
+  fireEvent.click(screen.getByRole('button', { name: 'A1–A2' }))
+
+  expect(screen.getByRole('button', { name: 'a kelimeleri' })).not.toHaveFocus()
 })

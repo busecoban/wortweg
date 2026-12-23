@@ -24,8 +24,9 @@ test.each(vocabulary.sets)('set "$id" is complete and matches the catalogue', (s
     .map(({ id, de, article, plural, pos }) => ({ id, de, article, plural, pos }))
   const position = catalogue.findIndex((entry) => entry.id === set.id)
 
-  expect({ id: set.id, title: set.title, titleTr: set.titleTr, words }).toEqual(catalogue[position])
-  expect(set.order).toBe(position + 1)
+  const { order, ...described } = set
+  expect({ ...described, words }).toEqual(catalogue[position])
+  expect(order).toBe(position + 1)
 })
 
 test('every set of the catalogue is in the vocabulary', () => {

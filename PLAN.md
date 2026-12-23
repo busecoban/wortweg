@@ -35,9 +35,9 @@ This document describes how Wortweg is built: the order of work, the design deci
 
 **More vocabulary**
 - [x] [Step 18: A1 words](#step-18-a1-words)
-- [ ] [Step 19: B1 word collection](#step-19-b1-word-collection)
-- [ ] [Step 20: Levels in the route](#step-20-levels-in-the-route)
-- [ ] [Step 21: B1 content](#step-21-b1-content)
+- [x] [Step 19: B1 word collection](#step-19-b1-word-collection)
+- [x] [Step 20: Levels in the route](#step-20-levels-in-the-route)
+- [x] [Step 21: B1 content](#step-21-b1-content)
 
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
@@ -487,7 +487,7 @@ Let the app tell A1–A2 and B1 sets apart, before any B1 content exists.
 - Bugün shows the current level and set, and a progress bar for each level
 - A screen shows once when A1–A2 is finished; new words then come from B1
 - Practice does not change
-- The set catalogue gets the B1 sets after the A1–A2 sets
+- The set catalogue lists the B1 sets after the A1–A2 sets (the sets themselves come with step 21)
 
 **Tests**
 - Validation of `level`, route tabs, the one-time screen, new words cross from the last A1–A2 set into the first B1 set

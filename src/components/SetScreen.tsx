@@ -1,3 +1,4 @@
+import { getEarlierWords } from '../logic/levels'
 import { getPracticeWords } from '../logic/practice'
 import { getFollowUps, isNewWordsPaused } from '../logic/session'
 import { getStage, STAGE_NAMES, type Stage } from '../logic/stages'
@@ -37,6 +38,7 @@ export function SetScreen({
     (word) => data.progress[word.id].firstDay?.extra,
   )
   const toLearn = [...unseen, ...unfinished]
+  const earlier = getEarlierWords(set, vocabulary).filter((word) => data.progress[word.id])
   const seenCount = getPracticeWords('mixed', vocabulary, data.progress, set.id).length
 
   return (
@@ -78,6 +80,20 @@ export function SetScreen({
           Rotaya dön
         </button>
       </div>
+
+      {earlier.length > 0 && (
+        <section className="panel">
+          <h2 className="word-list-title">A1–A2’de gördüklerin · {earlier.length} kelime</h2>
+          <ul className="word-list">
+            {earlier.map((word) => (
+              <li key={word.id}>
+                <WordLabel word={word} />
+                <span>{word.tr}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {STAGES.map((stage) => {
         const stageWords = words.filter((word) => getStage(data.progress[word.id]) === stage)

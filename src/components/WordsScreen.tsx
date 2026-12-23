@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import { addDays } from '../logic/dates'
+import { getLevels, getWordLevel } from '../logic/levels'
 import type { ProgressById } from '../logic/session'
 import { getStage, isHard, STAGE_NAMES } from '../logic/stages'
 import { searchWords } from '../logic/search'
@@ -53,6 +54,7 @@ export function WordsScreen({
     .sort((a, b) => progress[b.id].lastSeen.localeCompare(progress[a.id].lastSeen))
   const { matches } = FILTERS.find((entry) => entry.filter === filter)!
   const isSearching = query.trim() !== ''
+  const showLevel = getLevels(vocabulary).length > 1
   // The search looks at all seen words, whatever filter is chosen.
   const found = isSearching
     ? searchWords(seen, query)
@@ -111,7 +113,12 @@ export function WordsScreen({
             {words.map((word) => (
               <li key={word.id}>
                 <div>
-                  <WordLabel word={word} />
+                  <span>
+                    <WordLabel word={word} />
+                    {showLevel && (
+                      <small className="level-tag">{getWordLevel(word, vocabulary)}</small>
+                    )}
+                  </span>
                   <span>{word.tr}</span>
                 </div>
                 <span>{describeProgress(progress[word.id])}</span>

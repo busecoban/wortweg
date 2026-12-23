@@ -1,3 +1,4 @@
+import { LEVELS } from '../logic/levels'
 import type { Vocabulary, Word } from '../types'
 
 const ARTICLES = ['der', 'die', 'das']
@@ -20,6 +21,7 @@ export function validateWords({ sets, words }: Vocabulary): string[] {
       (id) => `Word id "${id}" is used more than once`,
     ),
     ...words.flatMap((word) => validateWord(word, setIds)),
+    ...validateLevels({ sets, words }),
     ...[...new Set(setIds)].flatMap((setId) =>
       validateSetWords(
         setId,
@@ -27,6 +29,28 @@ export function validateWords({ sets, words }: Vocabulary): string[] {
       ),
     ),
   ]
+}
+
+/** A1–A2 comes first on the route; a B1 set may only refer back to A1–A2 words. */
+function validateLevels({ sets, words }: Vocabulary): string[] {
+  const route = [...sets].sort((a, b) => a.order - b.order)
+  const firstB1 = route.findIndex((set) => set.level === 'B1')
+  const early = new Set(route.filter((set) => set.level === 'A1–A2').map((set) => set.id))
+  const earlyWords = new Set(words.filter((word) => early.has(word.setId)).map((word) => word.id))
+
+  return route.flatMap((set, index) => {
+    const errors: string[] = []
+    if (!LEVELS.includes(set.level)) errors.push(`Set "${set.id}" needs a level`)
+    if (set.level === 'A1–A2' && firstB1 !== -1 && index > firstB1) {
+      errors.push(`Set "${set.id}" is A1–A2 and must come before the B1 sets`)
+    }
+    for (const id of set.earlier ?? []) {
+      if (set.level !== 'B1' || !earlyWords.has(id)) {
+        errors.push(`Set "${set.id}" refers to "${id}", which is not an earlier word`)
+      }
+    }
+    return errors
+  })
 }
 
 function validateWord(word: Word, setIds: string[]): string[] {

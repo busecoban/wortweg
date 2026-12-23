@@ -19,7 +19,13 @@ export function makeWord(id: string, changes: Partial<Word> = {}): Word {
 export function makeVocabulary(setSizes: Record<string, number>): Vocabulary {
   const setIds = Object.keys(setSizes)
   return {
-    sets: setIds.map((id, index) => ({ id, title: id, titleTr: id, order: index + 1 })),
+    sets: setIds.map((id, index) => ({
+      id,
+      title: id,
+      titleTr: id,
+      order: index + 1,
+      level: 'A1–A2' as const,
+    })),
     words: setIds.flatMap((setId) =>
       Array.from({ length: setSizes[setId] }, (_, index) =>
         makeWord(`${setId}${index + 1}`, { setId }),
@@ -49,4 +55,10 @@ export function makeRandom(seed = 1) {
     state = (state * 16807) % 2147483647
     return state / 2147483647
   }
+}
+
+/** An A1–A2 set "a" and a B1 set "b" with three words each; "b" lists "a2" as known from before. */
+export function makeLevels(): Vocabulary {
+  const { sets, words } = makeVocabulary({ a: 3, b: 3 })
+  return { sets: [sets[0], { ...sets[1], level: 'B1', earlier: ['a2'] }], words }
 }
