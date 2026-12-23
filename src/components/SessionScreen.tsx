@@ -71,6 +71,7 @@ export function SessionScreen({
       progress,
       daily,
       newPerDay: settings.newPerDay,
+      newWordsLevel: settings.newWordsLevel,
       today,
     })
     return [...reviews, ...newWords, ...followUps]

@@ -94,6 +94,10 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 - A round has 10 different words in random order, or fewer if fewer qualify.
 - Practice never changes the progress of a word or the daily counters. Only the result of the last finished round is stored.
 
+### Level
+
+- A setting chooses where new words come from: A1–A2 (default) or B1. The words of the other level follow once the chosen one has no unseen words left. Reviews of seen words continue.
+
 ### Study cards
 
 - Cards without questions. The front shows the German word, or the meaning if the setting says so; turning a card shows the word, its plural, the meaning and the example sentence.

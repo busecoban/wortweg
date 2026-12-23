@@ -11,7 +11,7 @@ import {
   type ProgressById,
   type SessionInput,
 } from './session'
-import { makeProgress, makeVocabulary, makeWord } from './testData'
+import { makeProgress, makeVocabulary, makeWord, makeLevels } from './testData'
 
 const TODAY = '2026-05-10'
 const YESTERDAY = '2026-05-09'
@@ -216,4 +216,19 @@ describe('backlog', () => {
 
     expect(countDueReviews(progress, '2026-05-11')).toBe(2)
   })
+})
+
+test('new words come from the chosen level first, and reviews stay', () => {
+  const vocabulary = makeLevels()
+  const session = pickSession({
+    vocabulary,
+    progress: { a1: makeProgress({ dueDate: '2026-05-10' }) },
+    daily: { date: '2026-05-10', newIntroducedToday: 0 },
+    newPerDay: 5,
+    today: '2026-05-10',
+    newWordsLevel: 'B1',
+  })
+
+  expect(session.reviews.map((word) => word.id)).toEqual(['a1'])
+  expect(session.newWords.map((word) => word.id)).toEqual(['b1', 'b2', 'b3', 'a2', 'a3'])
 })

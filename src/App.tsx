@@ -287,6 +287,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
         {...common}
         progress={data.progress}
         closedSetId={closedSetId}
+        newWordsLevel={data.settings.newWordsLevel}
         onOpenSet={setOpenSetId}
       />
     )
@@ -374,6 +375,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
                 progress: data.progress,
                 daily: data.daily,
                 newPerDay: data.settings.newPerDay,
+                newWordsLevel: data.settings.newWordsLevel,
                 today,
               })}
             />

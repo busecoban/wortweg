@@ -1,7 +1,9 @@
 import { addDays } from './logic/dates'
+import { LEVELS } from './logic/levels'
 import { getDaily, type ProgressById } from './logic/session'
 import type {
   DailyState,
+  Level,
   LocalDate,
   PracticeResult,
   Settings,
@@ -110,6 +112,8 @@ function isStoredData(value: unknown): value is StoredData {
       typeof value.settings.onboardingSeen === 'boolean') &&
     (value.settings.levelDoneShown === undefined ||
       typeof value.settings.levelDoneShown === 'boolean') &&
+    (value.settings.newWordsLevel === undefined ||
+      LEVELS.includes(value.settings.newWordsLevel as Level)) &&
     (value.settings.cardFront === undefined ||
       value.settings.cardFront === 'de' ||
       value.settings.cardFront === 'tr') &&

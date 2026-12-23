@@ -39,13 +39,14 @@ export function HomeScreen({
     progress: data.progress,
     daily: data.daily,
     newPerDay: data.settings.newPerDay,
+    newWordsLevel: data.settings.newWordsLevel,
     today,
   }
   const { reviews, newWords, followUps } = pickSession(input)
   const cardCount = countOpenCards(input)
   const tomorrowCount = countDueReviews(data.progress, addDays(today, 1))
   const hasLevels = getLevels(vocabulary).length > 1
-  const currentSet = hasLevels ? getCurrentSet(vocabulary, data.progress) : null
+  const currentSet = hasLevels ? getCurrentSet(vocabulary, data.progress, data.settings.newWordsLevel) : null
 
   return (
     <main>

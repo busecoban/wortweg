@@ -19,6 +19,7 @@ interface RouteScreenProps {
   focusHeading: boolean
   /** The set that was open last; its entry gets the focus back. */
   closedSetId: string | null
+  newWordsLevel?: Level
   onOpenSet: (setId: string) => void
   onSettings: () => void
 }
@@ -28,6 +29,7 @@ export function RouteScreen({
   progress,
   focusHeading,
   closedSetId,
+  newWordsLevel,
   onOpenSet,
   onSettings,
 }: RouteScreenProps) {
@@ -40,7 +42,7 @@ export function RouteScreen({
   // The tab of the set that was open, or else of the level the new words come from.
   const [level, setLevel] = useState<Level>(() => {
     const open = vocabulary.sets.find((set) => set.id === closedSetId)
-    return (open ?? getCurrentSet(vocabulary, progress))?.level ?? levels[levels.length - 1]
+    return (open ?? getCurrentSet(vocabulary, progress, newWordsLevel))?.level ?? levels[levels.length - 1]
   })
   const shown = sets.filter(({ set }) => set.level === level)
   const finishedCount = shown.filter(({ state }) => state === 'finished').length

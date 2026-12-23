@@ -1,4 +1,4 @@
-import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
+import type { Box, DailyState, Level, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
 import { firstDayTypes, getOpenTypes } from './scheduler'
 
 /** From this box on, the app says that a word is known well. */
@@ -15,6 +15,8 @@ export interface SessionInput {
   daily: DailyState
   newPerDay: number
   today: LocalDate
+  /** The level new words come from first; the route's order if missing. */
+  newWordsLevel?: Level
 }
 
 export interface Session {
@@ -89,9 +91,23 @@ export function getSetState(
   return seen > 0 ? 'started' : 'new'
 }
 
-/** The words that were never asked, in route order. */
-export function getUnseenWords(vocabulary: Vocabulary, progress: ProgressById): Word[] {
-  return getRoute(vocabulary)
+/** The sets in the order new words come from them: those of the chosen level first. */
+export function getNewWordRoute(vocabulary: Vocabulary, level?: Level): WordSet[] {
+  const route = getRoute(vocabulary)
+  if (!level) return route
+  return [
+    ...route.filter((set) => set.level === level),
+    ...route.filter((set) => set.level !== level),
+  ]
+}
+
+/** The words that were never asked, in the order they are introduced. */
+export function getUnseenWords(
+  vocabulary: Vocabulary,
+  progress: ProgressById,
+  level?: Level,
+): Word[] {
+  return getNewWordRoute(vocabulary, level)
     .flatMap((set) => vocabulary.words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
 }
@@ -129,6 +145,7 @@ export function pickSession({
   daily,
   newPerDay,
   today,
+  newWordsLevel,
 }: SessionInput): Session {
   const { words } = vocabulary
 
@@ -147,7 +164,7 @@ export function pickSession({
     (word) => !progress[word.id].firstDay?.extra,
   )
 
-  return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit), followUps }
+  return { reviews, newWords: getUnseenWords(vocabulary, progress, newWordsLevel).slice(0, limit), followUps }
 }
 
 /** The cards that are left for the daily task. */

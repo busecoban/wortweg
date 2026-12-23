@@ -1077,3 +1077,21 @@ test('the cards of the new words change nothing', () => {
   expect(loadData(today)).toEqual(before)
   expect(screen.getByRole('heading', { name: 'Bugün' })).toHaveFocus()
 })
+
+test('the level setting chooses where new words come from', () => {
+  store({ settings: { newPerDay: 5, onboardingSeen: true, newWordsLevel: 'B1' } })
+  render(<App vocabulary={makeLevels()} />)
+
+  click('Başla')
+
+  expect(screen.getByRole('heading', { name: /de-b1/ })).toBeInTheDocument()
+})
+
+test('the settings store the level of the new words', () => {
+  renderApp()
+
+  fireEvent.click(screen.getByRole('button', { name: /ayarlar/i }))
+  fireEvent.click(screen.getByRole('radio', { name: 'B1' }))
+
+  expect(loadData(today).settings.newWordsLevel).toBe('B1')
+})
