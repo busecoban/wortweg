@@ -10,7 +10,7 @@ import { Onboarding } from './components/Onboarding'
 import { PlacementTest } from './components/PlacementTest'
 import { PracticeScreen } from './components/PracticeScreen'
 import { PracticeSession } from './components/PracticeSession'
-import { RouteScreen } from './components/RouteScreen'
+import { RouteScreen, type RouteTab } from './components/RouteScreen'
 import { SessionScreen } from './components/SessionScreen'
 import { SetScreen } from './components/SetScreen'
 import { SettingsScreen } from './components/SettingsScreen'
@@ -67,6 +67,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** The set whose page is open on the route tab, and the one that was open before. */
   const [openSetId, setOpenSetId] = useState<string | null>(null)
   const [closedSetId, setClosedSetId] = useState<string | null>(null)
+  const [routeTab, setRouteTab] = useState<RouteTab>('words')
+  const [closedTopicId, setClosedTopicId] = useState<string>()
   /** The running session: the day it started and, if it is not the daily task, its words. */
   const [session, setSession] = useState<{ startDay: LocalDate; extraWords?: Word[] } | null>(null)
   /** The practice round that is running. */
@@ -74,12 +76,14 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     mode: PracticeMode
     setId?: string
     verbId?: string
+    /** Asks every verb of the set, seen or not. */
+    allVerbs?: boolean
   } | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
   /** The study cards that are open. */
   const [cards, setCards] = useState<Word[] | null>(null)
   /** The grammar pages that are open. */
-  const [lesson, setLesson] = useState<{ topicId?: string } | null>(null)
+  const [lesson, setLesson] = useState<{ topicId?: string; fromRoute?: boolean } | null>(null)
   /** The placement test is running; `closed` after it was left during the introduction. */
   const [test, setTest] = useState<'running' | 'closed' | null>(null)
   // The focused button is gone after a session, so the focus moves to the heading.
@@ -200,12 +204,18 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     setLesson({ topicId })
   }
 
+  /** A topic opened from the route leads back to it, not to the list of topics. */
+  function openRouteTopic(topicId: string) {
+    setLesson({ topicId, fromRoute: true })
+  }
+
   function saveGrammarScore(topicId: string, score: number) {
     const grammarScores = addScore(data.grammarScores ?? {}, topicId, score)
     changeData({ ...data, grammarScores })
   }
 
   function closeGrammar() {
+    setClosedTopicId(lesson?.fromRoute ? lesson.topicId : undefined)
     setLesson(null)
     setFocusHeading(true)
   }
@@ -223,6 +233,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     setScreen(newScreen)
     setOpenSetId(null)
     setClosedSetId(null)
+    setClosedTopicId(undefined)
     setFocusHeading(false)
   }
 
@@ -304,6 +315,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           onPractiseVerb={(verbId) => setPractice({ mode: 'conjugation', verbId })}
           onOpenSet={(setId) => {
             changeScreen('route')
+            setRouteTab('words')
             setOpenSetId(setId)
           }}
         />
@@ -319,6 +331,11 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           today={today}
           onLearn={startSession}
           onPractise={() => setPractice({ mode: 'mixed', setId: openSet.id })}
+          onPractiseVerb={(verbId) => setPractice({ mode: 'conjugation', verbId })}
+          onPractiseVerbs={() =>
+            setPractice({ mode: 'conjugation', setId: openSet.id, allVerbs: true })
+          }
+          onOpenTopic={openRouteTopic}
           onCards={setCards}
           onClose={() => {
             setClosedSetId(openSet.id)
@@ -335,7 +352,12 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
         closedSetId={closedSetId}
         newWordsLevel={data.settings.newWordsLevel}
         newWordsStartSet={data.settings.newWordsStartSet}
+        tab={routeTab}
+        scores={data.grammarScores ?? {}}
+        closedTopicId={closedTopicId}
+        onTab={setRouteTab}
         onOpenSet={setOpenSetId}
+        onOpenTopic={openRouteTopic}
       />
     )
   }
@@ -402,6 +424,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
         ) : lesson ? (
           <Grammar
             topicId={lesson.topicId}
+            direct={lesson.fromRoute}
             scores={data.grammarScores ?? {}}
             onScore={saveGrammarScore}
             onClose={closeGrammar}

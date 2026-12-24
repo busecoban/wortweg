@@ -9,6 +9,8 @@ import { SetScreen } from './SetScreen'
 const today = '2026-05-10'
 const vocabulary = makeVocabulary({ a: 4, b: 3 })
 
+const noVerbs = { onPractiseVerb: () => {}, onPractiseVerbs: () => {}, onOpenTopic: () => {} }
+
 function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
   const onLearn = vi.fn()
   const onPractise = vi.fn()
@@ -25,6 +27,7 @@ function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
       today={today}
       onLearn={onLearn}
       onPractise={onPractise}
+      {...noVerbs}
       onClose={() => {}}
       onCards={() => {}}
       onSettings={() => {}}
@@ -110,6 +113,7 @@ test('lists the words of an earlier level that were seen, apart from the others'
       today={today}
       onLearn={() => {}}
       onPractise={() => {}}
+      {...noVerbs}
       onClose={() => {}}
       onCards={() => {}}
       onSettings={() => {}}

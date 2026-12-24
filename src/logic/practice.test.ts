@@ -3,6 +3,7 @@ import type { Word } from '../types'
 import {
   getPracticeWords,
   pickPracticeRound,
+  pickSetVerbRound,
   PRACTICE_ROUND_SIZE,
   type PracticeCard,
 } from './practice'
@@ -160,4 +161,16 @@ test('the verb round takes only words with verb forms', () => {
   const found = getPracticeWords('conjugation', { sets: [], words }, progress)
 
   expect(getIds(found)).toEqual(['gehen'])
+})
+
+test('the verb round of a set asks each of its verbs once, seen or not', () => {
+  const words = [
+    makeWord('gehen', { de: 'gehen', setId: 'a' }),
+    makeWord('tisch', { setId: 'a' }),
+    makeWord('sehen', { de: 'sehen', setId: 'b' }),
+  ]
+
+  const cards = pickSetVerbRound(words, 'a', () => 0)
+
+  expect(cards.map(({ word, type }) => [word.id, type])).toEqual([['gehen', 'conjugation']])
 })

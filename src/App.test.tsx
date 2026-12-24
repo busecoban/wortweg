@@ -1225,3 +1225,16 @@ test('the sentences of the start choices stay under their titles', () => {
   // jsdom has no layout: the class is what puts a note beside the title.
   expect(choice.closest('.deck-inline')).toBeNull()
 })
+
+test('a topic opened on the route leads back to it', () => {
+  renderApp()
+  click('Rota')
+  click('Gramer')
+  const row = () => screen.getAllByRole('button', { name: / konusu$/ })[0]
+
+  fireEvent.click(row())
+  click('Geri')
+
+  expect(screen.getByRole('button', { name: 'Gramer' })).toHaveAttribute('aria-pressed', 'true')
+  expect(row()).toHaveFocus()
+})
