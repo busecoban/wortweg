@@ -1,5 +1,5 @@
 import type { Level, Vocabulary, Word, WordSet } from '../types'
-import { getRoute, type ProgressById } from './session'
+import { getNewWordRoute, type ProgressById } from './session'
 
 export const LEVELS: Level[] = ['A1–A2', 'B1']
 
@@ -9,9 +9,14 @@ export function getLevels({ sets }: Vocabulary): Level[] {
 }
 
 /** The set the next new word comes from; `null` when every word was asked. */
-export function getCurrentSet(vocabulary: Vocabulary, progress: ProgressById): WordSet | null {
+export function getCurrentSet(
+  vocabulary: Vocabulary,
+  progress: ProgressById,
+  level?: Level,
+  startSet?: string,
+): WordSet | null {
   return (
-    getRoute(vocabulary).find((set) =>
+    getNewWordRoute(vocabulary, level, startSet).find((set) =>
       vocabulary.words.some((word) => word.setId === set.id && progress[word.id] === undefined),
     ) ?? null
   )

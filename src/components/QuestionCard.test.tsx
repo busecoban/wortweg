@@ -151,3 +151,23 @@ describe('a reverse question', () => {
     expect(screen.getByRole('button', { name: 'Devam' })).toBeInTheDocument()
   })
 })
+
+describe('a plural question', () => {
+  test('shows the noun with its article and three plural forms', () => {
+    const onAnswer = vi.fn()
+    const noun = { ...house, plural: 'Häuser' }
+    render(
+      <QuestionCard
+        question={createQuestion(noun, 'plural', words, makeRandom())}
+        onAnswer={onAnswer}
+        onNext={vi.fn()}
+      />,
+    )
+
+    expect(screen.getByRole('heading', { name: 'das Haus' })).toBeInTheDocument()
+    expect(screen.getAllByRole('button', { name: /^die / })).toHaveLength(3)
+    fireEvent.click(screen.getByRole('button', { name: 'die Häuser' }))
+
+    expect(onAnswer).toHaveBeenCalledWith(true)
+  })
+})

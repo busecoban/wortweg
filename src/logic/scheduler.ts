@@ -37,17 +37,24 @@ export function questionType(box: Box, pos: PartOfSpeech): QuestionType {
 }
 
 /**
- * The type of a review. From box 3 on, it has a chance of one half to ask for the German word;
- * after a wrong answer it asks the type of that answer again.
+ * The type of a review. From box 3 on, it has a chance of one half to ask for the German word. A
+ * word with an extra question, the plural of a noun or a verb form, gets one third each for the
+ * German word and the extra one. After a wrong answer it asks the type of that answer again.
  */
 export function reviewType(
   box: Box,
   pos: PartOfSpeech,
   random: () => number,
   retryType?: QuestionType,
+  extra?: 'plural' | 'conjugation',
 ): QuestionType {
   if (box <= 2) return questionType(box, pos)
-  return retryType ?? (random() < 0.5 ? 'reverse' : questionType(box, pos))
+  // A word can lose its extra question when its data is corrected.
+  const isGone = (retryType === 'plural' || retryType === 'conjugation') && retryType !== extra
+  if (retryType && !isGone) return retryType
+  const roll = random()
+  if (extra && roll < 1 / 3) return extra
+  return roll < (extra ? 2 / 3 : 0.5) ? 'reverse' : questionType(box, pos)
 }
 
 /** Returns the progress after an answer. `null` means the word is asked for the first time. */

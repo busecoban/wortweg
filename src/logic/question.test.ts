@@ -78,3 +78,17 @@ describe('reverse questions', () => {
     expect(options.map((option) => option.label)).not.toContain('de-stufe')
   })
 })
+
+describe('the plural of a noun with a homograph', () => {
+  const bench = makeWord('n1', { pos: 'noun', article: 'die', de: 'Bank', plural: 'Bänke' })
+  const bank = makeWord('n2', { pos: 'noun', article: 'die', de: 'Bank', plural: 'Banken' })
+
+  test('shows the meaning and never offers the other plural', () => {
+    for (let seed = 1; seed <= 12; seed++) {
+      const question = createQuestion(bench, 'plural', [bench, bank], makeRandom(seed))
+
+      expect(question.hint).toBe(bench.tr)
+      expect(question.options.map(({ label }) => label)).not.toContain('die Banken')
+    }
+  })
+})

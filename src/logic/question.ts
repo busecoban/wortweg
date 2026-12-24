@@ -1,5 +1,14 @@
 import type { Article, QuestionType, Word } from '../types'
 import { pickDistractors, shuffle, type Random } from './distractors'
+import type { Tense } from './conjugate'
+import { createPluralForms } from './plural'
+import {
+  createConjugation,
+  formatChoice,
+  getVerb,
+  QUESTION_TENSES,
+  type Conjugation,
+} from './verbs'
 
 const ARTICLES: Article[] = ['der', 'die', 'das']
 
@@ -17,8 +26,10 @@ export interface Question {
   type: QuestionType
   /** Three options in random order. */
   options: QuestionOption[]
-  /** The Turkish meaning, if an article question would be ambiguous without it. */
+  /** The Turkish meaning, if an article or plural question would be ambiguous without it. */
   hint: string | null
+  /** The sentence of a conjugation question. */
+  conjugation?: Conjugation
 }
 
 export function createQuestion(
@@ -26,12 +37,35 @@ export function createQuestion(
   type: QuestionType,
   words: Word[],
   random: Random,
+  /** The tenses a conjugation question may ask. */
+  tenses: Tense[] = QUESTION_TENSES,
 ): Question {
+  if (type === 'conjugation') {
+    // Every verb has at least the present tense.
+    const conjugation =
+      createConjugation(getVerb(word)!, word.de, tenses, random) ??
+      createConjugation(getVerb(word)!, word.de, QUESTION_TENSES, random)!
+    const answer = formatChoice(conjugation.answer)
+    return {
+      word,
+      type,
+      options: conjugation.choices.map((choice) => ({
+        label: formatChoice(choice),
+        correct: formatChoice(choice) === answer,
+      })),
+      hint: null,
+      conjugation,
+    }
+  }
+
   return {
     word,
     type,
     options: shuffle(createOptions(word, type, words, random), random),
-    hint: type === 'article' && hasHomograph(word, words) ? word.tr : null,
+    hint:
+      (type === 'article' || type === 'plural') && getHomographs(word, words).length > 0
+        ? word.tr
+        : null,
   }
 }
 
@@ -49,6 +83,14 @@ function createOptions(
     }))
   }
 
+  if (type === 'plural') {
+    const otherPlurals = getHomographs(word, words).map((other) => other.plural)
+    return createPluralForms(word, random, otherPlurals).map((form) => ({
+      label: `die ${form}`,
+      correct: form === word.plural,
+    }))
+  }
+
   return [word, ...pickDistractors(word, words, random, type === 'reverse')].map((option) => ({
     label: type === 'meaning' ? option.tr : option.de,
     correct: option === word,
@@ -56,9 +98,9 @@ function createOptions(
   }))
 }
 
-/** Whether another noun has the same form, such as "der See" and "die See". */
-function hasHomograph(word: Word, words: Word[]): boolean {
-  return words.some(
+/** The other nouns with the same form, such as "die See" for "der See". */
+function getHomographs(word: Word, words: Word[]): Word[] {
+  return words.filter(
     (other) => other.id !== word.id && other.pos === 'noun' && other.de === word.de,
   )
 }

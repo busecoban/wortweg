@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { LEVELS } from '../logic/levels'
 import { NEW_PER_DAY_OPTIONS, type StoredData } from '../storage'
 import type { Account, AccountState } from '../sync/account'
 import type { Article, LocalDate } from '../types'
@@ -23,6 +24,8 @@ interface SettingsScreenProps {
   onChange: (data: StoredData) => boolean
   onReset: () => void
   onClose: () => void
+  /** Starts the placement test. */
+  onTest: () => void
   /** `null` while the app offers no sign-in. */
   account: Account | null
   accountState: AccountState | null
@@ -36,6 +39,7 @@ export function SettingsScreen({
   onChange,
   onReset,
   onClose,
+  onTest,
   account,
   accountState,
 }: SettingsScreenProps) {
@@ -96,6 +100,37 @@ export function SettingsScreen({
           onDelete={() => setPage('delete')}
         />
       )}
+
+      <fieldset className="panel settings-panel">
+        <legend className="settings-title">Yeni kelimelerin seviyesi</legend>
+        <p className="settings-note">Gördüğün kelimelerin tekrarı her iki seviyede de sürer.</p>
+        <div className="choices">
+          {LEVELS.map((level) => (
+            <label key={level} className="choice">
+              <input
+                type="radio"
+                name="newWordsLevel"
+                className="visually-hidden"
+                checked={(data.settings.newWordsLevel ?? LEVELS[0]) === level}
+                onChange={() =>
+                  onChange({
+                    ...data,
+                    settings: {
+                      ...data.settings,
+                      newWordsLevel: level,
+                      newWordsStartSet: undefined,
+                    },
+                  })
+                }
+              />
+              {level}
+            </label>
+          ))}
+        </div>
+        <button type="button" className="secondary-button" onClick={onTest}>
+          Seviye testi
+        </button>
+      </fieldset>
 
       <fieldset className="panel settings-panel">
         <legend className="settings-title">Günde yeni kelime</legend>

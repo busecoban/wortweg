@@ -1,4 +1,4 @@
-import type { Box, DailyState, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
+import type { Box, DailyState, Level, LocalDate, Vocabulary, Word, WordProgress, WordSet } from '../types'
 import { firstDayTypes, getOpenTypes } from './scheduler'
 
 /** From this box on, the app says that a word is known well. */
@@ -15,6 +15,9 @@ export interface SessionInput {
   daily: DailyState
   newPerDay: number
   today: LocalDate
+  /** The level new words come from first; the route's order if missing. */
+  newWordsLevel?: Level
+  newWordsStartSet?: string
 }
 
 export interface Session {
@@ -89,9 +92,37 @@ export function getSetState(
   return seen > 0 ? 'started' : 'new'
 }
 
-/** The words that were never asked, in route order. */
-export function getUnseenWords(vocabulary: Vocabulary, progress: ProgressById): Word[] {
-  return getRoute(vocabulary)
+/**
+ * The sets in the order new words come from them: those of the chosen level first, beginning
+ * with the start set; the earlier sets of the level follow its last one.
+ */
+export function getNewWordRoute(
+  vocabulary: Vocabulary,
+  level?: Level,
+  startSet?: string,
+): WordSet[] {
+  const route = getRoute(vocabulary)
+  if (!level) return route
+  const chosen = route.filter((set) => set.level === level)
+  const start = Math.max(
+    0,
+    chosen.findIndex((set) => set.id === startSet),
+  )
+  return [
+    ...chosen.slice(start),
+    ...chosen.slice(0, start),
+    ...route.filter((set) => set.level !== level),
+  ]
+}
+
+/** The words that were never asked, in the order they are introduced. */
+export function getUnseenWords(
+  vocabulary: Vocabulary,
+  progress: ProgressById,
+  level?: Level,
+  startSet?: string,
+): Word[] {
+  return getNewWordRoute(vocabulary, level, startSet)
     .flatMap((set) => vocabulary.words.filter((word) => word.setId === set.id))
     .filter((word) => progress[word.id] === undefined)
 }
@@ -129,6 +160,8 @@ export function pickSession({
   daily,
   newPerDay,
   today,
+  newWordsLevel,
+  newWordsStartSet,
 }: SessionInput): Session {
   const { words } = vocabulary
 
@@ -147,7 +180,10 @@ export function pickSession({
     (word) => !progress[word.id].firstDay?.extra,
   )
 
-  return { reviews, newWords: getUnseenWords(vocabulary, progress).slice(0, limit), followUps }
+  return { reviews, newWords: getUnseenWords(vocabulary, progress, newWordsLevel ?? 'A1–A2', newWordsStartSet).slice(
+    0,
+    limit,
+  ), followUps }
 }
 
 /** The cards that are left for the daily task. */

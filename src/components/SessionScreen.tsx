@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
+import { hasPluralQuestion } from '../logic/plural'
+import { getTensesForBox, getVerb } from '../logic/verbs'
 import { createQuestion, type Question } from '../logic/question'
 import { getOpenTypes, reviewType } from '../logic/scheduler'
 import { countQuestions, getFollowUps, pickSession, type ProgressById } from '../logic/session'
@@ -70,6 +72,8 @@ export function SessionScreen({
       progress,
       daily,
       newPerDay: settings.newPerDay,
+      newWordsLevel: settings.newWordsLevel,
+      newWordsStartSet: settings.newWordsStartSet,
       today,
     })
     return [...reviews, ...newWords, ...followUps]
@@ -83,9 +87,23 @@ export function SessionScreen({
 
   function createCard(word: Word, entry: WordProgress | undefined): Card {
     const openType = entry && getOpenTypes(entry, today)[0]
-    const type = openType ?? reviewType(entry?.box ?? 1, word.pos, Math.random, entry?.retryType)
+    const type =
+      openType ??
+      reviewType(
+        entry?.box ?? 1,
+        word.pos,
+        Math.random,
+        entry?.retryType,
+        hasPluralQuestion(word) ? 'plural' : getVerb(word) ? 'conjugation' : undefined,
+      )
     return {
-      question: createQuestion(word, type, vocabulary.words, Math.random),
+      question: createQuestion(
+        word,
+        type,
+        vocabulary.words,
+        Math.random,
+        getTensesForBox(entry?.box ?? 1),
+      ),
       isNew: !entry,
       // The check of a skipped word goes back to box 1, where only the meaning is asked.
       keepsType: entry !== undefined && entry.box >= 3 && !entry.skipCheck,

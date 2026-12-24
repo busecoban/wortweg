@@ -1,3 +1,4 @@
+import { addScore } from '../logic/grammarRound'
 import { parseData, serializeData, type StoredData } from '../storage'
 import type { LocalDate } from '../types'
 import type { Cloud, Saved, User } from './cloud'
@@ -54,11 +55,24 @@ export function summarize(data: StoredData): Summary {
 }
 
 function hasProgress(data: StoredData): boolean {
-  return summarize(data).lastStudied !== undefined
+  return (
+    summarize(data).lastStudied !== undefined || Object.keys(data.grammarScores ?? {}).length > 0
+  )
 }
 
-function content({ progress, settings, studiedDays }: StoredData): string {
-  return JSON.stringify([progress, settings, studiedDays ?? []])
+/** The chosen data, with the best grammar score of both sides for every topic. */
+function withBestScores(kept: StoredData, other: StoredData): StoredData {
+  const scores = Object.entries(other.grammarScores ?? {}).reduce(
+    (all, [topicId, score]) => addScore(all, topicId, score),
+    kept.grammarScores ?? {},
+  )
+  return Object.keys(scores).length > 0 ? { ...kept, grammarScores: scores } : kept
+}
+
+function content({ progress, settings, studiedDays, grammarScores }: StoredData): string {
+  // Left out while missing, so that fingerprints of earlier versions still match.
+  const scores = grammarScores ? [grammarScores] : []
+  return JSON.stringify([progress, settings, studiedDays ?? [], ...scores])
 }
 
 function isSame(a: StoredData, b: StoredData): boolean {
@@ -282,8 +296,17 @@ export function createAccount(options: AccountOptions) {
         const current = readMeta()
         const meta = current && current.step !== 'signing-in' ? current : newMeta(user)
         const remote = await cloud.load(user.uid)
-        if (which === 'account' && remote) replace(meta, remote)
-        else await upload(cloud, meta, remote?.revision ?? 0)
+        if (!remote) return upload(cloud, meta, 0)
+        const local = options.readLocal()
+        const theirs = read(remote)
+        const chosen =
+          which === 'device' ? withBestScores(local, theirs) : withBestScores(theirs, local)
+        if (!isSame(chosen, local)) {
+          if (!options.canReplace()) return setState({ ...state, status: 'waiting' })
+          if (!options.writeLocal(chosen)) return setState({ ...state, status: 'error' })
+        }
+        if (!isSame(chosen, theirs)) return upload(cloud, meta, remote.revision)
+        finish({ ...meta, revision: remote.revision, saved: readMeta()?.changes ?? meta.changes })
       })
     },
 

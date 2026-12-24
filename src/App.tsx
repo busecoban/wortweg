@@ -1,10 +1,13 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { AccountEmailContext } from './accountContext'
+import { CardDeck } from './components/CardDeck'
 import { ChooseProgress } from './components/ChooseProgress'
+import { Grammar } from './components/Grammar'
 import { HomeScreen } from './components/HomeScreen'
 import { LevelDone } from './components/LevelDone'
 import { Navigation, type Screen } from './components/Navigation'
 import { Onboarding } from './components/Onboarding'
+import { PlacementTest } from './components/PlacementTest'
 import { PracticeScreen } from './components/PracticeScreen'
 import { PracticeSession } from './components/PracticeSession'
 import { RouteScreen } from './components/RouteScreen'
@@ -16,7 +19,9 @@ import { vocabulary as allWords } from './data/vocabulary'
 import { applyAnswer, applySkip, undoSkip } from './logic/answer'
 import { firebaseConfig, isAppHost } from './firebaseConfig'
 import { getSessionDay, toLocalDate } from './logic/dates'
+import { addScore } from './logic/grammarRound'
 import { getLevelProgress, getLevels } from './logic/levels'
+import { applyPlacement, type Answer, type Placement } from './logic/placement'
 import { countOpenCards } from './logic/session'
 import { addStudiedDay } from './logic/week'
 import {
@@ -28,7 +33,7 @@ import {
   type StoredData,
 } from './storage'
 import { createAccount, type Account, type AccountOptions } from './sync/account'
-import type { LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
+import type { CardFront, Level, LocalDate, PracticeMode, QuestionType, Vocabulary, Word } from './types'
 import { useAppUpdate } from './useAppUpdate'
 import { useToday } from './useToday'
 
@@ -65,8 +70,18 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** The running session: the day it started and, if it is not the daily task, its words. */
   const [session, setSession] = useState<{ startDay: LocalDate; extraWords?: Word[] } | null>(null)
   /** The practice round that is running. */
-  const [practice, setPractice] = useState<{ mode: PracticeMode; setId?: string } | null>(null)
+  const [practice, setPractice] = useState<{
+    mode: PracticeMode
+    setId?: string
+    verbId?: string
+  } | null>(null)
   const [practiceRound, setPracticeRound] = useState(1)
+  /** The study cards that are open. */
+  const [cards, setCards] = useState<Word[] | null>(null)
+  /** The grammar pages that are open. */
+  const [lesson, setLesson] = useState<{ topicId?: string } | null>(null)
+  /** The placement test is running; `closed` after it was left during the introduction. */
+  const [test, setTest] = useState<'running' | 'closed' | null>(null)
   // The focused button is gone after a session, so the focus moves to the heading.
   const [focusHeading, setFocusHeading] = useState(false)
 
@@ -99,7 +114,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
 
   // An update reloads the page. That must not interrupt a session or an import, or delete
   // answers that could not be saved.
-  useAppUpdate(screen === 'home' && !session && !isSettingsOpen && isSaved)
+  useAppUpdate(screen === 'home' && !session && !cards && !lesson && test !== 'running' && !isSettingsOpen && isSaved)
 
   // Another tab saved an answer. Without its data, the next save here would delete that answer.
   useEffect(() => {
@@ -121,7 +136,12 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     getLevels(vocabulary).length > 1 &&
     firstLevel.seen === firstLevel.total
 
-  const isBusy = session !== null || practice !== null
+  const isBusy =
+    session !== null ||
+    practice !== null ||
+    cards !== null ||
+    lesson !== null ||
+    test === 'running'
   useEffect(() => {
     isIdle.current = !isBusy
     if (!account || isBusy) return
@@ -144,9 +164,20 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
     }
   }, [account])
 
-  function finishOnboarding() {
-    changeData({ ...data, settings: { ...data.settings, onboardingSeen: true } })
+  function finishOnboarding(newWordsLevel?: Level) {
+    const level = newWordsLevel && { newWordsLevel, newWordsStartSet: undefined }
+    changeData({ ...data, settings: { ...data.settings, onboardingSeen: true, ...level } })
+    setTest(null)
     // The same as after a session: the focused button is gone.
+    setFocusHeading(true)
+  }
+
+  function finishTest(answers: Answer[], placement: Placement) {
+    const placed = applyPlacement(data, answers, placement, today)
+    changeData({ ...placed, settings: { ...placed.settings, onboardingSeen: true } })
+    setTest(null)
+    setIsSettingsOpen(false)
+    changeScreen('home')
     setFocusHeading(true)
   }
 
@@ -162,6 +193,29 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
 
   function closePractice() {
     setPractice(null)
+    setFocusHeading(true)
+  }
+
+  function openGrammar(topicId?: string) {
+    setLesson({ topicId })
+  }
+
+  function saveGrammarScore(topicId: string, score: number) {
+    const grammarScores = addScore(data.grammarScores ?? {}, topicId, score)
+    changeData({ ...data, grammarScores })
+  }
+
+  function closeGrammar() {
+    setLesson(null)
+    setFocusHeading(true)
+  }
+
+  function changeCardFront(cardFront: CardFront) {
+    changeData({ ...data, settings: { ...data.settings, cardFront } })
+  }
+
+  function closeCards() {
+    setCards(null)
     setFocusHeading(true)
   }
 
@@ -184,6 +238,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   /** A fresh start, which begins with the introduction again. */
   function resetProgress() {
     changeData(createData(today))
+    // A closed test must not make the introduction open on its last page.
+    setTest(null)
     setIsSettingsOpen(false)
     changeScreen('home')
   }
@@ -216,7 +272,15 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
   function renderTab() {
     const common = { vocabulary, focusHeading, onSettings: openSettings }
     if (screen === 'home') {
-      return <HomeScreen {...common} data={data} today={today} onStart={() => startSession()} />
+      return (
+        <HomeScreen
+          {...common}
+          data={data}
+          today={today}
+          onStart={() => startSession()}
+          onCards={setCards}
+        />
+      )
     }
     if (screen === 'practice') {
       return (
@@ -225,11 +289,25 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           data={data}
           today={today}
           onStart={(mode) => setPractice({ mode })}
+          onCards={setCards}
+          onCardFront={changeCardFront}
+          onGrammar={openGrammar}
         />
       )
     }
     if (screen === 'words') {
-      return <WordsScreen {...common} progress={data.progress} today={today} />
+      return (
+        <WordsScreen
+          {...common}
+          progress={data.progress}
+          today={today}
+          onPractiseVerb={(verbId) => setPractice({ mode: 'conjugation', verbId })}
+          onOpenSet={(setId) => {
+            changeScreen('route')
+            setOpenSetId(setId)
+          }}
+        />
+      )
     }
     if (openSet) {
       return (
@@ -241,6 +319,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
           today={today}
           onLearn={startSession}
           onPractise={() => setPractice({ mode: 'mixed', setId: openSet.id })}
+          onCards={setCards}
           onClose={() => {
             setClosedSetId(openSet.id)
             setOpenSetId(null)
@@ -254,6 +333,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
         {...common}
         progress={data.progress}
         closedSetId={closedSetId}
+        newWordsLevel={data.settings.newWordsLevel}
+        newWordsStartSet={data.settings.newWordsStartSet}
         onOpenSet={setOpenSetId}
       />
     )
@@ -276,8 +357,20 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
             onChoose={(which) => void account.choose(which)}
             onCancel={() => void account.signOut()}
           />
+        ) : test === 'running' ? (
+          <PlacementTest
+            vocabulary={vocabulary}
+            progress={data.progress}
+            onClose={() => setTest('closed')}
+            onFinish={finishTest}
+          />
         ) : isFirstLaunch ? (
-          <Onboarding newPerDay={data.settings.newPerDay} onDone={finishOnboarding} />
+          <Onboarding
+            newPerDay={data.settings.newPerDay}
+            atStart={test === 'closed'}
+            onDone={finishOnboarding}
+            onTest={() => setTest('running')}
+          />
         ) : session ? (
           <SessionScreen
             vocabulary={vocabulary}
@@ -306,6 +399,20 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
               )
             }
           />
+        ) : lesson ? (
+          <Grammar
+            topicId={lesson.topicId}
+            scores={data.grammarScores ?? {}}
+            onScore={saveGrammarScore}
+            onClose={closeGrammar}
+          />
+        ) : cards ? (
+          <CardDeck
+            words={cards}
+            front={data.settings.cardFront ?? 'de'}
+            progress={data.progress}
+            onClose={closeCards}
+          />
         ) : isSettingsOpen ? (
           <SettingsScreen
             data={data}
@@ -313,6 +420,7 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
             onChange={changeData}
             onReset={resetProgress}
             onClose={closeSettings}
+            onTest={() => setTest('running')}
             account={account}
             accountState={accountState}
           />
@@ -334,6 +442,8 @@ export function App({ vocabulary = allWords, loadCloud = loadFirebase || null }:
                 progress: data.progress,
                 daily: data.daily,
                 newPerDay: data.settings.newPerDay,
+                newWordsLevel: data.settings.newWordsLevel,
+                newWordsStartSet: data.settings.newWordsStartSet,
                 today,
               })}
             />

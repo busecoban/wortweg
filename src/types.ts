@@ -1,7 +1,7 @@
 export type Article = 'der' | 'die' | 'das'
 export type PartOfSpeech = 'noun' | 'verb' | 'adj' | 'other'
 /** `reverse` shows the meaning and asks for the German word. */
-export type QuestionType = 'meaning' | 'article' | 'sentence' | 'reverse'
+export type QuestionType = 'meaning' | 'article' | 'sentence' | 'reverse' | 'plural' | 'conjugation'
 export type Box = 1 | 2 | 3 | 4 | 5
 
 /** A local calendar day in `YYYY-MM-DD` format. */
@@ -51,8 +51,12 @@ export interface WordProgress {
   lapsed: boolean
   learned: boolean
   wrongCount: number
-  /** Data from earlier versions has no count for reverse questions. */
-  wrongByType: Record<Exclude<QuestionType, 'reverse'>, number> & { reverse?: number }
+  /** Data from earlier versions has no count for reverse, plural and conjugation questions. */
+  wrongByType: Record<Exclude<QuestionType, 'reverse' | 'plural' | 'conjugation'>, number> & {
+    reverse?: number
+    plural?: number
+    conjugation?: number
+  }
   lastSeen: LocalDate
   /** Set by a wrong answer from box 3 on: the next review asks this type again. */
   retryType?: QuestionType
@@ -88,6 +92,12 @@ export interface Settings {
   onboardingSeen?: boolean
   /** The screen for the finished A1–A2 level was closed. */
   levelDoneShown?: boolean
+  /** German if missing. */
+  cardFront?: CardFront
+  /** The level new words come from; A1–A2 before B1 if missing. */
+  newWordsLevel?: Level
+  /** The set of that level the placement test chose to start at. */
+  newWordsStartSet?: string
 }
 
 export interface DailyState {
@@ -96,3 +106,6 @@ export interface DailyState {
   /** Set when the day started with a backlog of reviews: the day then brings no new words. */
   newPaused?: boolean
 }
+
+/** The language on the front of a study card. */
+export type CardFront = 'de' | 'tr'

@@ -364,7 +364,7 @@ describe('settings', () => {
 
       expect(loadData(today).progress).toEqual({})
       expect(loadData(today).settings).toEqual({ newPerDay: 10 })
-      expect(screen.getByText('1 / 3')).toBeInTheDocument()
+      expect(screen.getByText('1 / 4')).toBeInTheDocument()
 
       click('Atla')
 
@@ -975,7 +975,7 @@ describe('onboarding', () => {
 
   beforeEach(() => localStorage.clear())
 
-  test('leads through three pages to the home screen and is not shown again', () => {
+  test('leads through three pages and the choice of the start, and is not shown again', () => {
     renderApp()
     expect(title('Her gün 10 yeni kelime gelir')).toHaveFocus()
     expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
@@ -984,8 +984,10 @@ describe('onboarding', () => {
     expect(title('Doğru bildikçe aralıklar uzar')).toHaveFocus()
     click('İleri')
     expect(title('Konular sırayla gelir')).toHaveFocus()
+    click('İleri')
+    expect(title('Nereden başlayalım?')).toHaveFocus()
     expect(screen.queryByRole('button', { name: 'Atla' })).not.toBeInTheDocument()
-    click('Başlayalım')
+    fireEvent.click(screen.getByRole('button', { name: /^En baştan/ }))
 
     expect(title('Bugün')).toHaveFocus()
     expect(loadData(today).settings.onboardingSeen).toBe(true)
@@ -993,6 +995,53 @@ describe('onboarding', () => {
     cleanup()
     renderApp()
     expect(title('Bugün')).toBeInTheDocument()
+  })
+
+  const openTest = () => {
+    click('İleri')
+    click('İleri')
+    click('İleri')
+    fireEvent.click(screen.getByRole('button', { name: /^Seviye testi/ }))
+  }
+
+  test('a closed test returns to the choice of the start and saves nothing', () => {
+    renderApp()
+    openTest()
+
+    click('Testi kapat')
+
+    expect(title('Nereden başlayalım?')).toBeInTheDocument()
+    expect(loadData(today).settings.onboardingSeen).toBeUndefined()
+  })
+
+  test('the test puts the words answered correctly into box 4', () => {
+    renderApp()
+    openTest()
+
+    // One question per set: the vocabulary has two sets.
+    for (let index = 0; index < 2; index++) {
+      const id = screen.getByRole('heading').textContent.replace(/^.*de-/, '')
+      click(`tr-${id}`)
+    }
+    expect(title('B1’den başlıyorsun')).toHaveFocus()
+    click('Başla')
+
+    const { progress, settings } = loadData(today)
+    expect(Object.values(progress).map((entry) => entry.box)).toEqual([4, 4])
+    expect(settings).toMatchObject({ newWordsLevel: 'B1', onboardingSeen: true })
+    expect(title('Bugün')).toHaveFocus()
+  })
+
+  test('the test starts at the first set with a mistake', () => {
+    renderApp()
+    openTest()
+
+    click('Bilmiyorum')
+    click('Bilmiyorum')
+    click('Başla')
+
+    expect(loadData(today).progress).toEqual({})
+    expect(loadData(today).settings.newWordsStartSet).toBe('a')
   })
 
   test('can be skipped and is not shown again', () => {
@@ -1048,4 +1097,120 @@ test('opens the help page from the settings and returns', () => {
   click('Ayarlara dön')
   expect(screen.getByRole('button', { name: 'Nasıl çalışır?' })).toHaveFocus()
   expect(screen.getByRole('radio', { name: '10' })).toBeChecked()
+})
+
+test('a review from box 3 on can ask the plural of a noun', () => {
+  const house = { ...vocabulary.words[0], pos: 'noun' as const, article: 'das' as const }
+  const words = [{ ...house, de: 'Haus', plural: 'Häuser' }, ...vocabulary.words.slice(1)]
+  store({
+    progress: { a1: makeProgress({ box: 3 }) },
+    daily: { date: today, newIntroducedToday: 10 },
+  })
+  vi.spyOn(Math, 'random').mockReturnValue(0.1)
+  render(<App vocabulary={{ ...vocabulary, words }} />)
+
+  click('Başla')
+
+  expect(screen.getByText('Çoğulunu seç')).toBeInTheDocument()
+})
+
+test('the cards of the new words change nothing', () => {
+  renderApp()
+  const before = loadData(today)
+
+  click('Önce yeni kelimelere kart olarak bak (8)')
+  click('Çevir')
+  click('Sonraki')
+  click('Kartları kapat')
+
+  expect(loadData(today)).toEqual(before)
+  expect(screen.getByRole('heading', { name: 'Bugün' })).toHaveFocus()
+})
+
+test('the level setting chooses where new words come from', () => {
+  store({ settings: { newPerDay: 5, onboardingSeen: true, newWordsLevel: 'B1' } })
+  render(<App vocabulary={makeLevels()} />)
+
+  click('Başla')
+
+  expect(screen.getByRole('heading', { name: /de-b1/ })).toBeInTheDocument()
+})
+
+test('the settings store the level of the new words', () => {
+  renderApp()
+
+  fireEvent.click(screen.getByRole('button', { name: /ayarlar/i }))
+  fireEvent.click(screen.getByRole('radio', { name: 'B1' }))
+
+  expect(loadData(today).settings.newWordsLevel).toBe('B1')
+})
+
+test('the cards of Pratik open a deck and remember the front', () => {
+  store({ progress: { a1: makeProgress({ wrongCount: 1 }), a2: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /^Kartlara bak/ }))
+
+  fireEvent.click(screen.getByRole('radio', { name: 'Türkçe' }))
+  expect(loadData(today).settings.cardFront).toBe('tr')
+  fireEvent.click(screen.getByRole('button', { name: /^Zorlandıklarım 1 kelime/ }))
+
+  expect(screen.getByText('tr-a1')).toBeInTheDocument()
+  expect(screen.getByText('1 / 1')).toBeInTheDocument()
+})
+
+test('a set can be chosen for the cards, with its unseen words', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /^Kartlara bak/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Bir set seç/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^b/ }))
+
+  expect(screen.getByText('1 / 3')).toBeInTheDocument()
+})
+
+test('looking a word up changes nothing', () => {
+  renderApp()
+  const before = loadData(today)
+  click('Kelimelerim')
+  fireEvent.change(screen.getByRole('searchbox'), { target: { value: 'de-b2' } })
+  fireEvent.click(screen.getByRole('button', { name: /de-b2/ }))
+
+  click('Seti aç')
+
+  expect(screen.getByRole('button', { name: 'Kartlara bak' })).toBeInTheDocument()
+  expect(loadData(today)).toEqual(before)
+})
+
+test('the next grammar topic opens from Pratik and changes no word progress', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+
+  fireEvent.click(screen.getByRole('button', { name: /Sıradaki konu/ }))
+  expect(screen.queryByRole('navigation')).not.toBeInTheDocument()
+  click('Geri')
+  expect(screen.getByRole('heading', { name: 'Gramer' })).toHaveFocus()
+  click('Geri')
+
+  expect(screen.getByRole('heading', { name: 'Pratik' })).toHaveFocus()
+  expect(loadData(today).progress).toEqual({ a1: makeProgress() })
+})
+
+test('saves the score of a finished grammar topic', () => {
+  store({ progress: { a1: makeProgress() } })
+  renderApp()
+  click('Pratik')
+  fireEvent.click(screen.getByRole('button', { name: /Sıradaki konu/ }))
+  fireEvent.click(screen.getByRole('button', { name: /^Sorulara geç/ }))
+
+  // The first option each time: a wrong question comes back until it is answered right.
+  for (let turns = 0; !screen.queryByRole('heading', { name: 'Konu bitti' }); turns++) {
+    const options = screen.getAllByRole('button').filter((button) => button.matches('.option'))
+    fireEvent.click(options[turns % options.length])
+    click('Devam')
+  }
+
+  expect(Object.keys(loadData(today).grammarScores ?? {})).toHaveLength(1)
 })

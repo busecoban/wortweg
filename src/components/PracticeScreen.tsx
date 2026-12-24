@@ -1,8 +1,19 @@
-import type { ReactNode } from 'react'
+import { useState, type ReactNode } from 'react'
+import { grammar } from '../data/grammar'
 import { addDays } from '../logic/dates'
+import { getNextTopic, getTopics } from '../logic/grammarRound'
 import { getPracticeWords, PRACTICE_ROUND_SIZE } from '../logic/practice'
 import type { StoredData } from '../storage'
-import type { LocalDate, PracticeMode, PracticeResult, Vocabulary, WordSet } from '../types'
+import type {
+  CardFront,
+  LocalDate,
+  PracticeMode,
+  PracticeResult,
+  Vocabulary,
+  Word,
+  WordSet,
+} from '../types'
+import { CardPicker } from './CardPicker'
 import { ScreenHeader } from './ScreenHeader'
 import { ArticleLabel } from './WordLabel'
 
@@ -11,6 +22,8 @@ const MODE_NAMES: Record<PracticeMode, string> = {
   meaning: 'Anlam',
   article: 'Artikel',
   sentence: 'Cümle',
+  plural: 'Çoğul',
+  conjugation: 'Fiil çekimi',
   hard: 'Zorlandıklarım',
 }
 
@@ -27,6 +40,8 @@ const TILES: { mode: PracticeMode; title: ReactNode; unit: string }[] = [
     unit: 'isim',
   },
   { mode: 'sentence', title: 'Cümle', unit: 'kelime' },
+  { mode: 'plural', title: 'Çoğul', unit: 'isim' },
+  { mode: 'conjugation', title: 'Fiil çekimi', unit: 'fiil' },
   { mode: 'hard', title: 'Zorlandıklarım', unit: 'kelime' },
 ]
 
@@ -37,6 +52,10 @@ interface PracticeScreenProps {
   focusHeading: boolean
   onStart: (mode: PracticeMode) => void
   onSettings: () => void
+  onCards: (words: Word[]) => void
+  onCardFront: (front: CardFront) => void
+  /** Opens a grammar topic, or the list of topics without one. */
+  onGrammar: (topicId?: string) => void
 }
 
 /** Every practice round starts with one tap. */
@@ -47,10 +66,29 @@ export function PracticeScreen({
   focusHeading,
   onStart,
   onSettings,
+  onCards,
+  onCardFront,
+  onGrammar,
 }: PracticeScreenProps) {
+  const nextTopic = getNextTopic(grammar, data.grammarScores ?? {})
+  const [isPickingCards, setPickingCards] = useState(false)
+
   const count = (mode: PracticeMode) => getPracticeWords(mode, vocabulary, data.progress).length
   const seenCount = count('mixed')
   const last = data.lastPractice
+
+  if (isPickingCards) {
+    return (
+      <CardPicker
+        vocabulary={vocabulary}
+        data={data}
+        today={today}
+        onStart={onCards}
+        onFront={onCardFront}
+        onClose={() => setPickingCards(false)}
+      />
+    )
+  }
 
   return (
     <main>
@@ -86,6 +124,26 @@ export function PracticeScreen({
             </span>
           </button>
         ))}
+      </div>
+
+      <h2 className="practice-heading">Kartlar</h2>
+      <button type="button" className="deck" onClick={() => setPickingCards(true)}>
+        <span className="deck-title">Kartlara bak</span>{' '}
+        <span className="deck-note">{seenCount} kelime</span>
+        <span className="deck-note">Soru yok: kelimeyi gör, çevir, sonrakine geç.</span>
+      </button>
+
+      <h2 className="practice-heading">Gramer</h2>
+      <div className="deck-list">
+        {nextTopic && (
+          <button type="button" className="deck" onClick={() => onGrammar(nextTopic.id)}>
+            <span className="deck-title">{nextTopic.titleTr}</span>{' '}
+            <span className="deck-note">Sıradaki konu</span>
+          </button>
+        )}
+        <button type="button" className="secondary-button" onClick={() => onGrammar()}>
+          Bütün konular ({getTopics(grammar).length})
+        </button>
       </div>
 
       {last && (

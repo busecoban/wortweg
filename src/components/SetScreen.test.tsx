@@ -26,6 +26,7 @@ function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
       onLearn={onLearn}
       onPractise={onPractise}
       onClose={() => {}}
+      onCards={() => {}}
       onSettings={() => {}}
     />,
   )
@@ -110,6 +111,7 @@ test('lists the words of an earlier level that were seen, apart from the others'
       onLearn={() => {}}
       onPractise={() => {}}
       onClose={() => {}}
+      onCards={() => {}}
       onSettings={() => {}}
     />,
   )

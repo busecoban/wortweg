@@ -1,13 +1,16 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { addDays } from '../logic/dates'
 import { getLevels, getWordLevel } from '../logic/levels'
 import type { ProgressById } from '../logic/session'
 import { getStage, isHard, STAGE_NAMES } from '../logic/stages'
 import { searchWords } from '../logic/search'
+import { getVerb } from '../logic/verbs'
 import type { LocalDate, Vocabulary, Word, WordProgress } from '../types'
 import { SearchIcon } from './icons'
 import { ScreenHeader } from './ScreenHeader'
 import { WordLabel } from './WordLabel'
+import { VerbList } from './VerbList'
+import { WordPage } from './WordPage'
 
 /** The number of words that are shown before the button for older ones. */
 export const PAGE_SIZE = 30
@@ -35,19 +38,37 @@ interface WordsScreenProps {
   today: LocalDate
   focusHeading: boolean
   onSettings: () => void
+  /** Leaves for the page of a set on the route. */
+  onOpenSet: (setId: string) => void
+  onPractiseVerb: (wordId: string) => void
 }
 
-/** The words that were asked before, the last seen first. */
+/**
+ * The words that were asked before, the last seen first. The search looks at every word of the
+ * app.
+ */
 export function WordsScreen({
   vocabulary,
   progress,
   today,
   focusHeading,
   onSettings,
+  onOpenSet,
+  onPractiseVerb,
 }: WordsScreenProps) {
+  const [tab, setTab] = useState<'words' | 'verbs'>('words')
+  const hasVerbs = vocabulary.words.some((word) => getVerb(word))
   const [filter, setFilter] = useState<Filter>('learning')
   const [query, setQuery] = useState('')
   const [pages, setPages] = useState(1)
+  const [openWord, setOpenWord] = useState<Word | null>(null)
+  /** The word whose page was just closed; its row gets the focus back. */
+  const [closedWordId, setClosedWordId] = useState<string>()
+  const closedRow = useRef<HTMLButtonElement>(null)
+
+  useEffect(() => {
+    if (!openWord) closedRow.current?.focus()
+  }, [openWord])
 
   const seen = vocabulary.words
     .filter((word) => progress[word.id] !== undefined)
@@ -55,12 +76,59 @@ export function WordsScreen({
   const { matches } = FILTERS.find((entry) => entry.filter === filter)!
   const isSearching = query.trim() !== ''
   const showLevel = getLevels(vocabulary).length > 1
-  // The search looks at all seen words, whatever filter is chosen.
+  // The search looks at every word, whatever filter is chosen.
   const found = isSearching
-    ? searchWords(seen, query)
+    ? searchWords(vocabulary.words, query)
     : seen.filter((word) => matches(progress[word.id]))
-  const shown = found.slice(0, pages * PAGE_SIZE)
-  const olderCount = Math.min(PAGE_SIZE, found.length - shown.length)
+  // Search results show the seen words first.
+  const sorted = isSearching
+    ? [...found].sort((a, b) => Number(!progress[a.id]) - Number(!progress[b.id]))
+    : found
+  const shown = sorted.slice(0, pages * PAGE_SIZE)
+  const moreCount = Math.min(PAGE_SIZE, sorted.length - shown.length)
+
+  function renderRows(words: Word[]) {
+    return (
+      <ul className="my-words">
+        {words.map((word) => (
+          <li key={word.id}>
+            <button
+              ref={word.id === closedWordId ? closedRow : undefined}
+              type="button"
+              onClick={() => {
+                setClosedWordId(word.id)
+                setOpenWord(word)
+              }}
+            >
+              <span className="word-text">
+                <span>
+                  <WordLabel word={word} showPlural={isSearching} />
+                  {showLevel && (
+                    <small className="level-tag">{getWordLevel(word, vocabulary)}</small>
+                  )}
+                </span>
+                <span>{word.tr}</span>
+              </span>
+              <span>{describeProgress(progress[word.id])}</span>
+            </button>
+          </li>
+        ))}
+      </ul>
+    )
+  }
+
+  if (openWord) {
+    return (
+      <WordPage
+        word={openWord}
+        set={vocabulary.sets.find((set) => set.id === openWord.setId)!}
+        entry={progress[openWord.id]}
+        onOpenSet={onOpenSet}
+        onPractiseVerb={onPractiseVerb}
+        onClose={() => setOpenWord(null)}
+      />
+    )
+  }
 
   return (
     <main>
@@ -71,6 +139,30 @@ export function WordsScreen({
         onSettings={onSettings}
       />
 
+      {hasVerbs && (
+        <div className="tabs" role="group" aria-label="Liste">
+          <button type="button" aria-pressed={tab === 'words'} onClick={() => setTab('words')}>
+            Kelimeler
+          </button>
+          <button type="button" aria-pressed={tab === 'verbs'} onClick={() => setTab('verbs')}>
+            Fiiller
+          </button>
+        </div>
+      )}
+
+      {tab === 'verbs' ? (
+        <VerbList
+          vocabulary={vocabulary}
+          progress={progress}
+          focusedId={closedWordId}
+          focusRef={closedRow}
+          onOpen={(word) => {
+            setClosedWordId(word.id)
+            setOpenWord(word)
+          }}
+        />
+      ) : (
+        <>
       <label className="search">
         <SearchIcon />
         <input
@@ -106,32 +198,41 @@ export function WordsScreen({
         <p className="route-hint">{describeEmpty(seen.length, isSearching)}</p>
       )}
 
-      {groupByDay(shown, progress).map(([date, words]) => (
-        <section key={date}>
-          <h2 className="day-title">{describeDay(date, today)}</h2>
-          <ul className="my-words">
-            {words.map((word) => (
-              <li key={word.id}>
-                <div>
-                  <span>
-                    <WordLabel word={word} />
-                    {showLevel && (
-                      <small className="level-tag">{getWordLevel(word, vocabulary)}</small>
-                    )}
-                  </span>
-                  <span>{word.tr}</span>
-                </div>
-                <span>{describeProgress(progress[word.id])}</span>
-              </li>
-            ))}
-          </ul>
-        </section>
-      ))}
+      {isSearching ? (
+        <>
+          {found.length > 0 && (
+            <p className="route-hint" role="status">
+              {found.length} sonuç · uygulamadaki bütün kelimelerde
+            </p>
+          )}
+          {[
+            ['Gördüklerin', shown.filter((word) => progress[word.id])],
+            ['Henüz görmediklerin', shown.filter((word) => !progress[word.id])],
+          ].map(
+            ([title, words]) =>
+              words.length > 0 && (
+                <section key={title as string}>
+                  <h2 className="day-title">{title as string}</h2>
+                  {renderRows(words as Word[])}
+                </section>
+              ),
+          )}
+        </>
+      ) : (
+        groupByDay(shown, progress).map(([date, words]) => (
+          <section key={date}>
+            <h2 className="day-title">{describeDay(date, today)}</h2>
+            {renderRows(words)}
+          </section>
+        ))
+      )}
 
-      {olderCount > 0 && (
+      {moreCount > 0 && (
         <button type="button" className="secondary-button" onClick={() => setPages(pages + 1)}>
-          Daha eski {olderCount} kelimeyi göster
+          {isSearching ? `${moreCount} sonuç daha göster` : `Daha eski ${moreCount} kelimeyi göster`}
         </button>
+      )}
+        </>
       )}
     </main>
   )
@@ -153,12 +254,14 @@ function describeDay(date: LocalDate, today: LocalDate): string {
   return new Date(`${date}T12:00`).toLocaleDateString('tr-TR', { day: 'numeric', month: 'long' })
 }
 
-function describeProgress({ box, learned, wrongCount }: WordProgress): string {
+function describeProgress(entry: WordProgress | undefined): string {
+  if (!entry) return 'görmedin'
+  const { box, learned, wrongCount } = entry
   const state = learned ? STAGE_NAMES.learned : `Kutu ${box}`
   return wrongCount > 0 ? `${state} · ${wrongCount} yanlış` : state
 }
 
 function describeEmpty(seenCount: number, isSearching: boolean): string {
-  if (seenCount === 0) return 'Henüz kelime yok. Bugün ekranından başla.'
-  return isSearching ? 'Aramaya uyan kelime yok.' : 'Bu filtrede kelime yok.'
+  if (isSearching) return 'Uygulamada yok.'
+  return seenCount === 0 ? 'Henüz kelime yok. Bugün ekranından başla.' : 'Bu filtrede kelime yok.'
 }

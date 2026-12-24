@@ -42,17 +42,17 @@ This document describes how Wortweg is built: the order of work, the design deci
 **Design follow-ups**
 - [x] [Step 22: Bottom bar](#step-22-bottom-bar)
 - [x] [Step 23: Reading words aloud](#step-23-reading-words-aloud)
-- [ ] [Step 24: Placement test](#step-24-placement-test)
+- [x] [Step 24: Placement test](#step-24-placement-test)
 - [x] [Step 25: Reverse question](#step-25-reverse-question)
 - [x] [Step 26: Studied days and weekly goal](#step-26-studied-days-and-weekly-goal)
 - [ ] [Step 27: Milestones and finished sets](#step-27-milestones-and-finished-sets)
 - [ ] [Step 28: Grouped settings](#step-28-grouped-settings)
 - [ ] [Step 29: Optional Google sign-in](#step-29-optional-google-sign-in)
-- [ ] [Step 30: Card study mode](#step-30-card-study-mode)
-- [ ] [Step 31: Plural question](#step-31-plural-question)
-- [ ] [Step 32: Verb conjugation](#step-32-verb-conjugation)
-- [ ] [Step 33: Dictionary search](#step-33-dictionary-search)
-- [ ] [Step 34: Grammar topics](#step-34-grammar-topics)
+- [x] [Step 30: Card study mode](#step-30-card-study-mode)
+- [x] [Step 31: Plural question](#step-31-plural-question)
+- [x] [Step 32: Verb conjugation](#step-32-verb-conjugation)
+- [x] [Step 33: Dictionary search](#step-33-dictionary-search)
+- [x] [Step 34: Grammar topics](#step-34-grammar-topics)
 
 Steps 1–18 and 22 are done. The open steps depend on each other as follows; steps that are not listed can be done at any time:
 
@@ -63,7 +63,7 @@ Steps 1–18 and 22 are done. The open steps depend on each other as follows; st
 | 28 | 20 and 24, because it groups their settings |
 | 33 | 32, because verb results open its table |
 
-Next after the Google sign-in release: verb conjugation with its tenses (Step 32), then the grammar topics (Step 34).
+Open: the milestones (Step 27) and the grouped settings (Step 28; its level setting is already in).
 
 ## Development workflow
 
@@ -686,7 +686,11 @@ Practise and look up the forms of the verbs in the app.
 - A question is a sentence with a gap, the infinitive below it and a tag naming the tense, with three options; separable verbs and compound tenses get two-part options ("rufe … an")
 - It joins the sentence and reverse questions for verbs: Präsens from box 3, Perfekt and Präteritum from box 4, Plusquamperfekt and Futur from box 5; boxes 1 and 2 are unchanged
 - A card shows a short line ("fahren · er fährt · fuhr · ist gefahren") that opens the table, with tense chips that scroll sideways
+- The table is a sheet as in the approved design: the verb and its Turkish meaning on top, the tense chips below, one row per subject, forms with a changed stem in bold with a note that says what changes (a → ä), and a "Kapat" button
 - Pratik gets a "Fiil çekimi" tile
+- Kelimelerim gets two tabs, "Kelimeler" (the list as it is) and "Fiiller"
+- "Fiiller" has a search box and the filters Gördüklerim, Düzensiz, Ayrılan and Hepsi (all A1–A2 verbs, unseen ones included); a row shows the infinitive, the short forms and the meaning
+- The verb detail page shows the meaning and tags (düzensiz, Perfekt with sein), the three main forms, the tense chips with the table of the chosen tense, an example sentence, the word's box and set, and "Bu fiilin çekimini pratik et"
 
 **Tests**
 - Data validation: every verb has every form; the three options of a question differ
@@ -703,7 +707,7 @@ Search all the words of the app, not only the seen ones.
 - The search field of Kelimelerim looks through every word, by the German word or the Turkish meaning, also without umlauts ("hauser" finds "Häuser")
 - Results are grouped into seen words, with their box, and words not seen yet
 - A word opens its own page: article, plural, meaning, example sentence, its set and a button that opens the set
-- A verb result shows its principal parts and opens the conjugation table (Step 32)
+- A verb result shows its principal parts and opens the conjugation table (added with Step 32)
 - A search without a match says the word is not in the app
 - Looking a word up changes no progress and does not count as seen
 

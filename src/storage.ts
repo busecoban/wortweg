@@ -1,7 +1,10 @@
 import { addDays } from './logic/dates'
+import type { GrammarScores } from './logic/grammarRound'
+import { LEVELS } from './logic/levels'
 import { getDaily, type ProgressById } from './logic/session'
 import type {
   DailyState,
+  Level,
   LocalDate,
   PracticeResult,
   Settings,
@@ -17,7 +20,7 @@ const VERSION = 1
 export const NEW_PER_DAY_OPTIONS = [5, 10, 15, 20]
 const DEFAULT_NEW_PER_DAY = 10
 /** The types that also have a practice mode of their own. */
-const PRACTICE_TYPES = ['meaning', 'article', 'sentence']
+const PRACTICE_TYPES = ['meaning', 'article', 'sentence', 'plural', 'conjugation']
 const QUESTION_TYPES = [...PRACTICE_TYPES, 'reverse']
 
 /** Everything the app stores on the device; exported files have the same format. */
@@ -29,6 +32,8 @@ export interface StoredData {
   lastPractice?: PracticeResult
   /** The days with an answer in a session or with a finished practice round. */
   studiedDays?: LocalDate[]
+  /** Best score of each finished grammar topic. */
+  grammarScores?: GrammarScores
 }
 
 /** Data of a fresh start: no progress, default settings. */
@@ -110,11 +115,20 @@ function isStoredData(value: unknown): value is StoredData {
       typeof value.settings.onboardingSeen === 'boolean') &&
     (value.settings.levelDoneShown === undefined ||
       typeof value.settings.levelDoneShown === 'boolean') &&
+    (value.settings.newWordsLevel === undefined ||
+      LEVELS.includes(value.settings.newWordsLevel as Level)) &&
+    (value.settings.newWordsStartSet === undefined ||
+      typeof value.settings.newWordsStartSet === 'string') &&
+    (value.settings.cardFront === undefined ||
+      value.settings.cardFront === 'de' ||
+      value.settings.cardFront === 'tr') &&
     isRecord(value.daily) &&
     isLocalDate(value.daily.date) &&
     isCount(value.daily.newIntroducedToday) &&
     (value.daily.newPaused === undefined || typeof value.daily.newPaused === 'boolean') &&
     (value.lastPractice === undefined || isPracticeResult(value.lastPractice)) &&
+    (value.grammarScores === undefined ||
+      (isRecord(value.grammarScores) && Object.values(value.grammarScores).every(isCount))) &&
     (value.studiedDays === undefined ||
       (Array.isArray(value.studiedDays) && value.studiedDays.every(isLocalDate)))
   )
@@ -135,6 +149,8 @@ function isWordProgress(value: unknown): value is WordProgress {
     isCount(value.wrongByType.article) &&
     isCount(value.wrongByType.sentence) &&
     (value.wrongByType.reverse === undefined || isCount(value.wrongByType.reverse)) &&
+    (value.wrongByType.plural === undefined || isCount(value.wrongByType.plural)) &&
+    (value.wrongByType.conjugation === undefined || isCount(value.wrongByType.conjugation)) &&
     (value.firstDay === undefined || isFirstDay(value.firstDay)) &&
     (value.skipCheck === undefined || typeof value.skipCheck === 'boolean')
   )

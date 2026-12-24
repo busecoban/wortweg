@@ -194,6 +194,26 @@ describe('optional fields', () => {
   })
 })
 
+describe('grammar scores', () => {
+  test('survive export and import', () => {
+    const data = makeData({ grammarScores: { 'a1-1-1': 9 } })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+})
+
+describe('plural answers', () => {
+  test('are kept, with the retry and the practice round', () => {
+    const wrongByType = { meaning: 0, article: 0, sentence: 0, plural: 1 }
+    const data = makeData({
+      progress: { a1: makeProgress({ box: 3, retryType: 'plural', wrongByType }) },
+      lastPractice: { mode: 'plural', date: TODAY, correct: 2, total: 3 },
+    })
+
+    expect(parseData(serializeData(data), TODAY)).toEqual(data)
+  })
+})
+
 describe('the removed read-aloud setting', () => {
   test('does not keep older data from loading', () => {
     const data = { ...makeData(), settings: { newPerDay: 10, readAloud: true } }

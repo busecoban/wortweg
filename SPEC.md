@@ -4,11 +4,13 @@
 A mobile-first, offline PWA for learning German vocabulary (word, article, plural and meaning), first at A1–A2 and then at B1, through a route of themed sets and Leitner spaced repetition. CI/CD is set up before any feature work, and tests run on every push.
 
 ## MVP features
-- [x] **Four question types:** every card is a 3-option multiple choice question, and the app checks the answer:
+- [x] **Six question types:** every card is a 3-option multiple choice question, and the app checks the answer:
   - *Meaning:* `das Haus` is shown, pick the Turkish meaning (ev / araba / okul).
   - *Article:* `Haus` is shown, pick der / die / das (nouns only).
   - *Sentence:* `Wir wohnen in einem großen ___.` is shown, pick the missing word.
   - *Reverse:* the Turkish meaning is shown; choose the German word.
+  - *Plural:* `das Haus` is shown, pick the plural (nouns from box 3 on whose plural differs from the singular).
+  - *Verb form:* a gap sentence with its subject, infinitive and tense; pick the form. It shows no translation.
   After each answer the full card is shown: article + word + plural, Turkish meaning, the sentence and its Turkish translation.
 - [x] **Practice modes:** besides the daily session, a mixed round, one mode for each question type and one for the hard words can be played at any time (see rules below).
 - [x] **Leitner spaced repetition:** five boxes; the box decides both the review interval and the question type (see rules below). A correct answer moves the word up a box. A wrong answer keeps the word in its box and brings it back **tomorrow**; the next correct answer does not move it yet. A word the user already knows can be skipped. Every wrong answer is counted per word and per question type.
@@ -58,7 +60,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 3. For each card the user picks one of three options. The correct option gets a solid border and a check mark, a wrong choice a dashed border and a cross. Then the full card is shown with article colours. Then Next. A new word that was answered correctly can also be skipped as already known.
 4. At the end a short summary: how many correct, the days of this week (after the daily task), how many come back tomorrow.
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
-6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. A search looks at all of them; filters show the words being learned, the hard ones, the ones known well and the learned ones.
+6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. Filters show the words being learned, the hard ones, the ones known well and the learned ones. The search looks at every word of the app, by the German word, its plural or the meaning, with or without umlauts; the seen words come first. A word opens its page with plural, meaning, example sentence and set. Looking a word up changes no progress.
 7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
 8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export, import or reset their progress and read the help page. While signed in, export and import are hidden and the settings button shows the first letter of the account.
 
@@ -68,12 +70,12 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 | --- | --- | --- | --- |
 | 1 | 1 day | meaning | meaning |
 | 2 | 2 days | meaning | meaning |
-| 3 | 4 days | article or reverse | sentence or reverse |
-| 4 | 7 days | sentence or reverse | sentence or reverse |
-| 5 | 14 days | sentence or reverse | sentence or reverse |
+| 3 | 4 days | article, plural or reverse | sentence or reverse |
+| 4 | 7 days | sentence, plural or reverse | sentence or reverse |
+| 5 | 14 days | sentence, plural or reverse | sentence or reverse |
 
 - A new word enters box 1 the first time it is asked.
-- A **reverse** question shows the Turkish meaning and asks for the German word, nouns with their article. From box 3 on, each review is a reverse question with a chance of one half; after a wrong answer the next review asks the same type again (`retryType`). Its options mix articles.
+- A **reverse** question shows the Turkish meaning and asks for the German word, nouns with their article. From box 3 on, each review is a reverse question with a chance of one half (one third for a noun with a plural question, which then has the same chance); after a wrong answer the next review asks the same type again (`retryType`). Its options mix articles.
 - **First day:** a new word that was answered correctly is asked again the same day with its other question types (nouns: article, then sentence; other words: sentence). If all are correct it moves to box 3, due in 2 days. A wrong one ends this and counts like any wrong answer. What is not answered by the end of the day is dropped.
 - **Already known:** after a correct first answer the user can skip the word. It moves to box 4 and is checked after 7 days. The next card follows at once, without a page in between, and this can be undone there until that card is left with Next. If the check is wrong, the word goes back to box 1. This is the only case in which a word moves down.
 - Correct in box 5 → the word is **learned** and is asked again only in practice.
@@ -87,13 +89,45 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 
 ### Practice
 
-- Modes: mixed, meaning, article (nouns only), sentence and hard words. A set page starts a mixed round with the words of that set. Mixed and hard rounds choose a question type for each word.
+- Modes: mixed, meaning, article (nouns only), sentence, plural (nouns with a plural to ask for, in any box) and hard words. A set page starts a mixed round with the words of that set. Mixed and hard rounds choose a question type for each word.
 - A hard word has at least one wrong answer and is not learned yet.
 - Practice uses words that were asked at least once, including learned words.
 - A round has 10 different words in random order, or fewer if fewer qualify.
 - Practice never changes the progress of a word or the daily counters. Only the result of the last finished round is stored.
 
 All of these rules live in pure functions (`schedule`, `pickSession`, `pickPracticeRound`, `pickDistractors`) so they can be unit tested without the UI.
+
+### Level
+
+- A setting chooses where new words come from: A1–A2 (default) or B1. The words of the other level follow once the chosen one has no unseen words left. Reviews of seen words continue.
+
+### Placement test
+
+- The last introduction page offers to start at A1–A2, take the test or start at B1. The settings repeat the test.
+- 30 meaning questions, one word per set, from easy to hard (18 A1–A2, 12 B1), with "Bilmiyorum". No answer is shown.
+- With at least 80% of the A1–A2 answers right, new words start at B1, else at the first A1–A2 set of the test with a mistake.
+- Only new words answered correctly go to box 4 and are checked after a week. Other progress does not change. Closing the test changes nothing.
+
+### Verb forms
+
+- Every verb has all its forms offline: Präsens, Präteritum, Perfekt, Plusquamperfekt, Futur I and II, Konjunktiv II and Imperativ.
+- A conjugation question is a gap sentence with its subject, the infinitive and the tense, with three options; two-part forms fill two gaps. From box 3 on, a verb review asks a form, the German word or the sentence with a chance of one third each. Box 3 asks Präsens, box 4 also Perfekt and Präteritum, box 5 also Plusquamperfekt and Futur.
+- Pratik has a "Fiil çekimi" round (every tense but the imperative, which has no gap sentence).
+- After an answer, a verb card shows its short line, which opens the table.
+- Kelimelerim has a "Fiiller" tab with search and the filters Gördüklerim, Düzensiz, Ayrılan and Hepsi. A verb page shows tags, principal parts, the table and starts a round with that verb.
+
+### Grammar
+
+- A1 topics in units: a short rule in Turkish, a table, three examples and 10 multiple-choice questions.
+- A wrong answer shows the correct sentence and a reason, and the question comes back at the end. The end shows the score of the first tries, the wrong answers, the next topic and a repeat of the wrong ones.
+- Pratik shows the next topic without a score. Best scores are stored with the progress and are part of the backup. Grammar changes no word progress.
+
+### Study cards
+
+- Cards without questions. The front shows the German word, or the meaning if the setting says so; turning a card shows the word, its plural, the meaning and the example sentence.
+- Buttons and swipes lead to the next and the previous card. "Tekrar göster" puts a card at the end of the deck; those cards are listed at the end and can be looked through again.
+- Decks: the new words of today, hard words, all seen words, or one set (also its unseen words). Cards open from Bugün, Pratik and the set page.
+- Looking at cards changes no progress, and a card does not count as asked.
 
 ## Data model
 
@@ -107,7 +141,7 @@ Content rules:
 - Reference material is never committed. Only the words themselves (headword, article, plural) go into the repo; the grouping into sets is our own.
 
 ### Progress in `localStorage` (key `wortweg:v1`)
-- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped), `retryType` (optional, the type of the last wrong answer from box 3 on).
+- **WordProgress:** `box` (1-5), `dueDate` (`YYYY-MM-DD`), `lapsed` (boolean), `learned` (boolean), `wrongCount` (number), `wrongByType` (`{ meaning, article, sentence, reverse?, plural? }`), `lastSeen` (`YYYY-MM-DD`), `firstDay` (optional, the question types still open today), `skipCheck` (optional, the word was skipped), `retryType` (optional, the type of the last wrong answer from box 3 on).
 - **Settings:** `newPerDay` (default 10), `levelDoneShown` (optional, the A1–A2 finished screen was closed).
 - **Last practice:** `lastPractice` (optional): mode, set, date, correct and total.
 - **Studied days:** `studiedDays` (optional): the days with an answer in a session or a finished practice round.
