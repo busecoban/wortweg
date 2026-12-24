@@ -91,8 +91,37 @@ test('shows older words on request', () => {
   expect(screen.queryByRole('button', { name: /^Daha eski/ })).not.toBeInTheDocument()
 })
 
+test('lists every word from A to Z, seen or not', () => {
+  renderWords({ a2: makeProgress() })
+
+  click(/^Hepsi 6/)
+
+  expect(getWords()).toHaveLength(6)
+  expect(getWords().slice(0, 2)).toEqual(['de-a1tr-a1görmedin', 'de-a2tr-a2Kutu 1'])
+  expect(getDays()).toEqual([])
+})
+
+test('shows the rest of all words on request', () => {
+  const size = PAGE_SIZE + 2
+  renderWords({}, size)
+  expect(getWords()).toHaveLength(PAGE_SIZE)
+
+  click(/^2 kelime daha göster/)
+
+  expect(getWords()).toHaveLength(size)
+})
+
+test('starts with all words before the first one was seen', () => {
+  renderWords({})
+
+  expect(screen.getByRole('button', { name: /^Hepsi/ })).toHaveAttribute('aria-pressed', 'true')
+  expect(getWords()).toHaveLength(6)
+})
+
 test('says where to start before the first word', () => {
   renderWords({})
+
+  click(/^Öğreniliyor 0/)
 
   expect(screen.getByText(/Henüz kelime yok/)).toBeInTheDocument()
 })

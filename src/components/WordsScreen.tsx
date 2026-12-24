@@ -15,9 +15,14 @@ import { WordPage } from './WordPage'
 /** The number of words that are shown before the button for older ones. */
 export const PAGE_SIZE = 30
 
-type Filter = 'learning' | 'hard' | 'known' | 'learned'
+type Filter = 'learning' | 'hard' | 'known' | 'learned' | 'all'
 
-const FILTERS: { filter: Filter; name: string; matches: (entry: WordProgress) => boolean }[] = [
+/** "Hepsi" comes after these: it lists every word of the app, seen or not. */
+const FILTERS: {
+  filter: Exclude<Filter, 'all'>
+  name: string
+  matches: (entry: WordProgress) => boolean
+}[] = [
   {
     filter: 'learning',
     name: STAGE_NAMES.learning,
@@ -44,8 +49,8 @@ interface WordsScreenProps {
 }
 
 /**
- * The words that were asked before, the last seen first. The search looks at every word of the
- * app.
+ * The words that were asked before, the last seen first, or all words from A to Z. The search looks
+ * at every word of the app.
  */
 export function WordsScreen({
   vocabulary,
@@ -58,7 +63,10 @@ export function WordsScreen({
 }: WordsScreenProps) {
   const [tab, setTab] = useState<'words' | 'verbs'>('words')
   const hasVerbs = vocabulary.words.some((word) => getVerb(word))
-  const [filter, setFilter] = useState<Filter>('learning')
+  // Before the first session the other filters are empty.
+  const [filter, setFilter] = useState<Filter>(() =>
+    vocabulary.words.some((word) => progress[word.id]) ? 'learning' : 'all',
+  )
   const [query, setQuery] = useState('')
   const [pages, setPages] = useState(1)
   const [openWord, setOpenWord] = useState<Word | null>(null)
@@ -73,19 +81,30 @@ export function WordsScreen({
   const seen = vocabulary.words
     .filter((word) => progress[word.id] !== undefined)
     .sort((a, b) => progress[b.id].lastSeen.localeCompare(progress[a.id].lastSeen))
-  const { matches } = FILTERS.find((entry) => entry.filter === filter)!
   const isSearching = query.trim() !== ''
   const showLevel = getLevels(vocabulary).length > 1
   // The search looks at every word, whatever filter is chosen.
-  const found = isSearching
-    ? searchWords(vocabulary.words, query)
-    : seen.filter((word) => matches(progress[word.id]))
+  const found = isSearching ? searchWords(vocabulary.words, query) : listFilter(filter)
   // Search results show the seen words first.
   const sorted = isSearching
     ? [...found].sort((a, b) => Number(!progress[a.id]) - Number(!progress[b.id]))
     : found
   const shown = sorted.slice(0, pages * PAGE_SIZE)
   const moreCount = Math.min(PAGE_SIZE, sorted.length - shown.length)
+
+  function listFilter(wanted: Filter): Word[] {
+    if (wanted === 'all') {
+      return [...vocabulary.words].sort((a, b) => a.de.localeCompare(b.de, 'de'))
+    }
+    const { matches } = FILTERS.find((entry) => entry.filter === wanted)!
+    return seen.filter((word) => matches(progress[word.id]))
+  }
+
+  function chooseFilter(wanted: Filter) {
+    setFilter(wanted)
+    setQuery('')
+    setPages(1)
+  }
 
   function renderRows(words: Word[]) {
     return (
@@ -183,15 +202,18 @@ export function WordsScreen({
             key={entry.filter}
             type="button"
             aria-pressed={!isSearching && entry.filter === filter}
-            onClick={() => {
-              setFilter(entry.filter)
-              setQuery('')
-              setPages(1)
-            }}
+            onClick={() => chooseFilter(entry.filter)}
           >
             {entry.name} {seen.filter((word) => entry.matches(progress[word.id])).length}
           </button>
         ))}
+        <button
+          type="button"
+          aria-pressed={!isSearching && filter === 'all'}
+          onClick={() => chooseFilter('all')}
+        >
+          Hepsi {vocabulary.words.length}
+        </button>
       </div>
 
       {found.length === 0 && (
@@ -218,6 +240,8 @@ export function WordsScreen({
               ),
           )}
         </>
+      ) : filter === 'all' ? (
+        renderRows(shown)
       ) : (
         groupByDay(shown, progress).map(([date, words]) => (
           <section key={date}>
@@ -229,7 +253,11 @@ export function WordsScreen({
 
       {moreCount > 0 && (
         <button type="button" className="secondary-button" onClick={() => setPages(pages + 1)}>
-          {isSearching ? `${moreCount} sonuç daha göster` : `Daha eski ${moreCount} kelimeyi göster`}
+          {isSearching
+            ? `${moreCount} sonuç daha göster`
+            : filter === 'all'
+              ? `${moreCount} kelime daha göster`
+              : `Daha eski ${moreCount} kelimeyi göster`}
         </button>
       )}
         </>

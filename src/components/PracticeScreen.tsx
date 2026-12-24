@@ -134,7 +134,7 @@ export function PracticeScreen({
       </button>
 
       <h2 className="practice-heading">Gramer</h2>
-      <div className="deck-list">
+      <div className="deck-list deck-inline">
         {nextTopic && (
           <button type="button" className="deck" onClick={() => onGrammar(nextTopic.id)}>
             <span className="deck-title">{nextTopic.titleTr}</span>{' '}
