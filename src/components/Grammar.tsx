@@ -37,7 +37,7 @@ export function Grammar({ topicId, direct, scores, onScore, onClose }: GrammarPr
       next={topics[topics.indexOf(topic) + 1]}
       onScore={(score) => onScore(topic.id, score)}
       onOpen={setOpenId}
-      closeName={direct ? 'Rotaya dön' : 'Bütün konular'}
+      closeName={direct ? 'Geri dön' : 'Bütün konular'}
       onClose={direct ? onClose : () => setOpenId(undefined)}
     />
   )

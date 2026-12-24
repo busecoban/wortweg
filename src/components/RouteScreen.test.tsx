@@ -3,6 +3,7 @@ import { expect, test, vi } from 'vitest'
 import type { ProgressById } from '../logic/session'
 import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
 import { RouteScreen } from './RouteScreen'
+import { vocabulary as allWords } from '../data/vocabulary'
 import { grammar } from '../data/grammar'
 import { getTopics } from '../logic/grammarRound'
 
@@ -122,4 +123,29 @@ test('shows the topics with their scores and marks the next one', () => {
   expect(next).toHaveTextContent('Sıradaki')
   fireEvent.click(screen.getByRole('button', { name: `${second.titleTr} konusu` }))
   expect(onOpenTopic).toHaveBeenCalledWith(second.id)
+})
+
+test('names the number of verbs of a set that has some', () => {
+  const vocabulary = makeVocabulary({ a: 3, b: 3 })
+  render(
+    <RouteScreen
+      vocabulary={{
+        ...vocabulary,
+        // A verb of the app, so that its forms are known.
+        words: vocabulary.words.map((word) =>
+          word.id === 'a1' ? { ...allWords.words.find((entry) => entry.de === 'gehen')!, setId: 'a' } : word,
+        ),
+      }}
+      progress={{}}
+      focusHeading={false}
+      closedSetId={null}
+      {...noGrammar}
+      onOpenSet={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+
+  const [withVerb, without] = screen.getAllByRole('listitem')
+  expect(withVerb).toHaveTextContent('1 fiil · çekim pratiği')
+  expect(without).not.toHaveTextContent('fiil')
 })

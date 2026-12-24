@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import { App } from './App'
+import { vocabulary as allWords } from './data/vocabulary'
 import { makeLevels, makeProgress, makeVocabulary } from './logic/testData'
 import { useAppUpdate } from './useAppUpdate'
 import { loadData, saveData, serializeData, type StoredData } from './storage'
@@ -1237,4 +1238,15 @@ test('a topic opened on the route leads back to it', () => {
 
   expect(screen.getByRole('button', { name: 'Gramer' })).toHaveAttribute('aria-pressed', 'true')
   expect(row()).toHaveFocus()
+})
+
+test('the verb round of a set page asks verbs that were never seen', () => {
+  const gehen = { ...allWords.words.find((entry) => entry.de === 'gehen')!, setId: 'a' }
+  render(<App vocabulary={{ ...vocabulary, words: [...vocabulary.words, gehen] }} />)
+  click('Rota')
+  click('a kelimeleri')
+
+  click('Bu fiillerin çekimini pratik et')
+
+  expect(screen.getByText('Fiili çek')).toBeInTheDocument()
 })

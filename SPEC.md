@@ -40,7 +40,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
 - **Size:** 1,459 new words in 72 sets, on top of 1,427 A1–A2 words in 63 sets. Regional variants, feminine job titles with the same Turkish meaning and duplicates of known words are left out.
 - **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
-- **Levels on screen:** the route has a tab for each level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
+- **Levels on screen:** the route has a picker for the level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
 
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
