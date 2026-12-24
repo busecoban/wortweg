@@ -1412,7 +1412,8 @@ legend.settings-title {
   grid-column: 1 / -1;
 }
 
-.deck-list .deck-title + .deck-note:last-child {
+/* A short note beside the title; a sentence belongs under it, as above. */
+.deck-inline .deck-note:last-child {
   grid-column: auto;
 }
 

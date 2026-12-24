@@ -1214,3 +1214,14 @@ test('saves the score of a finished grammar topic', () => {
 
   expect(Object.keys(loadData(today).grammarScores ?? {})).toHaveLength(1)
 })
+
+test('the sentences of the start choices stay under their titles', () => {
+  store({ settings: { newPerDay: 10 } })
+  renderApp()
+  for (let page = 1; page < 4; page++) click('İleri')
+
+  const choice = screen.getByRole('button', { name: /^Seviye testi/ })
+
+  // jsdom has no layout: the class is what puts a note beside the title.
+  expect(choice.closest('.deck-inline')).toBeNull()
+})

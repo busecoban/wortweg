@@ -94,7 +94,7 @@ export function CardPicker({
       </header>
 
       {isChoosingSet ? (
-        <div className="deck-list">
+        <div className="deck-list deck-inline">
           {sets.map((set) => (
             <button
               key={set.id}
