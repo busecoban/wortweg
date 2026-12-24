@@ -1023,6 +1023,91 @@ main:has(+ .navigation) {
   font-size: 14px;
 }
 
+/* The tabs of the two routes and the level beside them */
+.route-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.route-tabs {
+  display: flex;
+  gap: 22px;
+}
+
+.route-tabs button {
+  min-height: 44px;
+  padding: 0 2px;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  background: none;
+  color: var(--text-muted);
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.route-tabs button[aria-pressed='true'] {
+  border-bottom-color: var(--text);
+  color: var(--text);
+  font-weight: 700;
+}
+
+.level-picker {
+  min-height: 36px;
+  margin-bottom: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--text);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.route-set-verbs {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-size: 13px;
+}
+
+.route-tag {
+  padding: 1px 7px;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.route-unit {
+  font-family: var(--font-display);
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.route-unit-topics {
+  margin-top: 12px;
+}
+
+.route-topic h3 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* Topics are diamonds, sets are circles. */
+.route-topic .route-marker {
+  left: 2px;
+  width: 22px;
+  height: 22px;
+  border-radius: 6px;
+  transform: rotate(45deg);
+}
+
 /* Levels */
 
 .levels {
@@ -1408,6 +1493,7 @@ legend.settings-title {
   font-size: 14px;
 }
 
+.deck-note:first-child,
 .deck-note:last-child {
   grid-column: 1 / -1;
 }

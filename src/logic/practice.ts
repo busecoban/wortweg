@@ -46,6 +46,14 @@ export function pickVerbRound(word: Word, random: Random): PracticeCard[] {
   ).map((tense) => ({ word, type: 'conjugation', tense }))
 }
 
+/** One card for each verb of a set, in random order, at most one round of them. */
+export function pickSetVerbRound(words: Word[], setId: string, random: Random): PracticeCard[] {
+  const verbs = words.filter((word) => word.setId === setId && getVerb(word))
+  return shuffle(verbs, random)
+    .slice(0, PRACTICE_ROUND_SIZE)
+    .map((word) => ({ word, type: 'conjugation' }))
+}
+
 /**
  * Picks the cards of one round in random order. No word is asked twice in a round. Mixed rounds
  * and rounds with hard words choose a question type for each word.

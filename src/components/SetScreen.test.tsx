@@ -2,12 +2,17 @@ import { fireEvent, render, screen } from '@testing-library/react'
 import { expect, test, vi } from 'vitest'
 import type { ProgressById } from '../logic/session'
 import { makeLevels, makeProgress, makeVocabulary } from '../logic/testData'
+import { grammar } from '../data/grammar'
+import { vocabulary as allWords } from '../data/vocabulary'
+import { getTopics } from '../logic/grammarRound'
 import { createData } from '../storage'
 import type { DailyState } from '../types'
 import { SetScreen } from './SetScreen'
 
 const today = '2026-05-10'
 const vocabulary = makeVocabulary({ a: 4, b: 3 })
+
+const noVerbs = { onPractiseVerb: () => {}, onPractiseVerbs: () => {}, onOpenTopic: () => {} }
 
 function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
   const onLearn = vi.fn()
@@ -25,6 +30,7 @@ function renderSet(progress: ProgressById, daily: Partial<DailyState> = {}) {
       today={today}
       onLearn={onLearn}
       onPractise={onPractise}
+      {...noVerbs}
       onClose={() => {}}
       onCards={() => {}}
       onSettings={() => {}}
@@ -110,6 +116,7 @@ test('lists the words of an earlier level that were seen, apart from the others'
       today={today}
       onLearn={() => {}}
       onPractise={() => {}}
+      {...noVerbs}
       onClose={() => {}}
       onCards={() => {}}
       onSettings={() => {}}
@@ -119,4 +126,38 @@ test('lists the words of an earlier level that were seen, apart from the others'
   const panel = screen.getByRole('heading', { name: 'A1–A2’de gördüklerin · 1 kelime' })
   expect(panel.closest('section')).toHaveTextContent('de-a2')
   expect(panel.closest('section')).not.toHaveTextContent('de-a3')
+})
+
+test('lists the verbs of the set, opens their page and names the next topic', () => {
+  const gehen = { ...allWords.words.find((entry) => entry.de === 'gehen')!, setId: 'a' }
+  const onPractiseVerbs = vi.fn()
+  const onOpenTopic = vi.fn()
+  render(
+    <SetScreen
+      set={vocabulary.sets[0]}
+      vocabulary={{ ...vocabulary, words: [...vocabulary.words, gehen] }}
+      data={createData(today)}
+      today={today}
+      onLearn={() => {}}
+      onPractise={() => {}}
+      {...noVerbs}
+      onPractiseVerbs={onPractiseVerbs}
+      onOpenTopic={onOpenTopic}
+      onClose={() => {}}
+      onCards={() => {}}
+      onSettings={() => {}}
+    />,
+  )
+  const row = () => screen.getByRole('button', { name: /^gehen/ })
+
+  expect(screen.getByRole('heading', { name: 'Bu setin fiilleri · 1 fiil' })).toBeInTheDocument()
+  fireEvent.click(row())
+  expect(screen.getByRole('heading', { name: 'gehen' })).toBeInTheDocument()
+  fireEvent.click(screen.getByRole('button', { name: 'Geri' }))
+  expect(row()).toHaveFocus()
+
+  fireEvent.click(screen.getByRole('button', { name: 'Bu fiillerin çekimini pratik et' }))
+  expect(onPractiseVerbs).toHaveBeenCalledOnce()
+  fireEvent.click(screen.getByRole('button', { name: /Sıradaki gramer/ }))
+  expect(onOpenTopic).toHaveBeenCalledWith(getTopics(grammar)[0].id)
 })

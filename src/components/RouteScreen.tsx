@@ -1,4 +1,7 @@
 import { useState } from 'react'
+import { grammar } from '../data/grammar'
+import type { GrammarUnit } from '../logic/grammar'
+import { getNextTopic, getTopics, type GrammarScores } from '../logic/grammarRound'
 import { getCurrentSet, getEarlierWords, getLevels } from '../logic/levels'
 import {
   getRoute,
@@ -8,10 +11,18 @@ import {
   type SetProgress,
   type SetState,
 } from '../logic/session'
+import { getVerb } from '../logic/verbs'
 import type { Level, Vocabulary, WordSet } from '../types'
 import { CheckIcon } from './icons'
 import { ScreenHeader } from './ScreenHeader'
 import { SetSegments } from './Segments'
+
+export type RouteTab = 'words' | 'grammar'
+
+const TABS: [RouteTab, string][] = [
+  ['words', 'Kelimeler'],
+  ['grammar', 'Gramer'],
+]
 
 interface RouteScreenProps {
   vocabulary: Vocabulary
@@ -21,10 +32,17 @@ interface RouteScreenProps {
   closedSetId: string | null
   newWordsLevel?: Level
   newWordsStartSet?: string
+  tab: RouteTab
+  scores: GrammarScores
+  /** The grammar topic that was open last; its entry gets the focus back. */
+  closedTopicId?: string
+  onTab: (tab: RouteTab) => void
   onOpenSet: (setId: string) => void
+  onOpenTopic: (topicId: string) => void
   onSettings: () => void
 }
 
+/** Two routes: the sets of words, and the grammar topics in the order of the book. */
 export function RouteScreen({
   vocabulary,
   progress,
@@ -32,7 +50,12 @@ export function RouteScreen({
   closedSetId,
   newWordsLevel,
   newWordsStartSet,
+  tab,
+  scores,
+  closedTopicId,
+  onTab,
   onOpenSet,
+  onOpenTopic,
   onSettings,
 }: RouteScreenProps) {
   const sets = getRoute(vocabulary).map((set) => ({
@@ -41,60 +64,176 @@ export function RouteScreen({
     setProgress: getSetProgress(set.id, vocabulary, progress),
   }))
   const levels = getLevels(vocabulary)
-  // The tab of the set that was open, or else of the level the new words come from.
+  // The level of the set that was open, or else of the one the new words come from.
   const [level, setLevel] = useState<Level>(() => {
     const open = vocabulary.sets.find((set) => set.id === closedSetId)
     const current = getCurrentSet(vocabulary, progress, newWordsLevel ?? 'A1–A2', newWordsStartSet)
     return (open ?? current)?.level ?? levels[levels.length - 1]
   })
+  const [grammarLevelId, setGrammarLevelId] = useState(grammar.levels[0].id)
+  const grammarLevel = grammar.levels.find(({ id }) => id === grammarLevelId)!
   const shown = sets.filter(({ set }) => set.level === level)
-  const finishedCount = shown.filter(({ state }) => state === 'finished').length
+  const topics = getTopics({ levels: [grammarLevel] })
+  const aside =
+    tab === 'words'
+      ? `${shown.filter(({ state }) => state === 'finished').length} / ${shown.length} set bitti`
+      : `${topics.filter(({ id }) => scores[id] !== undefined).length} / ${topics.length} konu bitti`
   // A set that was just closed takes the focus instead of the heading.
   const [focusSetId, setFocusSetId] = useState(closedSetId)
+  const [focusTopicId, setFocusTopicId] = useState(closedTopicId)
+
+  /** Coming back to a list must not move the focus into it again. */
+  function forgetClosed() {
+    setFocusSetId(null)
+    setFocusTopicId(undefined)
+  }
 
   return (
     <main>
       <ScreenHeader
         title="Rota"
-        aside={`${finishedCount} / ${shown.length} set bitti`}
-        focus={focusHeading && !closedSetId}
+        aside={aside}
+        focus={focusHeading && !closedSetId && !(tab === 'grammar' && closedTopicId)}
         onSettings={onSettings}
       />
-      {levels.length > 1 && (
-        <div className="filters" role="group" aria-label="Seviye">
-          {levels.map((name) => (
+
+      <div className="route-bar">
+        <div className="route-tabs" role="group" aria-label="Rota">
+          {TABS.map(([value, name]) => (
             <button
-              key={name}
+              key={value}
               type="button"
-              aria-pressed={name === level}
+              aria-pressed={value === tab}
               onClick={() => {
-                setLevel(name)
-                // Coming back to the tab must not move the focus into the list again.
-                setFocusSetId(null)
+                forgetClosed()
+                onTab(value)
               }}
             >
               {name}
             </button>
           ))}
         </div>
-      )}
-      <p className="route-hint">
-        Bütün setler açık. Yeni kelimeler bu sırayla gelir; kelimelerini görmek için bir sete
-        dokun.
-      </p>
-      <ol className="route">
-        {shown.map(({ set, ...rest }) => (
-          <RouteSet
-            key={set.id}
-            set={set}
-            earlierCount={getEarlierWords(set, vocabulary).length}
-            {...rest}
-            autoFocus={focusSetId === set.id}
-            onOpen={() => onOpenSet(set.id)}
+        {tab === 'words' ? (
+          <LevelPicker
+            levels={levels}
+            value={level}
+            onChange={(value) => {
+              forgetClosed()
+              setLevel(value as Level)
+            }}
           />
-        ))}
-      </ol>
+        ) : (
+          <LevelPicker
+            levels={grammar.levels.map(({ id }) => id)}
+            value={grammarLevelId}
+            onChange={setGrammarLevelId}
+          />
+        )}
+      </div>
+
+      {tab === 'words' ? (
+        <ol className="route">
+          {shown.map(({ set, ...rest }) => (
+            <RouteSet
+              key={set.id}
+              set={set}
+              earlierCount={getEarlierWords(set, vocabulary).length}
+              verbCount={
+                vocabulary.words.filter((word) => word.setId === set.id && getVerb(word)).length
+              }
+              {...rest}
+              autoFocus={focusSetId === set.id}
+              onOpen={() => onOpenSet(set.id)}
+            />
+          ))}
+        </ol>
+      ) : (
+        <TopicRoute
+          units={grammarLevel.units}
+          scores={scores}
+          focusTopicId={focusTopicId}
+          onOpen={onOpenTopic}
+        />
+      )}
     </main>
+  )
+}
+
+interface LevelPickerProps {
+  levels: string[]
+  value: string
+  onChange: (level: string) => void
+}
+
+/** A single level is only named. */
+function LevelPicker({ levels, value, onChange }: LevelPickerProps) {
+  if (levels.length < 2) return <span className="level-picker">{value}</span>
+  return (
+    <select
+      className="level-picker"
+      aria-label="Seviye"
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    >
+      {levels.map((level) => (
+        <option key={level} value={level}>
+          {level}
+        </option>
+      ))}
+    </select>
+  )
+}
+
+interface TopicRouteProps {
+  units: GrammarUnit[]
+  scores: GrammarScores
+  focusTopicId?: string
+  onOpen: (topicId: string) => void
+}
+
+function TopicRoute({ units, scores, focusTopicId, onOpen }: TopicRouteProps) {
+  const nextId = getNextTopic(grammar, scores)?.id
+
+  return (
+    <>
+      {units.map((unit, index) => (
+        <section key={unit.id}>
+          <h2 className="route-unit">
+            {index + 1}. {unit.titleTr}
+          </h2>
+          <p className="route-set-translation">
+            {unit.topics.filter(({ id }) => scores[id] !== undefined).length} / {unit.topics.length}{' '}
+            konu
+          </p>
+          <ol className="route route-unit-topics">
+            {unit.topics.map((topic) => {
+              const score = scores[topic.id]
+              const state = score === undefined ? (topic.id === nextId ? 'started' : 'new') : 'finished'
+              return (
+                <li key={topic.id} className={`route-set route-topic route-set-${state}`}>
+                  <span className="route-marker" />
+                  <div className="route-set-header">
+                    <h3>{topic.titleTr}</h3>
+                    <span>
+                      {score !== undefined && `${score} / ${topic.questions.length}`}
+                      {topic.id === nextId && 'Sıradaki'}
+                    </span>
+                  </div>
+                  <p className="route-set-translation">{topic.questions.length} soru</p>
+                  <button
+                    type="button"
+                    className="route-set-button"
+                    aria-label={`${topic.titleTr} konusu`}
+                    autoFocus={focusTopicId === topic.id}
+                    onClick={() => onOpen(topic.id)}
+                  />
+                </li>
+              )
+            })}
+          </ol>
+        </section>
+      ))}
+    </>
   )
 }
 
@@ -103,6 +242,7 @@ interface RouteSetProps {
   state: SetState
   setProgress: SetProgress
   earlierCount: number
+  verbCount: number
   autoFocus: boolean
   onOpen: () => void
 }
@@ -112,6 +252,7 @@ function RouteSet({
   state,
   setProgress,
   earlierCount,
+  verbCount,
   autoFocus,
   onOpen,
 }: RouteSetProps) {
@@ -133,6 +274,12 @@ function RouteSet({
         {set.titleTr}
         {earlierCount > 0 && ` · ${earlierCount} kelime A1–A2’den`}
       </p>
+      {verbCount > 0 && (
+        <p className="route-set-verbs">
+          <span className="route-tag">FİİL</span>
+          {verbCount} fiil · çekim pratiği
+        </p>
+      )}
       {state === 'started' && <SetSegments {...setProgress} />}
       {/* Covers the whole entry, so that a tap anywhere on it opens the set. */}
       <button

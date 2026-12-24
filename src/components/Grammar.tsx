@@ -16,13 +16,15 @@ import { SessionHeader } from './SessionHeader'
 interface GrammarProps {
   /** The topic to open; the list of topics if missing. */
   topicId?: string
+  /** Closing the topic leaves for the route instead of the list of topics. */
+  direct?: boolean
   scores: GrammarScores
   onScore: (topicId: string, score: number) => void
   onClose: () => void
 }
 
 /** The grammar topics, their rules and their questions. No word progress changes here. */
-export function Grammar({ topicId, scores, onScore, onClose }: GrammarProps) {
+export function Grammar({ topicId, direct, scores, onScore, onClose }: GrammarProps) {
   const [openId, setOpenId] = useState(topicId)
   const topics = getTopics(grammar)
   const topic = topics.find((entry) => entry.id === openId)
@@ -35,7 +37,8 @@ export function Grammar({ topicId, scores, onScore, onClose }: GrammarProps) {
       next={topics[topics.indexOf(topic) + 1]}
       onScore={(score) => onScore(topic.id, score)}
       onOpen={setOpenId}
-      onClose={() => setOpenId(undefined)}
+      closeName={direct ? 'Geri dön' : 'Bütün konular'}
+      onClose={direct ? onClose : () => setOpenId(undefined)}
     />
   )
 }
@@ -125,10 +128,12 @@ interface TopicProps {
   next?: GrammarTopic
   onScore: (score: number) => void
   onOpen: (topicId: string) => void
+  /** Where closing the topic leads. */
+  closeName: string
   onClose: () => void
 }
 
-function Topic({ topic, next, onScore, onOpen, onClose }: TopicProps) {
+function Topic({ topic, next, onScore, onOpen, closeName, onClose }: TopicProps) {
   const [round, setRound] = useState<Round | null>(null)
   const [asked, setAsked] = useState(0)
   /** Only the first round of all questions counts for the score. */
@@ -234,7 +239,7 @@ function Topic({ topic, next, onScore, onOpen, onClose }: TopicProps) {
             </button>
           )}
           <button type="button" className="secondary-button" onClick={onClose}>
-            Bütün konular
+            {closeName}
           </button>
         </div>
       </main>

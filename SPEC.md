@@ -40,7 +40,7 @@ B1 is the next level. It continues the route; it is not a separate mode.
 - **Content:** Turkish meanings, sentences and grouping are our own, as for A2. Sentences for B1 words are at B1 level, 6-12 words.
 - **Size:** 1,459 new words in 72 sets, on top of 1,427 A1–A2 words in 63 sets. Regional variants, feminine job titles with the same Turkish meaning and duplicates of known words are left out.
 - **Placement test:** the user can take a short test, or choose B1, so that new words start there ([PLAN.md](PLAN.md#step-24-placement-test)). This is the exception to following the route from the first set.
-- **Levels on screen:** the route has a tab for each level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
+- **Levels on screen:** the route has a picker for the level, the word list tags each word, and Bugün shows the progress of each level ([PLAN.md](PLAN.md#step-20-levels-in-the-route)).
 
 Article colours and the Turkish translation of the example sentence stay always on; neither gets a setting.
 
@@ -61,7 +61,7 @@ The app has four tabs: Bugün, Pratik, Kelimelerim and Rota. Each has a button f
 4. At the end a short summary: how many correct, the days of this week (after the daily task), how many come back tomorrow.
 5. Pratik starts a round with one tap: mixed questions, one question type, or the hard words. It shows the result of the last round.
 6. Kelimelerim lists the words asked so far, grouped by the day they were last seen, with a box number and the number of mistakes. Filters show the words being learned, the hard ones, the ones known well and the learned ones. "Hepsi" lists every word of the app from A to Z; it is the starting filter before the first word was seen. The search looks at every word of the app, by the German word, its plural or the meaning, with or without umlauts; the seen words come first. A word opens its page with plural, meaning, example sentence and set. Looking a word up changes no progress.
-7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage.
+7. On the Rota tab the user sees the sets as a path: finished (all words at box 3+), started (with the words seen so far, e.g. 14/20) and not started. Tapping a set opens its page: learn its new words, practise its seen words, and see its words grouped by stage. The tab has two routes, Kelimeler and Gramer, with the level beside them. A set names how many verbs it has; its page lists them, offers one round with their forms (seen or not) and names the next grammar topic. Gramer lists the topics unit by unit with the best scores and marks the next one; a topic opened here leads back here.
 8. In Settings the user can change the daily new word count (5 / 10 / 15 / 20), export, import or reset their progress and read the help page. While signed in, export and import are hidden and the settings button shows the first letter of the account.
 
 ## Spaced repetition rules
